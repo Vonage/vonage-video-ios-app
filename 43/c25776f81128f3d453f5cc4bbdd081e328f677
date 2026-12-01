@@ -1,0 +1,16 @@
+"VERA/VERADomain/VERADomain/Session Keys/SessionKeyParser.swift"
+  h_2499cc15b3806e 52-55,58-65
+"VERA/VERADomain/VERADomainTests/Session Keys/SessionKeyParserTests.swift"
+  h_2499cc15b3806e 109-124,153-166
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "43c25776f81128f3d453f5cc4bbdd081e328f677",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
