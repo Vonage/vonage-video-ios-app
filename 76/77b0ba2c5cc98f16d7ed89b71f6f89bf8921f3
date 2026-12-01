@@ -1,0 +1,16 @@
+VERA/VERADomain/VERADomain/AlertItem.swift
+  h_2499cc15b3806e 92-97,101
+VERA/VERADomain/VERADomain/RoomCredentialsError.swift
+  h_2499cc15b3806e 11-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7677b0ba2c5cc98f16d7ed89b71f6f89bf8921f3",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
