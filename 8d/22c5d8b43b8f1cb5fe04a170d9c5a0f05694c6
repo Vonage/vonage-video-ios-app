@@ -1,0 +1,14 @@
+README.md
+  h_2499cc15b3806e 160
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8d22c5d8b43b8f1cb5fe04a170d9c5a0f05694c6",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
