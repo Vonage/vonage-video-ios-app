@@ -1,0 +1,14 @@
+docs/ARCHITECTURE.md
+  h_2499cc15b3806e 11-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "aa45dcde9037d712a1c9868ed4d0a5d5d1e09864",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
