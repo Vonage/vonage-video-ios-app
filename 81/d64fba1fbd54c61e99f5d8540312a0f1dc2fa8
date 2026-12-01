@@ -1,0 +1,24 @@
+VERA/VERAApp/VERA/App/Navigation/HandleUniversalLink.swift
+  h_2499cc15b3806e 25
+VERA/VERAApp/VERA/App/Navigation/NavigationCoordinator.swift
+  h_2499cc15b3806e 64
+VERA/VERAApp/VERA/App/Navigation/Navigator.swift
+  h_2499cc15b3806e 6,11
+VERA/VERAApp/VERATests/HandleUniversalLinkTests.swift
+  h_2499cc15b3806e 8,86,97,101,113
+VERA/VERAApp/VERATests/NavigationCoordinatorSpy.swift
+  h_2499cc15b3806e 6,14,23-26
+VERA/VERADomain/VERADomain/AlertItem.swift
+  h_2499cc15b3806e 92-99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "81d64fba1fbd54c61e99f5d8540312a0f1dc2fa8",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
