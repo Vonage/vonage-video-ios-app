@@ -1,0 +1,14 @@
+.maestro/flows/settings-waiting-room-context.yaml
+  h_2499cc15b3806e 88-91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5e4227c4fd9d470ad734c6e2ea1b9cc84893aa3e",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
