@@ -1,0 +1,20 @@
+VERA/VERADomain/Project.swift
+  h_2499cc15b3806e 16
+VERA/VERADomain/VERADomain/AlertItem.swift
+  h_2499cc15b3806e 94-95
+VERA/VERADomain/VERADomain/Resources/Localizable.xcstrings
+  h_2499cc15b3806e 1-102
+VERA/VERADomain/VERADomain/Utils/Bundle+VERADomain.swift
+  h_2499cc15b3806e 1-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7f79d57336640782d2f68966fa221e03e726ac1a",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
