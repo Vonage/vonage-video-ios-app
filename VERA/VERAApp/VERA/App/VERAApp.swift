@@ -383,7 +383,8 @@ struct VERAApp: App {
                 allowCameraControl: dependencyContainer.appConfig.videoSettings.shouldShowCameraControl,
                 showParticipantList: dependencyContainer.appConfig.meetingRoomSettings.showParticipantList,
                 allowPictureInPicture: dependencyContainer.appConfig.meetingRoomSettings.allowPictureInPicture,
-                allowDeviceSelection: dependencyContainer.appConfig.meetingRoomSettings.allowDeviceSelection
+                allowDeviceSelection: dependencyContainer.appConfig.meetingRoomSettings.allowDeviceSelection,
+                defaultLayoutMode: dependencyContainer.appConfig.meetingRoomSettings.defaultLayoutMode
             )
         )
         .enabledFeatures(dependencyContainer.meetingRoomEnabledFeatures)
