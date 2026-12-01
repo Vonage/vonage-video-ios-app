@@ -1,0 +1,16 @@
+.github/copilot-instructions.md
+  h_2499cc15b3806e 43
+README.md
+  h_2499cc15b3806e 23,30-31,53,62,115-177,179,181-241,247
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4d7a065c6b599172df4dac3f3a49edee22d1274a",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
