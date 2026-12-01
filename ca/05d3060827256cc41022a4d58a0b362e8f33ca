@@ -1,0 +1,14 @@
+docs/CONFIGURATION.md
+  h_2499cc15b3806e 78-79,82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ca05d3060827256cc41022a4d58a0b362e8f33ca",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
