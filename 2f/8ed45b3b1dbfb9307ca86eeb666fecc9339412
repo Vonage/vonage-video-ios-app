@@ -1,0 +1,31 @@
+VERA/VERAMeetingRoom/VERAMeetingRoom/MeetingRoomConfiguration.swift
+  s_ae36d76d3cb70c::t_15ebc33a330aef 6
+  s_ae36d76d3cb70c::t_544497eaae756a 38-40,49,55-56,63
+VERA/VERAApp/VERA/App/VERAApp.swift
+  s_ae36d76d3cb70c::t_ea01dfb55cce98 386-387
+"VERA/VERAMeetingRoom/VERAMeetingRoomTests/UI/View models/MeetingRoomViewModelTests.swift"
+  s_ae36d76d3cb70c::t_767469694b1edc 183-214
+"VERA/VERAMeetingRoom/VERAMeetingRoom/UI/View models/MeetingRoomViewModel.swift"
+  s_ae36d76d3cb70c::t_d083b89563b3cb 138
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2f8ed45b3b1dbfb9307ca86eeb666fecc9339412",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_ae36d76d3cb70c": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_81f20ff1-f334-4cb4-922e-98f2365de0fb",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
