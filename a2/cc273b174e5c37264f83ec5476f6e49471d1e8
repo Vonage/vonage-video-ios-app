@@ -1,0 +1,18 @@
+.github/ISSUE_TEMPLATE/1-bug-report.yml
+  h_2499cc15b3806e 82
+.github/ISSUE_TEMPLATE/2-feature-request.yml
+  h_2499cc15b3806e 52
+docs/CONTRIBUTING.md
+  h_2499cc15b3806e 18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a2cc273b174e5c37264f83ec5476f6e49471d1e8",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
