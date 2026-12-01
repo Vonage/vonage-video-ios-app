@@ -1,0 +1,16 @@
+VERA/VERAApp/VERA/App/Navigation/HandleUniversalLink.swift
+  h_2499cc15b3806e 7,22-27
+VERA/VERAApp/VERATests/HandleUniversalLinkTests.swift
+  h_2499cc15b3806e 84-112,119-122,124-125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5a2cb749fd8dbac04cb8c4a1b5f38cf72faa062e",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
