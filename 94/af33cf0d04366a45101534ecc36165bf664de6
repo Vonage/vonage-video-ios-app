@@ -1,0 +1,35 @@
+VERA/VERAE2E/VERAE2E/Utils/E2EConfiguration.swift
+  s_ae36d76d3cb70c::t_d9d0b2e38ef19a 6,14,20-28
+  s_ae36d76d3cb70c::t_8b502121e6f687 29-30
+VERA/VERAMeetingRoom/VERAMeetingRoom/UI/View/MeetingRoomContent.swift
+  s_ae36d76d3cb70c::t_b090d97bb1f9e9 26-34,36-44
+VERA/VERAE2E/VERAE2E/Domain/MeetingRoom/E2EMeetingRoomConfigurationBuilder.swift
+  s_ae36d76d3cb70c::t_ab6b65f86dfb11 10-11
+  s_ae36d76d3cb70c::t_93cece9924f4eb 1-9,12-25
+VERA/VERAE2E/Project.swift
+  s_ae36d76d3cb70c::t_ad77c7364135ea 21
+VERA/VERAApp/VERA/App/VERAApp.swift
+  s_ae36d76d3cb70c::t_cd799ed3726e31 381-389
+.maestro/flows/app-config-default-layout-active-speaker.yaml
+  s_ae36d76d3cb70c::t_84d1f71c2e50fc 1-50
+.maestro/flows/app-config-default-layout-grid.yaml
+  s_ae36d76d3cb70c::t_e6be10d5f7d0c3 1-50
+VERA/VERAMeetingRoom/VERAMeetingRoom/UI/View/MeetingRoomAccessibilityID.swift
+  s_ae36d76d3cb70c::t_ed57a92549a2ec 17-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "94af33cf0d04366a45101534ecc36165bf664de6",
+  "prompts": {},
+  "sessions": {
+    "s_ae36d76d3cb70c": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_81f20ff1-f334-4cb4-922e-98f2365de0fb",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
