@@ -1,0 +1,42 @@
+"VERA/VERASettings/VERASettings/UI/View models/SettingsViewModel.swift"
+  s_14f231b35a29d1::t_2a35977890b239 231-232
+  s_14f231b35a29d1::t_481f876ed090db 236
+VERA/VERAApp/VERA/App/DependencyContainer.swift
+  s_14f231b35a29d1::t_64ced376f27b57 277-287,289
+VERA/VERASettings/VERASettingsTests/TestHelpers/MockSettingsRepository.swift
+  s_14f231b35a29d1::t_07b1228a733c65 19-20,33-36,38
+  s_14f231b35a29d1::t_197450deb085d9 18
+  s_14f231b35a29d1::t_25d56a80c65320 62
+VERA/VERAE2E/VERAE2ETests/Utils/E2EConfigurationTests.swift
+  s_14f231b35a29d1::t_b1790b87fd7b60 1-35
+VERA/VERAE2E/VERAE2E/Utils/E2EConfiguration.swift
+  s_14f231b35a29d1::t_bceeff79a2588d 35
+  s_14f231b35a29d1::t_9f4b65ffe93d43 13
+  s_14f231b35a29d1::t_2491279eac4e7d 36-39
+"VERA/VERASettings/VERASettingsTests/UI/View Models/SettingsViewModelTests.swift"
+  s_14f231b35a29d1::t_70d82a61091a6b 324-339
+  s_14f231b35a29d1::t_451cf85881c34d 323
+VERA/VERASettings/VERASettings/UI/Entities/SettingsVideoResolution+AppConfig.swift
+  s_14f231b35a29d1::t_6cd4d5be7c8ceb 10,12,16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "24d35645b7f181005a4bd7b355bdb2111259fad9",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_14f231b35a29d1": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_dd2d3441-cf9a-4153-9657-d8404bbe0ebe",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
