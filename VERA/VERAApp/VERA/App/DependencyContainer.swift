@@ -275,9 +275,7 @@ final class DependencyContainer {
 
     #if SETTINGS_ENABLED
         lazy var settingsRepository: PublisherSettingsRepository = {
-            let defaultResolution =
-                SettingsVideoResolution(appConfigString: appConfig.videoSettings.defaultResolution)
-                ?? .appConfigFallback
+            let defaultResolution = SettingsVideoResolution(appConfigString: appConfig.videoSettings.defaultResolution)
             let defaultPreferences = PublisherSettingsPreferences(videoResolution: defaultResolution)
             let repository = UserDefaultsSettingsRepository(defaultPreferences: defaultPreferences)
             Task { await repository.setup() }

@@ -21,20 +21,19 @@ struct SettingsVideoResolutionAppConfigTests {
         #expect(SettingsVideoResolution(appConfigString: input) == expected)
     }
 
-    @Test("Unknown string returns nil")
-    func unknownStringReturnsNil() {
-        #expect(SettingsVideoResolution(appConfigString: "9999x9999") == nil)
+    @Test("Unknown string falls back to .medium")
+    func unknownStringFallsBackToDefault() {
+        #expect(SettingsVideoResolution(appConfigString: "9999x9999") == .appConfigFallback)
     }
 
-    @Test("Empty string returns nil")
-    func emptyStringReturnsNil() {
-        #expect(SettingsVideoResolution(appConfigString: "") == nil)
+    @Test("Empty string falls back to .medium")
+    func emptyStringFallsBackToDefault() {
+        #expect(SettingsVideoResolution(appConfigString: "") == .appConfigFallback)
     }
 
-    @Test("Schema-valid but iOS-unsupported string returns nil and fallback resolves to .medium")
+    @Test("Schema-valid but iOS-unsupported string falls back to .medium")
     func schemaValidButUnsupportedResolutionFallsBackToDefault() {
         // The schema allows any "NxM" string; iOS only supports four values.
-        let result = SettingsVideoResolution(appConfigString: "2560x1440") ?? .appConfigFallback
-        #expect(result == .medium)
+        #expect(SettingsVideoResolution(appConfigString: "2560x1440") == .medium)
     }
 }
