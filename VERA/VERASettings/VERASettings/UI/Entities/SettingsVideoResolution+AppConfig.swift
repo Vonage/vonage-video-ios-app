@@ -7,23 +7,13 @@ import Foundation
 // MARK: - AppConfig initializer
 
 extension SettingsVideoResolution {
-    /// Fallback used when `app-config.json` contains a resolution string that iOS
-    /// does not support.
+    /// Fallback for `app-config.json` resolution strings iOS doesn't support.
     ///
-    /// The shared schema (`app-config.schema.json`) defines `defaultResolution` as a
-    /// free-form `"\d+x\d+"` pattern — not an enum — so any `NxM` string is schema-valid.
-    /// iOS only supports four values; anything else falls back to this value
-    /// via `init(appConfigString:)`.
+    /// The schema allows any `"NxM"` string, not just the four `OTCameraCaptureResolution` values.
     public static let appConfigFallback: SettingsVideoResolution = .medium
 
     /// Initializes from the `"WIDTHxHEIGHT"` string used in `app-config.json`.
-    ///
-    /// Falls back to ``appConfigFallback`` for strings that do not map to a supported
-    /// iOS capture resolution.
-    ///
-    ///     SettingsVideoResolution(appConfigString: "640x480")   // .medium
-    ///     SettingsVideoResolution(appConfigString: "1280x720")  // .high
-    ///     SettingsVideoResolution(appConfigString: "2560x1440") // .appConfigFallback (.medium)
+    /// Falls back to ``appConfigFallback`` for unsupported strings.
     public init(appConfigString: String) {
         switch appConfigString {
         case "352x288": self = .low

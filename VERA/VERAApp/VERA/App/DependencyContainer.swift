@@ -274,9 +274,19 @@ final class DependencyContainer {
     // MARK: - Settings feature (waiting room)
 
     #if SETTINGS_ENABLED
+        /// The video resolution a fresh install starts with, from `app-config.json`'s
+        /// `videoSettings.defaultResolution`.
+        ///
+        /// E2E flows can override this via `E2EConfiguration.defaultResolutionOverride`
+        /// to test different configured defaults without rebuilding with a different config.
+        private var defaultVideoResolution: SettingsVideoResolution {
+            let e2eOverride = E2EConfiguration.isEnabled ? E2EConfiguration.defaultResolutionOverride : nil
+            let resolutionString = e2eOverride ?? appConfig.videoSettings.defaultResolution
+            return SettingsVideoResolution(appConfigString: resolutionString)
+        }
+
         lazy var settingsRepository: PublisherSettingsRepository = {
-            let defaultResolution = SettingsVideoResolution(appConfigString: appConfig.videoSettings.defaultResolution)
-            let defaultPreferences = PublisherSettingsPreferences(videoResolution: defaultResolution)
+            let defaultPreferences = PublisherSettingsPreferences(videoResolution: defaultVideoResolution)
             let repository = UserDefaultsSettingsRepository(defaultPreferences: defaultPreferences)
             Task { await repository.setup() }
             return repository
