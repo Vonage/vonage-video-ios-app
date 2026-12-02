@@ -1,0 +1,33 @@
+VERA/VERASettings/VERASettings/UI/Entities/SettingsVideoResolution+AppConfig.swift
+  s_14f231b35a29d1::t_49546964dd39e2 1-38
+VERA/VERASettings/VERASettings/Data/UserDefaultsSettingsRepository.swift
+  s_14f231b35a29d1::t_905daf21e4be3f 25-27,40-47,49-50
+  s_14f231b35a29d1::t_8c9c7b3290ff8a 88
+VERA/VERASettings/VERASettingsTests/Data/UserDefaultsSettingsRepositoryTests.swift
+  s_14f231b35a29d1::t_3977f4bfa37539 304-337
+VERA/VERAApp/VERA/App/DependencyContainer.swift
+  s_14f231b35a29d1::t_1565e5f607cd31 278-282
+VERA/VERASettings/VERASettingsTests/UI/Entities/SettingsVideoResolutionAppConfigTests.swift
+  s_14f231b35a29d1::t_10d9e4d22c6585 1-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4443fd04c1a5f5e727e826e321b4cd9b4f7b4f58",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_14f231b35a29d1": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_dd2d3441-cf9a-4153-9657-d8404bbe0ebe",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
