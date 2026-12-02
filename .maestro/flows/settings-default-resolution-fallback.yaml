@@ -1,0 +1,47 @@
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: true
+    permissions:
+      camera: allow
+      microphone: allow
+    arguments:
+      VERA_E2E_MOCKS: "${VERA_E2E_MOCKS}"
+      VERA_E2E_DEFAULT_RESOLUTION: "9999x9999"
+
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- assertVisible:
+    id: "landing-screen"
+
+# Enter a room name
+- tapOn:
+    id: "room-name-input"
+
+- inputText: "${ROOM_NAME}"
+
+- tapOn:
+    id: "join-waiting-room-button"
+
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- assertVisible:
+    id: "waiting-room-screen"
+
+# Open Settings from Waiting Room
+- tapOn:
+    id: "waiting-room-settings-button"
+
+- waitForAnimationToEnd:
+    timeout: 2000
+
+# A schema-valid but iOS-unsupported resolution string must fall back to Medium (640x480).
+- assertVisible:
+    id: "settings-resolution-picker"
+
+- assertVisible:
+    text: "Medium \\(640x480\\)"
+
+- takeScreenshot: 01-settings-default-resolution-fallback-to-medium
