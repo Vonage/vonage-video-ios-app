@@ -1,0 +1,28 @@
+VERA/VERASettings/VERASettings/UI/Entities/SettingsVideoResolution+AppConfig.swift
+  s_14f231b35a29d1::t_3484c1273b3434 15-16,21-22,26-27,33
+VERA/VERAApp/VERA/App/DependencyContainer.swift
+  s_14f231b35a29d1::t_41a61dc35f777d 278
+VERA/VERASettings/VERASettingsTests/UI/Entities/SettingsVideoResolutionAppConfigTests.swift
+  s_14f231b35a29d1::t_9686bbb68aada8 24-26,29-31,34,37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4aaf3ac61bab039f88247fed8bfe93418568baf5",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_14f231b35a29d1": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_dd2d3441-cf9a-4153-9657-d8404bbe0ebe",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
