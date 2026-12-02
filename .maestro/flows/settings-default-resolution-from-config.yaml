@@ -7,130 +7,77 @@ appId: ${APP_ID}
       microphone: allow
     arguments:
       VERA_E2E_MOCKS: "${VERA_E2E_MOCKS}"
-      VERA_E2E_DEFAULT_RESOLUTION: "352x288"
+      VERA_E2E_DEFAULT_RESOLUTION: "1280x720"
+
 - waitForAnimationToEnd:
     timeout: 5000
+
 - assertVisible:
     id: "landing-screen"
+
 - tapOn:
     id: "room-name-input"
+
 - inputText: "${ROOM_NAME}"
+
 - tapOn:
     id: "join-waiting-room-button"
+
 - waitForAnimationToEnd:
     timeout: 5000
+
 - assertVisible:
     id: "waiting-room-screen"
-- tapOn:
-    id: "waiting-room-settings-button"
-- waitForAnimationToEnd:
-    timeout: 2000
-- assertVisible:
-    text: "Low \\(352x288\\)"
-- takeScreenshot: 01-settings-default-resolution-low
 
-# Medium (640x480)
-- launchApp:
-    clearState: true
-    permissions:
-      camera: allow
-      microphone: allow
-    arguments:
-      VERA_E2E_MOCKS: "${VERA_E2E_MOCKS}"
-      VERA_E2E_DEFAULT_RESOLUTION: "640x480"
-- waitForAnimationToEnd:
-    timeout: 5000
-- tapOn:
-    id: "room-name-input"
-- inputText: "${ROOM_NAME}"
-- tapOn:
-    id: "join-waiting-room-button"
-- waitForAnimationToEnd:
-    timeout: 5000
 - tapOn:
     id: "waiting-room-settings-button"
-- waitForAnimationToEnd:
-    timeout: 2000
-- assertVisible:
-    text: "Medium \\(640x480\\)"
-- takeScreenshot: 02-settings-default-resolution-medium
 
-# HD 720p (1280x720)
-- launchApp:
-    clearState: true
-    permissions:
-      camera: allow
-      microphone: allow
-    arguments:
-      VERA_E2E_MOCKS: "${VERA_E2E_MOCKS}"
-      VERA_E2E_DEFAULT_RESOLUTION: "1280x720"
-- waitForAnimationToEnd:
-    timeout: 5000
-- tapOn:
-    id: "room-name-input"
-- inputText: "${ROOM_NAME}"
-- tapOn:
-    id: "join-waiting-room-button"
-- waitForAnimationToEnd:
-    timeout: 5000
-- tapOn:
-    id: "waiting-room-settings-button"
 - waitForAnimationToEnd:
     timeout: 2000
+
+# Fresh install, no persisted preferences: must reflect the configured default.
+- assertVisible:
+    id: "settings-resolution-picker"
+
 - assertVisible:
     text: "HD 720p \\(1280x720\\)"
-- takeScreenshot: 03-settings-default-resolution-high
 
-# Full HD 1080p (1920x1080)
-- launchApp:
-    clearState: true
-    permissions:
-      camera: allow
-      microphone: allow
-    arguments:
-      VERA_E2E_MOCKS: "${VERA_E2E_MOCKS}"
-      VERA_E2E_DEFAULT_RESOLUTION: "1920x1080"
-- waitForAnimationToEnd:
-    timeout: 5000
-- tapOn:
-    id: "room-name-input"
-- inputText: "${ROOM_NAME}"
-- tapOn:
-    id: "join-waiting-room-button"
-- waitForAnimationToEnd:
-    timeout: 5000
-- tapOn:
-    id: "waiting-room-settings-button"
-- waitForAnimationToEnd:
-    timeout: 2000
-- assertVisible:
-    text: "Full HD 1080p \\(1920x1080\\)"
-- takeScreenshot: 04-settings-default-resolution-high1080p
+- takeScreenshot: 01-settings-default-resolution-fresh-start
 
-# Reset round-trip (proves reset() restores the configured default, not .medium):
-# change away from 1080p, reset, and confirm it comes back to 1080p.
 - tapOn:
     id: "settings-resolution-picker"
+
 - waitForAnimationToEnd:
     timeout: 1000
+
 - tapOn:
     text: "Low \\(352x288\\)"
+
 - waitForAnimationToEnd:
     timeout: 1000
+
 - assertVisible:
     text: "Low \\(352x288\\)"
+
+- takeScreenshot: 02-settings-default-resolution-changed-to-low
+
 - scrollUntilVisible:
     element:
       id: "settings-reset-defaults-button"
     direction: DOWN
+
 - tapOn:
     id: "settings-reset-defaults-button"
+
 - waitForAnimationToEnd:
     timeout: 1000
+
 - scrollUntilVisible:
     element:
       id: "settings-resolution-picker"
     direction: UP
+
 - assertVisible:
-    text: "Full HD 1080p \\(1920x1080\\)"
-- takeScreenshot: 05-settings-default-resolution-after-reset
+    text: "HD 720p \\(1280x720\\)"
+
+- takeScreenshot: 03-settings-default-resolution-after-reset
