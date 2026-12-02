@@ -1,0 +1,14 @@
+.maestro/flows/settings-default-resolution-from-config.yaml
+  h_2499cc15b3806e 10-11,14,17,20,22,25,28,34,37-38,40,45,49,52,55,58,61-63,68,71,74,79,81-83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a4455a892a06d4a0c1c70a53a8486e6a83a4654a",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
