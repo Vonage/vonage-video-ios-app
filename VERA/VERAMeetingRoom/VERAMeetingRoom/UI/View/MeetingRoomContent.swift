@@ -3,6 +3,7 @@
 //
 
 import SwiftUI
+import VERACommonUI
 import VERADomain
 
 struct MeetingRoomContent: View {
@@ -23,21 +24,13 @@ struct MeetingRoomContent: View {
 
     var body: some View {
         if layout == .grid {
-            ZStack {
-                Color.clear
-                    .frame(width: 1, height: 1)
-                    .accessibilityElement()
-                    .accessibilityIdentifier(MeetingRoomAccessibilityID.layoutGrid)
+            ScreenIdentifierContainer(MeetingRoomAccessibilityID.layoutGrid) {
                 AdaptiveGridLayout(
                     participants: participants,
                     activeSpeakerId: activeSpeakerId)
             }
         } else {
-            ZStack {
-                Color.clear
-                    .frame(width: 1, height: 1)
-                    .accessibilityElement()
-                    .accessibilityIdentifier(MeetingRoomAccessibilityID.layoutActiveSpeaker)
+            ScreenIdentifierContainer(MeetingRoomAccessibilityID.layoutActiveSpeaker) {
                 ActiveSpeakerLayout(
                     participants: participants,
                     activeSpeakerId: activeSpeakerId)
