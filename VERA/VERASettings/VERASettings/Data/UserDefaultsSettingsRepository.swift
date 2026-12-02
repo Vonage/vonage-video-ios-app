@@ -22,6 +22,9 @@ public actor UserDefaultsSettingsRepository: PublisherSettingsRepository {
     /// The UserDefaults instance used for persistence.
     private let userDefaults: UserDefaults
 
+    /// The preferences to use when no data is persisted, either on first launch or after `reset()`.
+    private let defaultPreferences: PublisherSettingsPreferences
+
     /// Subject that holds the current settings and notifies observers of changes.
     private nonisolated let subject: CurrentValueRelay<PublisherSettingsPreferences, Never>
 
@@ -34,10 +37,17 @@ public actor UserDefaultsSettingsRepository: PublisherSettingsRepository {
 
     /// Creates a new UserDefaults-backed settings repository.
     ///
-    /// - Parameter userDefaults: The UserDefaults instance to use. Defaults to `.standard`.
-    public init(userDefaults: UserDefaults = .standard) {
+    /// - Parameters:
+    ///   - userDefaults: The UserDefaults instance to use. Defaults to `.standard`.
+    ///   - defaultPreferences: The preferences to use when no data is persisted.
+    ///     Defaults to `PublisherSettingsPreferences.default`.
+    public init(
+        userDefaults: UserDefaults = .standard,
+        defaultPreferences: PublisherSettingsPreferences = .default
+    ) {
         self.userDefaults = userDefaults
-        self.subject = CurrentValueRelay(.default)
+        self.defaultPreferences = defaultPreferences
+        self.subject = CurrentValueRelay(defaultPreferences)
     }
 
     public func setup() async {
@@ -75,7 +85,7 @@ public actor UserDefaultsSettingsRepository: PublisherSettingsRepository {
     /// Removes the persisted data from UserDefaults and emits the default preferences.
     public func reset() async {
         userDefaults.removeObject(forKey: Self.storeKey)
-        subject.send(.default)
+        subject.send(defaultPreferences)
     }
 
     /// Loads preferences from UserDefaults.
