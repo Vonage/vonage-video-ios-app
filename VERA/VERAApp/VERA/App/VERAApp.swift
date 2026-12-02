@@ -378,7 +378,7 @@ struct VERAApp: App {
             baseURL: dependencyContainer.baseURL,
             roomName: request.roomName
         ).configuration(
-            E2EMeetingRoomConfigurationBuilder.configuration(
+            dependencyContainer.meetingRoomConfigurationBuilder.configuration(
                 from: MeetingRoomConfiguration(
                     allowMicrophoneControl: dependencyContainer.appConfig.audioSettings.shouldShowMicrophoneControl,
                     allowCameraControl: dependencyContainer.appConfig.videoSettings.shouldShowCameraControl,
