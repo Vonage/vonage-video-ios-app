@@ -104,6 +104,12 @@ final class DependencyContainer {
 
     lazy var appConfig = AppConfig()
 
+    /// E2E override when enabled, pass-through otherwise.
+    lazy var meetingRoomConfigurationBuilder: any MeetingRoomConfigurationBuilding =
+        E2EConfiguration.isEnabled
+        ? E2EMeetingRoomConfigurationBuilder()
+        : DefaultMeetingRoomConfigurationBuilder()
+
     lazy var cameraDevicesRepository: any CameraDevicesRepository = {
         let repository = VonageCameraDevicesRepository(publisherRepository: publisherRepository)
         repository.loadCameraDevices()
