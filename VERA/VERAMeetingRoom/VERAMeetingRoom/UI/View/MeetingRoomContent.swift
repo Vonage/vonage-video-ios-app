@@ -23,13 +23,25 @@ struct MeetingRoomContent: View {
 
     var body: some View {
         if layout == .grid {
-            AdaptiveGridLayout(
-                participants: participants,
-                activeSpeakerId: activeSpeakerId)
+            ZStack {
+                Color.clear
+                    .frame(width: 1, height: 1)
+                    .accessibilityElement()
+                    .accessibilityIdentifier(MeetingRoomAccessibilityID.layoutGrid)
+                AdaptiveGridLayout(
+                    participants: participants,
+                    activeSpeakerId: activeSpeakerId)
+            }
         } else {
-            ActiveSpeakerLayout(
-                participants: participants,
-                activeSpeakerId: activeSpeakerId)
+            ZStack {
+                Color.clear
+                    .frame(width: 1, height: 1)
+                    .accessibilityElement()
+                    .accessibilityIdentifier(MeetingRoomAccessibilityID.layoutActiveSpeaker)
+                ActiveSpeakerLayout(
+                    participants: participants,
+                    activeSpeakerId: activeSpeakerId)
+            }
         }
     }
 }
