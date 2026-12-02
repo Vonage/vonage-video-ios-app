@@ -1,0 +1,20 @@
+VERA/VERAMeetingRoom/VERAMeetingRoom/UI/View/MeetingRoomContent.swift
+  s_ae36d76d3cb70c::t_354b26dba458fc 6
+  s_ae36d76d3cb70c::t_95ec0b5bfa7120 27,33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "71aeb6e7de42c06b7f1dcc228f909a74bb22229f",
+  "prompts": {},
+  "sessions": {
+    "s_ae36d76d3cb70c": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_81f20ff1-f334-4cb4-922e-98f2365de0fb",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
