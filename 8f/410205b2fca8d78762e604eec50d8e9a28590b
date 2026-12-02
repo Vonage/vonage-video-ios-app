@@ -1,0 +1,24 @@
+VERA/VERAMeetingRoom/VERAMeetingRoomTests/MeetingRoomConfigurationTests.swift
+  s_ae36d76d3cb70c::t_938e044bff9344 1-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8f410205b2fca8d78762e604eec50d8e9a28590b",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_ae36d76d3cb70c": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_81f20ff1-f334-4cb4-922e-98f2365de0fb",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
