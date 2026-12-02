@@ -1,0 +1,27 @@
+.maestro/flows/settings-default-resolution-fallback.yaml
+  s_14f231b35a29d1::t_becfee864c6e4c 1-47
+.maestro/flows/settings-default-resolution-from-config.yaml
+  s_14f231b35a29d1::t_7ebb72b0176fe3 10,28-30,32-53,55-56,58-79,82,84-111,135-136
+  s_14f231b35a29d1::t_8c3ad7a22e92e1 1-9,11-27,31,54,57,80-81,83,112-134
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0258fc6c7781c65768c5311b91aa0370d0a786bd",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_14f231b35a29d1": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_dd2d3441-cf9a-4153-9657-d8404bbe0ebe",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
