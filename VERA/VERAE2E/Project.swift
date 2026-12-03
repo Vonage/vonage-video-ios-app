@@ -18,6 +18,7 @@ let project = Project(
                 .project(target: "VERAArchiving", path: "../VERAArchiving"),
                 .project(target: "VERACore", path: "../VERACore"),
                 .project(target: "VERADomain", path: "../VERADomain"),
+                .project(target: "VERAMeetingRoom", path: "../VERAMeetingRoom"),
                 .project(target: "VERAMeetingRoomSDK", path: "../VERAMeetingRoomSDK"),
                 .project(target: "VERAVonage", path: "../VERAVonage"),
             ],

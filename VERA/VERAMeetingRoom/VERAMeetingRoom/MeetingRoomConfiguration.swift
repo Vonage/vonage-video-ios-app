@@ -3,6 +3,7 @@
 //
 
 import Foundation
+import VERADomain
 
 /// Lightweight configuration for the meeting room module.
 ///
@@ -34,6 +35,9 @@ public struct MeetingRoomConfiguration: Equatable, Sendable {
     /// Whether the audio-output (route) selector button is shown in the top bar.
     public let allowDeviceSelection: Bool
 
+    /// Layout used when entering the meeting room. Users can still switch layout from the bottom bar.
+    public let defaultLayoutMode: MeetingRoomLayout
+
     /// Creates a meeting room configuration.
     ///
     /// - Parameters:
@@ -42,17 +46,20 @@ public struct MeetingRoomConfiguration: Equatable, Sendable {
     ///   - showParticipantList: Show the participants button. Defaults to `true`.
     ///   - allowPictureInPicture: Enable Picture-in-Picture. Defaults to `true`.
     ///   - allowDeviceSelection: Show the audio-output selector. Defaults to `true`.
+    ///   - defaultLayoutMode: Layout used when entering the meeting room. Defaults to `.activeSpeaker`.
     public init(
         allowMicrophoneControl: Bool = true,
         allowCameraControl: Bool = true,
         showParticipantList: Bool = true,
         allowPictureInPicture: Bool = true,
-        allowDeviceSelection: Bool = true
+        allowDeviceSelection: Bool = true,
+        defaultLayoutMode: MeetingRoomLayout = .activeSpeaker
     ) {
         self.allowMicrophoneControl = allowMicrophoneControl
         self.allowCameraControl = allowCameraControl
         self.showParticipantList = showParticipantList
         self.allowPictureInPicture = allowPictureInPicture
         self.allowDeviceSelection = allowDeviceSelection
+        self.defaultLayoutMode = defaultLayoutMode
     }
 }

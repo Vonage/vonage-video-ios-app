@@ -378,12 +378,15 @@ struct VERAApp: App {
             baseURL: dependencyContainer.baseURL,
             roomName: request.roomName
         ).configuration(
-            MeetingRoomConfiguration(
-                allowMicrophoneControl: dependencyContainer.appConfig.audioSettings.shouldShowMicrophoneControl,
-                allowCameraControl: dependencyContainer.appConfig.videoSettings.shouldShowCameraControl,
-                showParticipantList: dependencyContainer.appConfig.meetingRoomSettings.showParticipantList,
-                allowPictureInPicture: dependencyContainer.appConfig.meetingRoomSettings.allowPictureInPicture,
-                allowDeviceSelection: dependencyContainer.appConfig.meetingRoomSettings.allowDeviceSelection
+            dependencyContainer.meetingRoomConfigurationBuilder.configuration(
+                from: MeetingRoomConfiguration(
+                    allowMicrophoneControl: dependencyContainer.appConfig.audioSettings.shouldShowMicrophoneControl,
+                    allowCameraControl: dependencyContainer.appConfig.videoSettings.shouldShowCameraControl,
+                    showParticipantList: dependencyContainer.appConfig.meetingRoomSettings.showParticipantList,
+                    allowPictureInPicture: dependencyContainer.appConfig.meetingRoomSettings.allowPictureInPicture,
+                    allowDeviceSelection: dependencyContainer.appConfig.meetingRoomSettings.allowDeviceSelection,
+                    defaultLayoutMode: dependencyContainer.appConfig.meetingRoomSettings.defaultLayoutMode
+                )
             )
         )
         .enabledFeatures(dependencyContainer.meetingRoomEnabledFeatures)

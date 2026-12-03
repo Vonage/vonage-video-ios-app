@@ -84,7 +84,7 @@ appId: ${APP_ID}
 - assertVisible:
     id: "settings-captions-language-picker"
 
-# A fixed swipe stops short of the reset button when the form is taller.
+# Scroll to reveal General Section
 - scrollUntilVisible:
     element:
       id: "settings-reset-defaults-button"
