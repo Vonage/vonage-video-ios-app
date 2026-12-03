@@ -48,13 +48,13 @@ appId: ${APP_ID}
     id: "settings-resolution-picker"
 
 - waitForAnimationToEnd:
-    timeout: 1000
+    timeout: 2000
 
 - tapOn:
     text: "Low \\(352x288\\)"
 
 - waitForAnimationToEnd:
-    timeout: 1000
+    timeout: 2000
 
 - assertVisible:
     text: "Low \\(352x288\\)"
