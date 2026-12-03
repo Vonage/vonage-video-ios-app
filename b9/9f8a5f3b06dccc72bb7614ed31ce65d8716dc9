@@ -1,0 +1,24 @@
+.maestro/flows/settings-default-resolution-from-config.yaml
+  s_14f231b35a29d1::t_ecfe4357497784 51,57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b99f8a5f3b06dccc72bb7614ed31ce65d8716dc9",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_14f231b35a29d1": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_dd2d3441-cf9a-4153-9657-d8404bbe0ebe",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
