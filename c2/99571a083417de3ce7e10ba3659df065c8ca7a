@@ -1,0 +1,39 @@
+VERA/VERAApp/VERA/App/VERAApp.swift
+  s_14f231b35a29d1::t_40fe9370f70be2 388-389
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/MeetingRoomSDKContainer.swift
+  s_14f231b35a29d1::t_20b6fde9dd214f 344
+  s_14f231b35a29d1::t_cd1ea33545d51f 345-349
+VERA/VERAMeetingRoom/VERAMeetingRoom/MeetingRoomConfiguration.swift
+  h_2499cc15b3806e 53
+  s_14f231b35a29d1::t_b73ba4edaa27a0 41
+  s_14f231b35a29d1::t_cb1b266b552921 42-43,60-61,69
+VERA/VERAApp/VERA/App/DependencyContainer.swift
+  s_14f231b35a29d1::t_4e4961772945d3 282
+  s_14f231b35a29d1::t_f118d19a4ebba6 283-286,288,290-291
+VERA/VERAE2E/VERAE2ETests/Utils/E2EConfigurationTests.swift
+  s_14f231b35a29d1::t_3f8a0a3894f825 10
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDKTests/MeetingRoomSDKContainerTests.swift
+  s_14f231b35a29d1::t_24b8c03297e229 154,157-170
+  s_14f231b35a29d1::t_3d772affcc9538 155-156
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c299571a083417de3ce7e10ba3659df065c8ca7a",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_14f231b35a29d1": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_dd2d3441-cf9a-4153-9657-d8404bbe0ebe",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
