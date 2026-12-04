@@ -7,7 +7,7 @@ import Testing
 
 @testable import VERAE2E
 
-@Suite("E2EConfiguration — defaultResolutionOverride")
+@Suite("E2EConfiguration — defaultResolutionOverride", .serialized)
 struct E2EConfigurationTests {
 
     @Test("Returns nil when no override is set")
