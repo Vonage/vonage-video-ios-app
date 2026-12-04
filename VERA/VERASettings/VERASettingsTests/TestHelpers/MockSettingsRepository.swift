@@ -15,6 +15,9 @@ final actor MockSettingsRepository: PublisherSettingsRepository {
 
     private nonisolated let subject: CurrentValueRelay<PublisherSettingsPreferences, Never>
 
+    /// The preferences `reset()` reverts to.
+    private let defaultPreferences: PublisherSettingsPreferences
+
     private(set) var saveCallCount = 0
     private(set) var resetCallCount = 0
     private(set) var getPreferencesCallCount = 0
@@ -27,8 +30,12 @@ final actor MockSettingsRepository: PublisherSettingsRepository {
         subject.publisher
     }
 
-    init(initialPreferences: PublisherSettingsPreferences = .default) {
+    init(
+        initialPreferences: PublisherSettingsPreferences = .default,
+        defaultPreferences: PublisherSettingsPreferences = .default
+    ) {
         self.subject = CurrentValueRelay(initialPreferences)
+        self.defaultPreferences = defaultPreferences
     }
 
     func setShouldThrowOnSave(_ shouldThrow: Bool) {
@@ -52,7 +59,7 @@ final actor MockSettingsRepository: PublisherSettingsRepository {
 
     func reset() async {
         resetCallCount += 1
-        subject.send(.default)
+        subject.send(defaultPreferences)
     }
 
     /// Helper method for tests to update preferences with a closure
