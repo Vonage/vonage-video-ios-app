@@ -28,9 +28,35 @@ Code guarded by `#if ARCHIVING_ENABLED … #endif` is only compiled when that fl
 
 `meetingRoomSettings.allowCaptionTranslation` has no compilation condition. It is a runtime flag that enables `MeetingRoomFeature.captionsTranslation`, which adds a Captions section to Settings where each user picks the language their captions are translated into, including their own. It only takes effect together with `allowCaptions`, and it defaults to `false` when the key is missing. Translation is a private beta feature of the Vonage Video API, so it must be enabled for your project.
 
-`meetingRoomSettings.allowPostCallTranscription` has no compilation condition. It is a runtime flag that enables `MeetingRoomFeature.postCallTranscription` in the meeting room SDK, which adds a Start/Stop transcription button next to the Record button. Transcription runs as a separate archive from the recording, so both can run at the same time. It requires a backend whose `startArchive` endpoint supports `withTranscription`.
+`meetingRoomSettings.allowPostCallTranscription` is also a runtime flag. See [Post-call Transcription](#post-call-transcription) below.
 
-When the meeting ends, the goodbye page lists the transcript under **Download session content** as a "Transcription N" row next to any "Recording N" rows. Transcription archives are the individual-stream archives with `hasTranscription` set; their download comes from the nested `transcription` object returned by `searchArchives`, not from the archive's own `url`. The list keeps polling until every archive and transcript has left the `requested`/`started`/`paused`/`stopped` statuses, so a transcript still processing after its parent archive is `uploaded` or `available` keeps the row in its loading state. Tapping **Download** on a transcription saves the zip to a temporary file and opens the share sheet, instead of opening the recording URL.
+### Post-call Transcription
+
+```json
+"meetingRoomSettings": {
+  "allowPostCallTranscription": true
+}
+```
+
+| | |
+|---|---|
+| Key | `meetingRoomSettings.allowPostCallTranscription` |
+| Type | runtime flag, no compilation condition |
+| Default | `false` when the key is missing (the checked-in `app-config.json` sets it to `true`) |
+| Enables | `MeetingRoomFeature.postCallTranscription` in `VERAMeetingRoomSDK` |
+| Vonage docs | [Post-Call Transcriptions](https://developer.vonage.com/en/video/guides/transcription) · [supported languages](https://developer.vonage.com/en/video/guides/transcription-supported-languages) |
+
+[Post-call transcription](https://developer.vonage.com/en/video/guides/transcription) is a Vonage Video API archive feature. When an archive is started with `hasTranscription`, Vonage produces a transcript of the call once the archive is complete, plus an AI-generated summary if requested. It works with individual-stream archives only, not composed ones. Transcription is billed per minute. Check the Vonage guide for pricing and supported languages.
+
+**In the meeting room.** The flag adds a **Start Transcription** / **Stop Transcription** button next to the Record button. Starting it shows a confirmation sheet with an **Include AI summary** toggle. Transcription runs as a separate archive from the recording (its `name` and `multiArchiveTag` are both `transcription`, which is how the app tells the two apart in session events), so a recording and a transcription can run at the same time, and stopping one never stops the other.
+
+**AI summary default.** The toggle on the start sheet is pre-selected from **Settings → General → Include AI Summary in Transcriptions**, which defaults to on. That setting is only shown when this flag is on. When `meetingRoomSettings.allowSettings` is `false`, there is no in-call setting to read, and the start sheet always opens with the summary on.
+
+**Backend requirement.** The app starts the transcription through the backend's `v2/startArchive` endpoint with `withTranscription: true` and a complete `archiveOptions` object: `outputMode: "individual"`, `hasAudio: true`, `hasVideo: false`, `hasTranscription: true`, and `transcriptionProperties.hasSummary`. The backend must accept these fields. Recordings omit both fields, so a backend without transcription support keeps working for recordings.
+
+**After the call.** The goodbye page lists the transcript under **Download session content** as a "Transcription N" row next to any "Recording N" rows. Transcription archives are the individual-stream archives with `hasTranscription` set. Their download comes from the nested `transcription` object returned by `searchArchives`, not from the archive's own `url`. The list keeps polling until every archive and every transcript has left the `requested`, `started`, `paused` and `stopped` statuses. A transcript can still be processing after its parent archive is `uploaded` or `available`, and its row stays in the loading state until it is ready. Tapping **Download** on a transcription saves the zip to a temporary file and opens the share sheet. A recording opens its URL instead.
+
+> **Note:** The goodbye-page list is built by `VERAArchiving` and compiled only under `ARCHIVING_ENABLED`. With `allowPostCallTranscription: true` and `allowArchiving: false`, the Start/Stop Transcription button still works, but the app shows no transcript list after the call. Keep `allowArchiving` on if users need to download transcripts in the app.
 
 ### Accessing Configuration in Code
 
