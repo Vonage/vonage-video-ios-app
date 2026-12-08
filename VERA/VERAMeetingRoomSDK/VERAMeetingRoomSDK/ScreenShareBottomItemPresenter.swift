@@ -11,9 +11,11 @@ import VERAScreenShare
 struct ScreenShareBottomItemPresenter: BottomItemPresentable {
     private let actionTrigger = PassthroughSubject<Void, Never>()
     private let extensionId: String
+    private let captureController: (any ScreenCaptureControlling)?
 
-    init(extensionId: String) {
+    init(extensionId: String, captureController: (any ScreenCaptureControlling)?) {
         self.extensionId = extensionId
+        self.captureController = captureController
     }
 
     var id: String { "screen-share-button" }
@@ -33,7 +35,7 @@ struct ScreenShareBottomItemPresenter: BottomItemPresentable {
 
     func performAction() {
         if ScreenShareAvailability.usesSystemContentPicker {
-            ScreenShareUIBridge.shared.present()
+            captureController?.presentPicker()
         } else {
             actionTrigger.send()
         }

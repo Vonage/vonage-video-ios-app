@@ -57,30 +57,8 @@ struct VonageScreenSharePluginTests {
         #expect(repository.saved == nil)
     }
 
-    @Test("callDidStart installs the system picker hook only when capture is available")
-    func callDidStartPickerHookMatchesAvailability() async throws {
-        await MainActor.run { ScreenShareUIBridge.shared.presentSystemPicker = nil }
-        let repository = InMemoryScreenShareCredentialsRepository()
-        let plugin = makeSUT(repository: repository)
-
-        try await plugin.callDidStart([
-            "applicationId": "app-123",
-            "sessionId": "session-abc",
-            "token": "token-xyz",
-            "username": "a-username",
-        ])
-
-        let installed = await MainActor.run { ScreenShareUIBridge.shared.presentSystemPicker != nil }
-        #expect(installed == ScreenShareAvailability.usesSystemContentPicker)
-
-        try await plugin.callDidEnd()
-        let cleared = await MainActor.run { ScreenShareUIBridge.shared.presentSystemPicker == nil }
-        #expect(cleared)
-    }
-
-    @Test("callDidStart activates an injected capturer and the button presents it")
+    @Test("callDidStart activates an injected capturer and callDidEnd deactivates it")
     func callDidStartActivatesInjectedCapturer() async throws {
-        await MainActor.run { ScreenShareUIBridge.shared.presentSystemPicker = nil }
         let controller = CaptureControllerSpy()
         let plugin = VonageScreenSharePlugin(
             credentialsRepository: InMemoryScreenShareCredentialsRepository(),
@@ -96,16 +74,11 @@ struct VonageScreenSharePluginTests {
         #expect(controller.activated == 1)
         #expect(controller.consumer != nil)
 
-        await MainActor.run { ScreenShareUIBridge.shared.present() }
-        #expect(controller.presented == 1)
-
         try await plugin.callDidStart(userInfo)
         #expect(controller.activated == 2)
 
         try await plugin.callDidEnd()
         #expect(controller.deactivated == 1)
-        let cleared = await MainActor.run { ScreenShareUIBridge.shared.presentSystemPicker == nil }
-        #expect(cleared)
     }
 
     // MARK: - Helpers

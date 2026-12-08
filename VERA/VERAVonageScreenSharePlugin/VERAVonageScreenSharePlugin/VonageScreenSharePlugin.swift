@@ -68,7 +68,7 @@ public final class VonageScreenSharePlugin: VonagePlugin {
             username: username)
 
         credentialsRepository.save(credentials)
-        await startInProcessCapture(credentials)
+        startInProcessCapture(credentials)
     }
 
     /// Clears the stored credentials from the shared App Group and signals
@@ -78,25 +78,17 @@ public final class VonageScreenSharePlugin: VonagePlugin {
         postStopBroadcastNotification()
         captureController?.deactivate()
         publisherLock.withLock { $0 = nil }
-        await MainActor.run {
-            ScreenShareUIBridge.shared.presentSystemPicker = nil
-        }
     }
 
     /// On iOS 27 the picker and a second Vonage session publish the share in-process.
     /// Earlier systems keep the broadcast extension and only need the saved credentials.
-    private func startInProcessCapture(_ credentials: ScreenShareCredentials) async {
+    private func startInProcessCapture(_ credentials: ScreenShareCredentials) {
         guard let captureController else { return }
         publisherLock.withLock { $0 }?.captureDidStop()
         let publisher = InProcessScreenSharePublisher(credentials: credentials)
         publisherLock.withLock { $0 = publisher }
         captureController.setFrameConsumer(publisher)
         captureController.activate()
-        await MainActor.run {
-            ScreenShareUIBridge.shared.presentSystemPicker = { [captureController] in
-                captureController.presentPicker()
-            }
-        }
     }
 
     /// Post Darwin notification to signal the broadcast extension to stop

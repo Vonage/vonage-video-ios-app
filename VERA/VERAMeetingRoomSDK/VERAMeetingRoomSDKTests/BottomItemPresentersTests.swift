@@ -92,7 +92,10 @@ struct BottomItemPresentersTests {
     @Test("Screen share presenter exposes metadata and hidden accessory")
     @MainActor
     func screenSharePresenterExposesMetadataAndHiddenAccessory() {
-        let sut = ScreenShareBottomItemPresenter(extensionId: "com.vonage.test.BroadcastExtension")
+        let controller = ScreenCaptureControllerSpy()
+        let sut = ScreenShareBottomItemPresenter(
+            extensionId: "com.vonage.test.BroadcastExtension",
+            captureController: controller)
 
         #expect(sut.id == "screen-share-button")
         #expect(sut.label == String(localized: "Share Screen"))
@@ -112,7 +115,17 @@ struct BottomItemPresentersTests {
         }
 
         sut.performAction()
+        #expect(controller.presented == (ScreenShareAvailability.usesSystemContentPicker ? 1 : 0))
     }
+}
+
+private final class ScreenCaptureControllerSpy: ScreenCaptureControlling, @unchecked Sendable {
+    private(set) var presented = 0
+
+    func activate() {}
+    func deactivate() {}
+    func presentPicker() { presented += 1 }
+    func setFrameConsumer(_ consumer: (any ScreenShareFrameConsuming & Sendable)?) {}
 }
 
 private final class SendReactionUseCaseSpy: SendReactionUseCase {

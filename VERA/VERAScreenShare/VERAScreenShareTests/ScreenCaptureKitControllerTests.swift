@@ -9,21 +9,6 @@ import os
 
 @testable import VERAScreenShare
 
-@Suite("Screen share UI bridge")
-struct ScreenShareUIBridgeTests {
-    @Test("present runs the installed hook")
-    @MainActor
-    func presentRunsTheInstalledHook() {
-        var calls = 0
-        ScreenShareUIBridge.shared.presentSystemPicker = { calls += 1 }
-        ScreenShareUIBridge.shared.present()
-        #expect(calls == 1)
-        ScreenShareUIBridge.shared.presentSystemPicker = nil
-        ScreenShareUIBridge.shared.present()
-        #expect(calls == 1)
-    }
-}
-
 #if canImport(ScreenCaptureKit)
     import ScreenCaptureKit
 

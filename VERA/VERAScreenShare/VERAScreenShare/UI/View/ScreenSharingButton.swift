@@ -32,6 +32,7 @@
 
         private let state: ScreenSharingButtonState
         private let preferredExtension: String?
+        private let onPresentSystemPicker: (() -> Void)?
         private let actionTrigger = PassthroughSubject<Void, Never>()
 
         // MARK: - Initialization
@@ -40,12 +41,15 @@
         /// - Parameters:
         ///   - state: The current state of the button.
         ///   - preferredExtension: The bundle ID of the Broadcast Upload Extension.
+        ///   - onPresentSystemPicker: Presents the system content picker when ScreenCaptureKit is used.
         public init(
             state: ScreenSharingButtonState = .idle,
-            preferredExtension: String? = "com.vonage.VERA.BroadcastExtension"
+            preferredExtension: String? = "com.vonage.VERA.BroadcastExtension",
+            onPresentSystemPicker: (() -> Void)? = nil
         ) {
             self.state = state
             self.preferredExtension = preferredExtension
+            self.onPresentSystemPicker = onPresentSystemPicker
         }
 
         // MARK: - Body
@@ -57,7 +61,7 @@
                     image: VERACommonUIAsset.Images.screenShareSolid.swiftUIImage
                 ) {
                     if ScreenShareAvailability.usesSystemContentPicker {
-                        ScreenShareUIBridge.shared.present()
+                        onPresentSystemPicker?()
                     } else {
                         actionTrigger.send()
                     }
