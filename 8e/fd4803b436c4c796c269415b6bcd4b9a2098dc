@@ -1,0 +1,45 @@
+VERA/VERAScreenShare/VERAScreenShare/Wireframe/ScreenShareFactory.swift
+  s_10d6cbbdb8c32e::t_e74ffff24a57f7 22,26-27,30-31
+VERA/VERAVonageScreenSharePlugin/VERAVonageScreenSharePluginTests/VonageScreenSharePluginTests.swift
+  s_10d6cbbdb8c32e::t_71cf40fd029767 60
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/MeetingRoomSDKContainer.swift
+  s_10d6cbbdb8c32e::t_21771a2498b88e 339-341,343-344
+VERA/VERAVonageScreenSharePlugin/VERAVonageScreenSharePlugin/VonageScreenSharePlugin.swift
+  s_10d6cbbdb8c32e::t_4e9df2bfa6cfca 85
+  s_10d6cbbdb8c32e::t_5d947b6e022312 71
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDKTests/BottomItemPresentersTests.swift
+  s_10d6cbbdb8c32e::t_3763a0fa5f58d7 95-98,118,122-128
+  s_10d6cbbdb8c32e::t_43cab3c56a26b3 129-130
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/BottomBarButtonsAssembler.swift
+  s_10d6cbbdb8c32e::t_14dafd121dc534 216-218
+VERA/VERAScreenShare/VERAScreenShare/UI/View/ScreenSharingButton.swift
+  s_10d6cbbdb8c32e::t_4e6fb7e0b8b4ec 35,44,47-48,52
+  s_10d6cbbdb8c32e::t_40fc48f400ad65 64
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/ScreenShareBottomItemPresenter.swift
+  s_94f9c78b9c1b52::t_9ad15ab4dcdcec 38
+  s_10d6cbbdb8c32e::t_e441dcde388af1 14,16,18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "8efd4803b436c4c796c269415b6bcd4b9a2098dc",
+  "prompts": {},
+  "sessions": {
+    "s_10d6cbbdb8c32e": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_44360582-bb9c-439e-bf1c-5bd39a4a0e33",
+        "model": "auto"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    },
+    "s_94f9c78b9c1b52": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1796336613804382000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    }
+  }
+}
