@@ -6,9 +6,14 @@ import CoreImage
 import CoreMedia
 import CoreVideo
 import Foundation
+import ImageIO
 import OpenTok
 import VERAScreenShare
 import os
+
+#if canImport(ScreenCaptureKit)
+    import ScreenCaptureKit
+#endif
 
 /// Feeds ScreenCaptureKit frames into the Vonage SDK through one owned BGRA buffer.
 ///
@@ -42,9 +47,14 @@ final class InProcessScreenShareCapturer: NSObject, OTVideoCapture, @unchecked S
     nonisolated(unsafe) private var retransmitTimer: DispatchSourceTimer?
     nonisolated(unsafe) private var lastOrientation: OTVideoOrientation = .up
     private let ciContext = CIContext(options: [.useSoftwareRenderer: false])
+    private let interfaceOrientation: @Sendable () -> OTVideoOrientation
 
-    init(retransmitInterval: DispatchTimeInterval = .milliseconds(250)) {
+    init(
+        retransmitInterval: DispatchTimeInterval = .milliseconds(250),
+        interfaceOrientation: @escaping @Sendable () -> OTVideoOrientation = { .up }
+    ) {
         self.retransmitInterval = retransmitInterval
+        self.interfaceOrientation = interfaceOrientation
         super.init()
     }
 
@@ -162,8 +172,8 @@ final class InProcessScreenShareCapturer: NSObject, OTVideoCapture, @unchecked S
             state.lastFrameTimestamp = timestamp
             state.timestampCycle = state.captureCycle
         }
-        lastOrientation = .up
-        deliver(output, timestamp: timestamp, orientation: .up)
+        lastOrientation = Self.orientation(of: sampleBuffer) ?? interfaceOrientation()
+        deliver(output, timestamp: timestamp, orientation: lastOrientation)
         scheduleRetransmission(expectedGeneration: generation)
     }
 
@@ -249,6 +259,28 @@ final class InProcessScreenShareCapturer: NSObject, OTVideoCapture, @unchecked S
         consumer?.consumeFrame(videoFrame)
     }
 
+    /// The rotation ScreenCaptureKit attaches to a frame, or `nil` when it attaches none.
+    ///
+    /// iOS 27 declares the key but did not fill it on device, so callers fall back to the interface orientation.
+    static func orientation(of sampleBuffer: CMSampleBuffer) -> OTVideoOrientation? {
+        var raw: UInt32?
+        #if canImport(ScreenCaptureKit)
+            if #available(iOS 27, *),
+                let attachments = CMSampleBufferGetSampleAttachmentsArray(
+                    sampleBuffer, createIfNecessary: false) as? [[SCStreamFrameInfo: Any]]
+            {
+                raw = (attachments.first?[.videoOrientation] as? NSNumber)?.uint32Value
+            }
+        #endif
+        return orientation(rawValue: raw)
+    }
+
+    /// Maps a `CGImagePropertyOrientation` raw value. A missing or unknown value gives `nil`.
+    static func orientation(rawValue: UInt32?) -> OTVideoOrientation? {
+        guard let rawValue, let orientation = CGImagePropertyOrientation(rawValue: rawValue) else { return nil }
+        return orientation.otOrientation
+    }
+
     private func prepareBuffer(width srcWidth: Int, height srcHeight: Int) {
         let size = ScreenShareFrameSize.outputSize(inputWidth: srcWidth, inputHeight: srcHeight)
         let currentFormat = videoFrame.format
@@ -276,5 +308,17 @@ final class InProcessScreenShareCapturer: NSObject, OTVideoCapture, @unchecked S
             &newBuffer)
         guard status == kCVReturnSuccess, let newBuffer else { return }
         pixelBuffer = newBuffer
+    }
+}
+
+extension CGImagePropertyOrientation {
+    /// The SDK has no mirrored orientations, so mirrored values keep only their rotation.
+    fileprivate var otOrientation: OTVideoOrientation {
+        switch self {
+        case .up, .upMirrored: .up
+        case .down, .downMirrored: .down
+        case .left, .leftMirrored: .left
+        case .right, .rightMirrored: .right
+        }
     }
 }

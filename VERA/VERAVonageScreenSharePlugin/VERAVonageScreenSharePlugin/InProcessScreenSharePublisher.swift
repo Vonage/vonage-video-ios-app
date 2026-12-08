@@ -14,8 +14,9 @@ import VERAScreenShare
 final class InProcessScreenSharePublisher: NSObject, ScreenShareFrameConsuming, @unchecked Sendable {
     private let logger = Logger(subsystem: "com.vonage.vera", category: "ScreenShare")
     private let credentials: ScreenShareCredentials
+    private let orientationObserver: InterfaceOrientationObserver
     /// A closed capturer cannot start again, so each share gets a fresh one.
-    private let capturerLock = OSAllocatedUnfairLock(initialState: InProcessScreenShareCapturer())
+    private let capturerLock: OSAllocatedUnfairLock<InProcessScreenShareCapturer>
 
     /// Session and publisher are used on the main queue.
     nonisolated(unsafe) private(set) var session: OTSession?
@@ -24,7 +25,14 @@ final class InProcessScreenSharePublisher: NSObject, ScreenShareFrameConsuming, 
 
     init(credentials: ScreenShareCredentials) {
         self.credentials = credentials
+        let observer = InterfaceOrientationObserver()
+        orientationObserver = observer
+        capturerLock = OSAllocatedUnfairLock(initialState: Self.makeCapturer(observer))
         super.init()
+    }
+
+    private static func makeCapturer(_ observer: InterfaceOrientationObserver) -> InProcessScreenShareCapturer {
+        InProcessScreenShareCapturer(interfaceOrientation: { observer.current })
     }
 
     var capturer: InProcessScreenShareCapturer {
@@ -59,9 +67,10 @@ final class InProcessScreenSharePublisher: NSObject, ScreenShareFrameConsuming, 
         dispatchPrecondition(condition: .onQueue(.main))
         guard session == nil else { return }
         if didStop {
-            capturerLock.withLock { $0 = InProcessScreenShareCapturer() }
+            capturerLock.withLock { $0 = Self.makeCapturer(orientationObserver) }
             didStop = false
         }
+        MainActor.assumeIsolated { orientationObserver.start() }
 
         let settings = OTSessionSettings()
         settings.singlePeerConnection = true
@@ -128,6 +137,7 @@ final class InProcessScreenSharePublisher: NSObject, ScreenShareFrameConsuming, 
         dispatchPrecondition(condition: .onQueue(.main))
         guard !didStop else { return }
         didStop = true
+        MainActor.assumeIsolated { orientationObserver.stop() }
         capturer.close()
         var error: OTError?
         session?.disconnect(&error)

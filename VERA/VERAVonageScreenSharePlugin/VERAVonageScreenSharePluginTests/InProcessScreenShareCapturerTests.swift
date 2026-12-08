@@ -5,8 +5,10 @@
 import CoreMedia
 import CoreVideo
 import Darwin
+import ImageIO
 import OpenTok
 import Testing
+import UIKit
 import os
 
 @testable import VERAVonageScreenSharePlugin
@@ -99,6 +101,59 @@ struct InProcessScreenShareCapturerTests {
         #expect(consumer.count == 1)
         try await Task.sleep(nanoseconds: 50_000_000)
     }
+
+    @Test(
+        "ScreenCaptureKit orientations map to SDK rotations, mirroring dropped",
+        arguments: [
+            (CGImagePropertyOrientation.up, OTVideoOrientation.up),
+            (.upMirrored, .up),
+            (.down, .down),
+            (.downMirrored, .down),
+            (.left, .left),
+            (.leftMirrored, .left),
+            (.right, .right),
+            (.rightMirrored, .right),
+        ])
+    func mapsAttachedOrientation(source: CGImagePropertyOrientation, expected: OTVideoOrientation) {
+        #expect(InProcessScreenShareCapturer.orientation(rawValue: source.rawValue) == expected)
+    }
+
+    @Test("Without an attached orientation, frames carry the interface orientation")
+    func fallsBackToInterfaceOrientation() throws {
+        #expect(InProcessScreenShareCapturer.orientation(rawValue: nil) == nil)
+        #expect(InProcessScreenShareCapturer.orientation(rawValue: 99) == nil)
+
+        let interface = OSAllocatedUnfairLock(initialState: OTVideoOrientation.up)
+        let capturer = InProcessScreenShareCapturer(
+            retransmitInterval: .seconds(30),
+            interfaceOrientation: { interface.withLock { $0 } })
+        let consumer = FrameDeliverySpy()
+        capturer.videoCaptureConsumer = consumer
+        capturer.sessionDidConnect()
+        #expect(capturer.start() == 0)
+
+        capturer.consumeVideoSampleBuffer(try makeImageSampleBuffer(timestamp: 0))
+        #expect(consumer.lastOrientation == .up)
+
+        interface.withLock { $0 = .left }
+        capturer.consumeVideoSampleBuffer(try makeImageSampleBuffer(timestamp: 50))
+        #expect(consumer.count == 2)
+        #expect(consumer.lastOrientation == .left)
+        _ = capturer.stop()
+    }
+
+    @Test(
+        "Interface orientations map to SDK rotations",
+        arguments: [
+            (UIInterfaceOrientation.portrait, OTVideoOrientation.up),
+            (.portraitUpsideDown, .down),
+            (.landscapeLeft, .left),
+            (.landscapeRight, .right),
+            (.unknown, .up),
+        ])
+    func mapsInterfaceOrientation(source: UIInterfaceOrientation, expected: OTVideoOrientation) {
+        #expect(InterfaceOrientationObserver.videoOrientation(for: source) == expected)
+    }
 }
 
 private func makeImageSampleBuffer(timestamp: Int64) throws -> CMSampleBuffer {
@@ -141,11 +196,15 @@ private func makeImageSampleBuffer(timestamp: Int64) throws -> CMSampleBuffer {
 }
 
 private final class FrameDeliverySpy: NSObject, OTVideoCaptureConsumer, @unchecked Sendable {
-    private let lock = OSAllocatedUnfairLock(initialState: 0)
-    var count: Int { lock.withLock { $0 } }
+    private let lock = OSAllocatedUnfairLock(initialState: (count: 0, orientation: OTVideoOrientation.up))
+    var count: Int { lock.withLock { $0.count } }
+    var lastOrientation: OTVideoOrientation { lock.withLock { $0.orientation } }
 
     func consumeFrame(_ frame: OTVideoFrame) {
-        lock.withLock { $0 += 1 }
+        lock.withLock {
+            $0.count += 1
+            $0.orientation = frame.orientation
+        }
     }
 
     func consumeImageBuffer(
