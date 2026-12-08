@@ -1,0 +1,25 @@
+VERA/Scripts/generate-app-config.py
+  s_537b9f3e780d64::t_35abac652a2d59 143
+  h_2499cc15b3806e 149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0046e4beb518dc32e4ddbe1e6320c761a9b2aa3f",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_537b9f3e780d64": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_3c7a30ed-b27a-422d-b4ab-762be7ad786e",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+.github/workflows/validate-config-schemas.yml
+  h_2499cc15b3806e 51-52
+  s_537b9f3e780d64::t_ffe5a46048b7dc 31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3ab1fe3c61e26c300182a967cba247dbe20c97a5",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_537b9f3e780d64": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_3c7a30ed-b27a-422d-b4ab-762be7ad786e",
+        "model": "auto"
+      },
+      "human_author": null
+    }
+  }
+}
