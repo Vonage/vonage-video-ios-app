@@ -17,77 +17,39 @@ be ready before the workspace is generated. Afterwards, `tuist install` download
 the SPM dependencies and `tuist generate --no-open` generates `VERA.xcworkspace`.
 The SPM accessors are generated last because they depend on the assets Tuist derives.
 
-<div align="center">
-<svg viewBox="0 0 680 710" width="680" height="710" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Internal flow of builder.sh: preflight for Xcode, Homebrew, Python 3, and Tuist; configuration, generation, SPM assets, and optional launch">
-  <defs>
-    <marker id="builder-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M2 1L8 5L2 9" fill="none" stroke="#9a9a9a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-  <!-- Group container -->
-  <rect x="20" y="170" width="640" height="220" rx="10" fill="none" stroke="#e5e5e5" stroke-width="1" stroke-dasharray="5 4"/>
-  <text x="340" y="190" text-anchor="middle" font-size="12" fill="#727272">Preparation before Tuist</text>
-  <!-- Connectors -->
-  <line x1="340" y1="80" x2="340" y2="92" stroke="#9a9a9a" stroke-width="1" marker-end="url(#builder-arrow)"/>
-  <line x1="340" y1="144" x2="340" y2="170" stroke="#9a9a9a" stroke-width="1" marker-end="url(#builder-arrow)"/>
-  <line x1="340" y1="390" x2="340" y2="414" stroke="#9a9a9a" stroke-width="1" marker-end="url(#builder-arrow)"/>
-  <line x1="340" y1="470" x2="340" y2="490" stroke="#9a9a9a" stroke-width="1" marker-end="url(#builder-arrow)"/>
-  <line x1="340" y1="546" x2="340" y2="566" stroke="#9a9a9a" stroke-width="1" marker-end="url(#builder-arrow)"/>
-  <line x1="340" y1="624" x2="340" y2="644" stroke="#9a9a9a" stroke-width="1" marker-end="url(#builder-arrow)"/>
-  <!-- Nodes -->
-  <g>
-    <rect x="190" y="18" width="300" height="62" rx="8" fill="#e7e8fd" stroke="#343ced" stroke-width="1.5"/>
-    <text x="340" y="34" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#343ced">builder.sh</text>
-    <text x="340" y="50" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#343ced">Setup preflight</text>
-    <text x="340" y="66" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#343ced">Xcode · Homebrew · Python 3 · Tuist</text>
-  </g>
-  <g>
-    <rect x="250" y="92" width="180" height="52" rx="8" fill="#f6f6f6" stroke="#e5e5e5" stroke-width="0.5"/>
-    <text x="340" y="112" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#1b1b1b">Prepare inputs</text>
-    <text x="340" y="129" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#727272">root JSON → Config/</text>
-  </g>
-  <g>
-    <rect x="35" y="205" width="290" height="70" rx="8" fill="#f6f6f6" stroke="#e5e5e5" stroke-width="0.5"/>
-    <text x="180" y="230" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#1b1b1b">AppConfig.swift</text>
-    <text x="180" y="251" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#727272">app-config.json → Swift model</text>
-  </g>
-  <g>
-    <rect x="355" y="205" width="290" height="70" rx="8" fill="#f6f6f6" stroke="#e5e5e5" stroke-width="0.5"/>
-    <text x="500" y="230" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#1b1b1b">API environment</text>
-    <text x="500" y="251" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#727272">URL → Swift + entitlements</text>
-  </g>
-  <g>
-    <rect x="35" y="290" width="290" height="70" rx="8" fill="#f6f6f6" stroke="#e5e5e5" stroke-width="0.5"/>
-    <text x="180" y="315" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#1b1b1b">Theme + styles</text>
-    <text x="180" y="336" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#727272">theme.json → defaults</text>
-  </g>
-  <g>
-    <rect x="355" y="290" width="290" height="70" rx="8" fill="#f6f6f6" stroke="#e5e5e5" stroke-width="0.5"/>
-    <text x="500" y="315" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#1b1b1b">Signing.xcconfig</text>
-    <text x="500" y="336" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#727272">kept as-is; created if missing</text>
-  </g>
-  <g>
-    <rect x="240" y="414" width="200" height="56" rx="8" fill="#f6f6f6" stroke="#e5e5e5" stroke-width="0.5"/>
-    <text x="340" y="433" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#1b1b1b">tuist install</text>
-    <text x="340" y="452" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#727272">SPM dependencies</text>
-  </g>
-  <g>
-    <rect x="240" y="490" width="200" height="56" rx="8" fill="#f6f6f6" stroke="#e5e5e5" stroke-width="0.5"/>
-    <text x="340" y="509" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#1b1b1b">tuist generate</text>
-    <text x="340" y="528" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#727272">workspace + Derived</text>
-  </g>
-  <g>
-    <rect x="240" y="566" width="200" height="58" rx="8" fill="#f6f6f6" stroke="#e5e5e5" stroke-width="0.5"/>
-    <text x="340" y="588" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#1b1b1b">SPM asset accessors</text>
-    <text x="340" y="607" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#727272">from derived assets</text>
-  </g>
-  <g>
-    <rect x="240" y="644" width="200" height="50" rx="8" fill="#f6f6f6" stroke="#e5e5e5" stroke-width="0.5"/>
-    <text x="340" y="663" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#1b1b1b">Optional run</text>
-    <text x="340" y="680" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#727272">simulator or device</text>
-  </g>
-</svg>
-</div>
+```mermaid
+flowchart TD
+    builder["builder.sh<br/>Setup preflight<br/>Xcode · Homebrew · Python 3 · Tuist"]
+    inputs["Prepare inputs<br/>root JSON → Config/"]
+    install["tuist install<br/>SPM dependencies"]
+    generate["tuist generate<br/>workspace + Derived"]
+    assets["SPM asset accessors<br/>from derived assets"]
+    run["Optional run<br/>simulator or device"]
+
+    builder --> inputs
+    inputs --> prep
+
+    subgraph prep["Preparation before Tuist"]
+        direction LR
+        config["AppConfig.swift<br/>app-config.json → Swift model"]
+        env["API environment<br/>URL → Swift + entitlements"]
+        theme["Theme + styles<br/>theme.json → defaults"]
+        signing["Signing.xcconfig<br/>kept as-is; created if missing"]
+        config ~~~ env ~~~ theme ~~~ signing
+    end
+
+    prep --> install --> generate --> assets --> run
+
+    classDef entry fill:#e7e8fd,stroke:#343ced,stroke-width:2px,color:#343ced,font-weight:600
+    classDef step fill:#f6f6f6,stroke:#c7c7c7,stroke-width:1px,color:#1b1b1b
+    classDef optional fill:#fff4e0,stroke:#e8a33d,stroke-width:1px,color:#7a4a00
+
+    class builder entry
+    class inputs,install,generate,assets,config,env,theme,signing step
+    class run optional
+
+    style prep fill:#fafafa,stroke:#d0d0d0,stroke-dasharray:4 3
+```
 
 Generation/configuration failures stop the process; the launch step is interactive
 and best-effort.
