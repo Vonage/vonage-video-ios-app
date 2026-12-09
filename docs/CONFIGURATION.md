@@ -11,20 +11,35 @@ Regenerating after any config or theme change is a single command from the `VERA
 1. Adds the corresponding module targets as dependencies.
 2. Sets Swift compilation conditions so conditional compilation blocks are respected.
 
-Meeting-room features (chat, captions, reactions, screen share) are **not** in this table — they are always compiled via `VERAMeetingRoomSDK` and gated at runtime by `MeetingRoomFeature` / `DependencyContainer.meetingRoomEnabledFeatures`.
+Meeting-room features (chat, captions, reactions, screen share, etc.) are always compiled via `VERAMeetingRoomSDK` — they have no compilation condition and are gated purely at runtime by `MeetingRoomFeature` / `DependencyContainer.meetingRoomEnabledFeatures`. Some keys (`allowBackgroundEffects`, `allowAdvancedNoiseSuppression`, `allowAudioDiagnostics`, `allowArchiving`, `allowFeedback`) drive **both** a compile-time condition (for `VERAApp`'s own non-meeting-room screens) **and** a runtime `MeetingRoomFeature` (for the in-call UI).
 
 ### Flag Mapping
 
-| `app-config.json` key | Swift condition | Module enabled |
-|---|---|---|
-| `meetingRoomSettings.allowArchiving` | `ARCHIVING_ENABLED` | VERAArchiving + VERAVonageArchivingPlugin |
-| `videoSettings.allowBackgroundEffects` | `BACKGROUND_EFFECTS_ENABLED` | VERABackgroundEffects |
-| `waitingRoomSettings.allowSettings` | `SETTINGS_ENABLED` | VERASettings + VERAVonageSettingsPlugin |
-| `audioSettings.allowAdvancedNoiseSuppression` | `AUDIOEFFECTS_ENABLED` | VERAAudioEffects |
-| `audioSettings.allowAudioDiagnostics` | `AUDIODIAGNOSTICS_ENABLED` | VERAAudioDiagnostics |
-| `meetingRoomSettings.allowFeedback` | `FEEDBACK_ENABLED` | VERAFeedback |
+| `app-config.json` key | Gate type | Swift condition / runtime feature | Module or effect |
+|---|---|---|---|
+| `meetingRoomSettings.allowArchiving` | Compile + Runtime | `ARCHIVING_ENABLED` / `MeetingRoomFeature.archiving` | VERAArchiving + VERAVonageArchivingPlugin |
+| `videoSettings.allowBackgroundEffects` | Compile + Runtime | `BACKGROUND_EFFECTS_ENABLED` / `MeetingRoomFeature.backgroundEffects` | VERABackgroundEffects |
+| `waitingRoomSettings.allowSettings` | Compile | `SETTINGS_ENABLED` | VERASettings + VERAVonageSettingsPlugin (pre-call settings sheet) |
+| `audioSettings.allowAdvancedNoiseSuppression` | Compile + Runtime | `AUDIOEFFECTS_ENABLED` / `MeetingRoomFeature.audioEffects` | VERAAudioEffects |
+| `audioSettings.allowAudioDiagnostics` | Compile + Runtime | `AUDIODIAGNOSTICS_ENABLED` / `MeetingRoomFeature.audioDiagnostics` | VERAAudioDiagnostics |
+| `meetingRoomSettings.allowFeedback` | Compile + Runtime | `FEEDBACK_ENABLED` / `MeetingRoomFeature.feedback` | VERAFeedback |
+| `authSettings.allowAuthentication` | Compile | `AUTHENTICATION_ENABLED` | Gates auth code in `VERAApp`; no dedicated module |
+| `authSettings.idProviders` contains `"okta"` | Compile | `OKTA_ENABLED` | VERAOKTA |
+| `meetingRoomSettings.allowChat` | Runtime | `MeetingRoomFeature.chat` | In-call text chat |
+| `meetingRoomSettings.allowCaptions` | Runtime | `MeetingRoomFeature.captions` | In-call live captions |
+| `meetingRoomSettings.allowCaptionTranslation` | Runtime | `MeetingRoomFeature.captionsTranslation` | Per-user caption translation; requires `allowCaptions` (see below) |
+| `meetingRoomSettings.allowEmojis` | Runtime | `MeetingRoomFeature.reactions` | Emoji reactions |
+| `meetingRoomSettings.allowPictureInPicture` | Runtime | `MeetingRoomFeature.pictureInPicture` | Picture-in-picture (iOS only; excluded from `meetingRoomEnabledFeatures` on macOS) |
+| `meetingRoomSettings.allowPostCallTranscription` | Runtime | `MeetingRoomFeature.postCallTranscription` | Start/Stop transcription button; requires backend `withTranscription` support (see below) |
+| `meetingRoomSettings.allowScreenShare` | Runtime | `MeetingRoomFeature.screenShare` | Screen sharing via ReplayKit; disabled when running as a Mac Catalyst app |
+| `meetingRoomSettings.allowSettings` | Runtime | `MeetingRoomFeature.settings` | In-call Settings panel (distinct from `waitingRoomSettings.allowSettings` above) |
+| `videoSettings.allowCameraControl` + `videoSettings.allowVideoOnJoin` | Runtime (UI visibility) | `AppConfig.VideoSettings.shouldShowCameraControl` | Shows/hides the waiting room camera toggle |
+| `audioSettings.allowMicrophoneControl` + `audioSettings.allowAudioOnJoin` | Runtime (UI visibility) | `AppConfig.AudioSettings.shouldShowMicrophoneControl` | Shows/hides the waiting room microphone toggle |
+| `waitingRoomSettings.allowDeviceSelection` | Runtime (UI visibility) | read directly in `VERAApp.swift` | Shows/hides the waiting room device-selection button |
+| `meetingRoomSettings.allowDeviceSelection` | Runtime (UI visibility) | `MeetingRoomConfiguration.allowDeviceSelection` | Shows/hides the in-call device-selection button |
+| `meetingRoomSettings.showParticipantList` | Runtime (UI visibility) | `MeetingRoomConfiguration.showParticipantList` | Shows/hides the participant list button |
 
-Code guarded by `#if ARCHIVING_ENABLED … #endif` is only compiled when that flag is active. `DependencyContainer.swift` follows the same pattern to conditionally instantiate feature objects.
+Code guarded by `#if ARCHIVING_ENABLED … #endif` is only compiled when that flag is active. `DependencyContainer.swift` follows the same pattern to conditionally instantiate feature objects. Runtime flags have no compilation condition: `DependencyContainer.meetingRoomEnabledFeatures` reads `AppConfig` directly and builds the `Set<MeetingRoomFeature>` passed into `VERAMeetingRoomSDK`.
 
 `meetingRoomSettings.allowCaptionTranslation` has no compilation condition. It is a runtime flag that enables `MeetingRoomFeature.captionsTranslation`, which adds a Captions section to Settings where each user picks the language their captions are translated into, including their own. It only takes effect together with `allowCaptions`, and it defaults to `false` when the key is missing. Translation is a private beta feature of the Vonage Video API, so it must be enabled for your project.
 
@@ -90,8 +105,6 @@ export CURRENT_PROJECT_VERSION=1
 
 To install on a physical device you also need to be signed in to that team in **Xcode → Settings → Accounts**. The Simulator needs neither a team nor sign-in.
 
-See [Getting Started](GETTING_STARTED.md) for the full list of required environment variables.
-
 ## Environment Constants
 
 The `BASE_API_URL` and other environment values are written into a generated Swift file:
@@ -100,9 +113,7 @@ The `BASE_API_URL` and other environment values are written into a generated Swi
 ./Scripts/builder.sh --update
 ```
 
-`./Scripts/builder.sh --update` always resolves the API base URL from `baseApiUrl` in `Config/app-config.json` — a valid, absolute `http`/`https` URL is required there, and it always overrides any `BASE_API_URL` already exported in your shell. To base the URL on an environment variable instead of a literal, set `baseApiUrl` to a `${VAR}` placeholder (for example `"${BASE_API_URL}"`); the script expands it from the environment before validating and injecting it.
-
-This produces `VERAApp/VERA/App/Generated/EnvironmentConstants.swift`.
+This produces `VERAApp/VERA/App/Generated/EnvironmentConstants.swift`. See [Builder Flow Reference](BUILDER_FLOW_REFERENCE.md#behavior-and-limits) for how `builder.sh` resolves and validates `baseApiUrl`.
 
 > **Debugging fallback:** to run just this codegen step and see its output directly, export `BASE_API_URL` yourself and use `./Scripts/generateEnvironmentConstants.sh` — unlike `builder.sh --update`, it reads `BASE_API_URL` directly from the environment and does not consult `app-config.json`.
 

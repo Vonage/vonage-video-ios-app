@@ -45,7 +45,7 @@ The app requires a running backend. Follow the setup and deployment instructions
 
 ### 2. Configure `app-config.json`
 
-Open `VERA/Config/app-config.json` and set `baseApiUrl` to the backend URL from step 1. This is the single source of truth for the API base URL — it is required, and the build fails if it is missing or not a valid `http`/`https` URL. This is also where you toggle [feature flags](#feature-flags) and where the app's [theme](docs/CONFIGURATION.md#theme-themejson) is configured (via the neighboring `theme.json`).
+Open `VERA/Config/app-config.json` and set `baseApiUrl` to the backend URL from step 1 — see [Builder Flow Reference](docs/BUILDER_FLOW_REFERENCE.md#behavior-and-limits) for how it's validated. This is also where you toggle [feature flags](#feature-flags) and where the app's [theme](docs/CONFIGURATION.md#theme-themejson) is configured (via the neighboring `theme.json`).
 
 ### 3. Pull Git LFS assets
 
@@ -62,23 +62,13 @@ cd VERA
 ./Scripts/builder.sh
 ```
 
-On first run it walks through these phases:
-
-1. **Check prerequisites** — Xcode, Homebrew, Python 3, Tuist.
-2. **Validate configuration** — `Config/app-config.json` and `Config/theme.json` must exist. If an `app-config.json`/`theme.json` is present at the repository root, it is moved into `Config/` (overriding the default) first.
-3. **Resolve base URL & environment constants** — reads the `baseApiUrl` from `app-config.json` and injects it into `EnvironmentConstants.swift`.
-4. **Generate code from config and theme** — regenerates `AppConfig.swift` and the theme assets (`SemanticColors.xcassets`, `BorderRadius.swift`, `TypographyStyle.swift`).
-5. **Configure code signing** — creates `Config/Signing.xcconfig` if missing, prompting for your Apple Development Team (blank is allowed).
-6. **Generate workspace** — `tuist install` then `tuist generate`.
-7. **Generate SPM asset accessors** — keeps the SPM build in sync with the generated asset catalog.
-
-It then offers to build and run the app on a simulator or device, and finally asks whether to open Xcode.
+On first run it checks prerequisites (Xcode, Homebrew, Python 3, Tuist), generates the config- and theme-driven code, sets up code signing, and generates the workspace with Tuist. It then offers to build and run the app on a simulator or device, and finally asks whether to open Xcode. See [Builder Flow Reference](docs/BUILDER_FLOW_REFERENCE.md) for the phase-by-phase breakdown, the diagram, and the scripts it calls.
 
 #### Feature Flags
 
-`VERA/Config/app-config.json` also controls which optional feature modules are compiled into the app — this is what phase 2 (validate configuration) and phase 4 (generate code) of `builder.sh` above actually read. See [Configuration](docs/CONFIGURATION.md) for the full flag reference and [Authentication](docs/AUTHENTICATION.md) for the Okta setup.
+`VERA/Config/app-config.json` also controls which optional feature modules are compiled into the app — `builder.sh` reads it while validating configuration and generating code. See [Configuration](docs/CONFIGURATION.md) for the full flag reference and [Authentication](docs/AUTHENTICATION.md) for the Okta setup.
 
-Use `--update` after editing `Config/app-config.json` or `Config/theme.json` — it skips the prerequisite checks and re-runs steps 2–7:
+Use `--update` after editing `Config/app-config.json` or `Config/theme.json` — it skips the prerequisite checks and re-runs code generation, signing, and workspace generation:
 
 ```bash
 ./Scripts/builder.sh --update
@@ -93,6 +83,8 @@ Use `--clean-and-update` when `--update` fails because the generated workspace i
 > Code generation reads `Config/app-config.json` and `Config/theme.json` **from disk**. Save any edits in your editor before running the script — unsaved changes are invisible to it.
 
 `tuist generate` rewrites the `.xcodeproj`/`.xcworkspace`, so if Xcode is already open when you run `--update`: let it reload the project if it prompts, then **Build** again to pick up the regenerated `AppConfig.swift` / theme assets. If a toggled feature doesn't seem to take effect, do **Product → Clean Build Folder** and rebuild.
+
+For independent scripts outside this flow (formatting, Maestro E2E, coverage, module scaffolding), see [Repository Scripts](docs/REPOSITORY_SCRIPTS.md).
 
 ## Features
 
@@ -119,13 +111,14 @@ Vonage Video SDK capabilities this app demonstrates, grouped the same way as the
 
 | Guide | Description |
 |---|---|
-| [Getting Started](docs/GETTING_STARTED.md) | Manual, step-by-step prerequisites, environment setup, and first run |
 | [Architecture](docs/ARCHITECTURE.md) | Project architecture, module overview, Clean Architecture layers, DI, and key patterns |
 | [Authentication](docs/AUTHENTICATION.md) | Okta integration, token injection, and identity provider setup |
 | [Configuration](docs/CONFIGURATION.md) | Feature flags, theme tokens, signing, and SDK version |
 | [Testing](docs/TESTING.md) | Unit, snapshot, and Maestro E2E tests |
 | [Localization](docs/LOCALIZATION.md) | Adding languages and working with String Catalogs |
 | [Code Style](docs/CODE_STYLE.md) | SwiftLint, swift-format, and style guidelines |
+| [Builder Flow Reference](docs/BUILDER_FLOW_REFERENCE.md) | Internal phases and side effects of `Scripts/builder.sh` |
+| [Repository Scripts](docs/REPOSITORY_SCRIPTS.md) | Independent scripts outside the builder flow, and when to use them |
 | [Contributing](docs/CONTRIBUTING.md) | How to open issues, submit PRs, and branching conventions |
 | [Known Issues](docs/KNOWN_ISSUES.md) | Current known issues and workarounds |
 
