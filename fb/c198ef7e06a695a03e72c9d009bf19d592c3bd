@@ -1,0 +1,116 @@
+VERA/VERAMeetingRoom/VERAMeetingRoomTests/MeetingRoomConfigurationTests.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 1-34
+VERA/VERAApp/VERA/App/Navigation/Navigator.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 6,11
+.maestro/flows/settings-waiting-room-context.yaml
+  s_fe0348e68c8e15::t_bd4fadf05a0930 87
+.maestro/flows/session-key-expired-join.yaml
+  s_fe0348e68c8e15::t_bd4fadf05a0930 1-41
+VERA/VERAApp/VERA/App/Navigation/HandleUniversalLink.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 7,22-29
+VERA/VERACore/VERATestHelpers/Helpers/JWTFixture.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 1-22
+VERA/VERAE2E/VERAE2E/Domain/Scenarios/Fixtures/ExpiredSessionKeyE2EFixture.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 1-7
+VERA/VERAMeetingRoom/VERAMeetingRoom/MeetingRoomConfigurationBuilding.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 1-19
+VERA/VERAApp/VERA/App/VERAApp.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 381-389
+VERA/VERADomain/VERADomain/Resources/Localizable.xcstrings
+  s_fe0348e68c8e15::t_bd4fadf05a0930 2-101
+"VERA/VERADomain/VERADomain/Session Keys/SessionKeyParser.swift"
+  s_fe0348e68c8e15::t_bd4fadf05a0930 52-76
+.github/ISSUE_TEMPLATE/2-feature-request.yml
+  s_fe0348e68c8e15::t_bd4fadf05a0930 52
+VERA/VERAE2E/VERAE2E/Domain/Scenarios/E2ETestScenarioRegistry.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 13
+VERA/VERAE2E/VERAE2E/Domain/Scenarios/Fixtures/E2ESessionKeyScenarioFixture.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 1-7
+docs/CONFIGURATION.md
+  s_fe0348e68c8e15::t_bd4fadf05a0930 3-5,22,35-53,59,62,64,66-68,71,76-77,84-85,89-92,100,103-104,107,109,111-115,117
+VERA/VERADomain/VERADomain/Utils/Bundle+VERADomain.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 1-20
+VERA/VERAMeetingRoom/VERAMeetingRoom/MeetingRoomConfiguration.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 6,38-40,49,55-56,63
+README.md
+  s_fe0348e68c8e15::t_bd4fadf05a0930 5,7,9,11-19,21,23,25,27,29-34,36,38,40,42,44,46,48,50,52-54,56,58,60-63,65,67-73,75,77,79,81,83-85,87,89-91,93,95,97,99,101-116,122
+VERA/VERAE2E/VERAE2E/Domain/Scenarios/ExpiredSessionKeyE2EScenarios.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 1-16
+VERA/VERAVonage/VERAVonageTests/DefaultRoomCredentialsRepositoryTests.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 160-210,248-265
+docs/GETTING_STARTED.md
+  s_fe0348e68c8e15::t_bd4fadf05a0930 3-4
+VERA/VERAE2E/VERAE2E/Utils/E2EConfiguration.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 6,14,20-28
+  s_fe0348e68c8e15::t_4bd9b2b9b7457a 29-30
+VERA/VERAE2E/VERAE2E/Data/HTTP/E2EBackendStore.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 53,246-274
+  s_fe0348e68c8e15::t_1d81754d426e56 275
+.github/copilot-instructions.md
+  s_fe0348e68c8e15::t_bd4fadf05a0930 43
+VERA/VERAApp/VERA/App/Navigation/NavigationCoordinator.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 64
+VERA/VERADomain/VERADomain/AlertItem.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 92-105
+"VERA/VERADomain/VERADomainTests/Session Keys/SessionKeyParserTests.swift"
+  s_fe0348e68c8e15::t_bd4fadf05a0930 90-166
+VERA/VERAApp/VERA/App/DependencyContainer.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 108-113
+VERA/VERADomain/VERADomain/RoomCredentialsError.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 1-21
+.maestro/flows/app-config-default-layout-grid.yaml
+  s_fe0348e68c8e15::t_bd4fadf05a0930 1-50
+"VERA/VERAMeetingRoom/VERAMeetingRoom/UI/View models/MeetingRoomViewModel.swift"
+  s_fe0348e68c8e15::t_bd4fadf05a0930 138
+docs/AUTHENTICATION.md
+  s_fe0348e68c8e15::t_bd4fadf05a0930 199
+.github/ISSUE_TEMPLATE/1-bug-report.yml
+  s_fe0348e68c8e15::t_bd4fadf05a0930 82
+VERA/VERAMeetingRoom/VERAMeetingRoom/UI/View/MeetingRoomContent.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 6,27-31,33-37
+VERA/VERAMeetingRoom/VERAMeetingRoom/UI/View/MeetingRoomAccessibilityID.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 17-18
+docs/CODE_OF_CONDUCT.md
+  s_fe0348e68c8e15::t_bd4fadf05a0930 1-85
+.maestro/flows/app-config-default-layout-active-speaker.yaml
+  s_fe0348e68c8e15::t_bd4fadf05a0930 1-50
+VERA/VERAE2E/Project.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 21
+VERA/VERAApp/VERATests/HandleUniversalLinkTests.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 8,85-115,122-125,127-128
+.maestro/flows/deep-link-expired-session-key.yaml
+  s_fe0348e68c8e15::t_bd4fadf05a0930 1-49
+VERA/VERADomain/Project.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 16
+docs/ARCHITECTURE.md
+  s_fe0348e68c8e15::t_bd4fadf05a0930 11-56
+VERA/VERAE2E/VERAE2E/Domain/MeetingRoom/E2EMeetingRoomConfigurationBuilder.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 1-27
+"VERA/VERAMeetingRoom/VERAMeetingRoomTests/UI/View models/MeetingRoomViewModelTests.swift"
+  s_fe0348e68c8e15::t_bd4fadf05a0930 183-214
+VERA/VERAMeetingRoom/VERAMeetingRoomTests/MeetingRoomConfigurationBuildingTests.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 1-26
+docs/CONTRIBUTING.md
+  s_fe0348e68c8e15::t_bd4fadf05a0930 18
+VERA/VERAApp/VERATests/NavigationCoordinatorSpy.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 6,14,23-25
+  s_fe0348e68c8e15::t_59398f9a941e84 26
+VERA/VERAVonage/VERAVonage/DefaultRoomCredentialsRepository.swift
+  s_fe0348e68c8e15::t_bd4fadf05a0930 52-58,69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "fbc198ef7e06a695a03e72c9d009bf19d592c3bd",
+  "prompts": {},
+  "sessions": {
+    "s_fe0348e68c8e15": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1796336381955660000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    }
+  }
+}
