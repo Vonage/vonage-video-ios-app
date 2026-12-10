@@ -145,7 +145,10 @@ struct SessionKeyParserTests {
 
     @Test("Returns true when exp equals now")
     func expiredWhenExpEqualsNow() {
-        let now = Date()
+        // Real JWTs encode `exp` as whole seconds (RFC 7519 §2). Rounding here avoids a flaky
+        // comparison: `now`'s sub-second fraction can shift by an ULP when round-tripped
+        // through JSON, occasionally landing a hair above the un-rounded `now`.
+        let now = Date(timeIntervalSince1970: Date().timeIntervalSince1970.rounded())
         let jwt = makeJWT(payload: ["exp": now.timeIntervalSince1970, "roomName": "heart-of-gold"])
         #expect(SessionKeyParser.isExpired(jwt, now: now) == true)
     }
