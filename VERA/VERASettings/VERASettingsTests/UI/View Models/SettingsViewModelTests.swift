@@ -320,6 +320,23 @@ struct SettingsViewModelTests {
         #expect(await repository.lastSavedPreferences == nil)
     }
 
+    @Test("Reset to defaults restores the repository's configured default, not .medium")
+    func resetToDefaultsUsesRepositoryConfiguredDefault() async throws {
+        let configuredDefault = PublisherSettingsPreferences(videoResolution: .high)
+        let repository = MockSettingsRepository(
+            initialPreferences: PublisherSettingsPreferences(videoResolution: .low),
+            defaultPreferences: configuredDefault
+        )
+        let viewModel = makeViewModel(repository: repository)
+        await viewModel.setup()
+
+        #expect(viewModel.settingsPreference.videoResolution == .low)
+
+        await viewModel.resetToDefaults()
+
+        #expect(viewModel.settingsPreference.videoResolution == .high)
+    }
+
     // MARK: - Dismiss Tests
 
     @Test("Dismiss saves pending changes in addition to auto-save")

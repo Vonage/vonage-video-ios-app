@@ -385,7 +385,8 @@ struct VERAApp: App {
                     showParticipantList: dependencyContainer.appConfig.meetingRoomSettings.showParticipantList,
                     allowPictureInPicture: dependencyContainer.appConfig.meetingRoomSettings.allowPictureInPicture,
                     allowDeviceSelection: dependencyContainer.appConfig.meetingRoomSettings.allowDeviceSelection,
-                    defaultLayoutMode: dependencyContainer.appConfig.meetingRoomSettings.defaultLayoutMode
+                    defaultLayoutMode: dependencyContainer.appConfig.meetingRoomSettings.defaultLayoutMode,
+                    defaultVideoResolution: dependencyContainer.defaultVideoResolutionString
                 )
             )
         )
