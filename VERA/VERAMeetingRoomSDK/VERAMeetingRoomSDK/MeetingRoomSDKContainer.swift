@@ -341,8 +341,12 @@ final class MeetingRoomSDKContainer {
 
     // MARK: - Settings Feature
 
-    lazy var settingsRepository: any PublisherSettingsRepository =
-        UserDefaultsSettingsRepository()
+    // Must agree with the waiting room's repository default on a fresh install.
+    lazy var settingsRepository: any PublisherSettingsRepository = {
+        let defaultResolution = SettingsVideoResolution(appConfigString: configuration.defaultVideoResolution)
+        let defaultPreferences = PublisherSettingsPreferences(videoResolution: defaultResolution)
+        return UserDefaultsSettingsRepository(defaultPreferences: defaultPreferences)
+    }()
 
     lazy var statsRepository: any StatsRepository = InMemoryStatsRepository()
 

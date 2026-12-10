@@ -301,6 +301,40 @@ struct UserDefaultsSettingsRepositoryTests {
         cancellable.cancel()
     }
 
+    // MARK: - Custom Default Preferences Tests
+
+    @Test("Fresh start uses provided defaultPreferences")
+    func freshStartUsesCustomDefault() async {
+        let suiteName = "com.vonage.vera.tests.\(UUID().uuidString)"
+        defer { UserDefaults(suiteName: suiteName)?.removePersistentDomain(forName: suiteName) }
+        let customDefault = PublisherSettingsPreferences(videoResolution: .high)
+        let repository = UserDefaultsSettingsRepository(
+            userDefaults: UserDefaults(suiteName: suiteName)!,
+            defaultPreferences: customDefault
+        )
+
+        let preferences = await repository.getPreferences()
+
+        #expect(preferences.videoResolution == .high)
+    }
+
+    @Test("Reset reverts to provided defaultPreferences, not .medium")
+    func resetRevertsToCustomDefault() async {
+        let suiteName = "com.vonage.vera.tests.\(UUID().uuidString)"
+        defer { UserDefaults(suiteName: suiteName)?.removePersistentDomain(forName: suiteName) }
+        let customDefault = PublisherSettingsPreferences(videoResolution: .high1080p)
+        let repository = UserDefaultsSettingsRepository(
+            userDefaults: UserDefaults(suiteName: suiteName)!,
+            defaultPreferences: customDefault
+        )
+
+        await repository.save(PublisherSettingsPreferences(videoResolution: .low))
+        await repository.reset()
+        let preferences = await repository.getPreferences()
+
+        #expect(preferences.videoResolution == .high1080p)
+    }
+
     // MARK: - Reset Tests
 
     @Test("reset() removes data from UserDefaults")
