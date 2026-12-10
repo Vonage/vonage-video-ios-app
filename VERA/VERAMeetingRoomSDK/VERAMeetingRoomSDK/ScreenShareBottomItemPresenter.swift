@@ -11,9 +11,11 @@ import VERAScreenShare
 struct ScreenShareBottomItemPresenter: BottomItemPresentable {
     private let actionTrigger = PassthroughSubject<Void, Never>()
     private let extensionId: String
+    private let captureController: (any ScreenCaptureControlling)?
 
-    init(extensionId: String) {
+    init(extensionId: String, captureController: (any ScreenCaptureControlling)?) {
         self.extensionId = extensionId
+        self.captureController = captureController
     }
 
     var id: String { "screen-share-button" }
@@ -22,7 +24,8 @@ struct ScreenShareBottomItemPresenter: BottomItemPresentable {
     var image: Image { VERACommonUIAsset.Images.screenShareSolid.swiftUIImage }
     var isActive: Bool { false }
     var accessory: BottomBarButtonAccessory? {
-        .init(placement: .hiddenInteractionLayer) {
+        guard !ScreenShareAvailability.usesSystemContentPicker else { return nil }
+        return .init(placement: .hiddenInteractionLayer) {
             BroadcastPickerRepresentable(
                 preferredExtension: extensionId,
                 actionTrigger: actionTrigger
@@ -31,6 +34,10 @@ struct ScreenShareBottomItemPresenter: BottomItemPresentable {
     }
 
     func performAction() {
-        actionTrigger.send()
+        if ScreenShareAvailability.usesSystemContentPicker {
+            captureController?.presentPicker()
+        } else {
+            actionTrigger.send()
+        }
     }
 }
