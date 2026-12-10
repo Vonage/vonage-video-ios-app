@@ -28,8 +28,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  APP_CONFIG_SCHEMA_URL: https://raw.githubusercontent.com/Vonage/vonage-video-react-app/develop/specs/app-config.schema.json
-  THEME_SCHEMA_URL: https://raw.githubusercontent.com/Vonage/vonage-video-react-app/develop/specs/theme.schema.json
+  REACT_SCHEMA_BRANCH: ${{ (github.ref_name == 'main' || github.base_ref == 'main') && 'main' || 'develop' }}
 
 jobs:
   validate-schemas:
@@ -49,8 +48,8 @@ jobs:
 
       - name: Fetch shared schemas
         run: |
-          curl -fsSL "$APP_CONFIG_SCHEMA_URL" -o app-config.schema.json
-          curl -fsSL "$THEME_SCHEMA_URL" -o theme.schema.json
+          curl -fsSL "https://raw.githubusercontent.com/Vonage/vonage-video-react-app/${REACT_SCHEMA_BRANCH}/specs/app-config.schema.json" -o app-config.schema.json
+          curl -fsSL "https://raw.githubusercontent.com/Vonage/vonage-video-react-app/${REACT_SCHEMA_BRANCH}/specs/theme.schema.json" -o theme.schema.json
 
       # --strict=false is required because the shared schemas declare a
       # top-level "version" metadata field, which AJV's strict mode
