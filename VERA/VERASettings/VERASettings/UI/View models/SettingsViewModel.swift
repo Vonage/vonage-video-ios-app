@@ -228,11 +228,12 @@ public final class SettingsViewModel {
     }
 
     /// Reverts all settings to their default values and persists the changes.
-    /// This resets both the local state and the persisted preferences.
+    /// Reads the value back from the repository instead of assuming `.default`,
+    /// since the repository's default may be configured (e.g. `videoResolution`).
     @MainActor
     public func resetToDefaults() async {
         await repository.reset()
-        setAsDefault()
+        settingsPreference = await repository.getPreferences()
     }
 
     // MARK: - Private
@@ -278,11 +279,5 @@ public final class SettingsViewModel {
             sanitized.maxVideoBitrate = 0
         }
         return sanitized
-    }
-
-    /// Resets the local settings preference to default values.
-    /// This only affects the local state, not the persisted values.
-    private func setAsDefault() {
-        settingsPreference = PublisherSettingsPreferences.default
     }
 }
