@@ -102,7 +102,7 @@ Vonage Video SDK capabilities this app demonstrates, grouped the same way as the
 | Background & Effects | Background Blur | Blur the background behind the local participant in real time. | <img src="docs/assets/Effects.png" width="80" alt="Video effects picker"> |
 | Background & Effects | Background Replacement | Replace the background with an image in real time. | <img src="docs/assets/Effects.png" width="80" alt="Video effects picker"> |
 | Captions & Accessibility | Live Captions | Real-time speech-to-text captions during the call. | <img src="docs/assets/captions.png" width="80" alt="Live captions"> |
-| Captions & Accessibility | Post-call Transcription | Start/stop transcription independently of recording; download the transcript after the call. | <img src="docs/assets/PostCallTranscription.png" width="80" alt="Downloadable transcript on the goodbye screen"> |
+| Captions & Accessibility | Post-call Transcription | Start/stop [post-call transcription](https://developer.vonage.com/en/video/guides/transcription) independently of recording, optionally with an AI summary; download the transcript after the call. Enabled with [`allowPostCallTranscription`](docs/CONFIGURATION.md#post-call-transcription). | <img src="docs/assets/PostCallTranscription.png" width="80" alt="Downloadable transcript on the goodbye screen"> |
 | Recording | Archiving (Cloud Recording) | Start, stop, and download cloud-based session recordings. | <img src="docs/assets/Archiving.png" width="80" alt="Downloadable recording on the goodbye screen"> |
 | Audio | Noise Suppression | Reduce background noise from the local microphone during a call. | <img src="docs/assets/NoiseSuppression.png" width="80" alt="Noise suppression active"> |
 | Audio | Audio Route Selection | Switch call audio output between speaker, Bluetooth, and other routes. | <img src="docs/assets/AudioOutputTest.png" width="80" alt="Audio output test"> |
@@ -132,3 +132,5 @@ Vonage Video SDK capabilities this app demonstrates, grouped the same way as the
 ## Further Reading
 
 - Developer documentation: <https://developer.vonage.com>
+- Post-call transcription guide: <https://developer.vonage.com/en/video/guides/transcription>
+- Release history: [CHANGELOG.md](CHANGELOG.md)
