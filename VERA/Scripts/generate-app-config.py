@@ -24,7 +24,8 @@ def generate_app_config():
     # Extract configurations
     video = config['videoSettings']
     audio = config['audioSettings']
-    auth = config['authSettings']
+    # authSettings is optional: when absent, authentication is disabled.
+    auth = config.get('authSettings', {})
     waiting = config['waitingRoomSettings']
     meeting = config['meetingRoomSettings']
 
@@ -114,7 +115,7 @@ public struct AppConfig: Sendable {{
         public let idProviders: [String]
 
         public init(
-            allowAuthentication: Bool = {bool_str(auth['allowAuthentication'])},
+            allowAuthentication: Bool = {bool_str(auth.get('allowAuthentication', False))},
             idProviders: [String] = {json.dumps(auth.get('idProviders', []))}
         ) {{
             self.allowAuthentication = allowAuthentication

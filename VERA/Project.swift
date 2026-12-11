@@ -235,9 +235,10 @@ private func isFeedbackEnabled() -> Bool {
 /// ```
 ///
 /// - Returns: `true` if `authSettings.allowAuthentication` is `true`, else `false`.
-/// - Important: Uses force-casts based on the expected config shape; misconfigured JSON will crash.
+/// - Note: `authSettings` is optional; a missing section or key means authentication is disabled.
 private func isAuthenticationEnabled() -> Bool {
-    isFeatureEnabled("authSettings", "allowAuthentication")
+    let authSettings = readAppConfig()["authSettings"] as? [String: Any]
+    return authSettings?["allowAuthentication"] as? Bool ?? false
 }
 
 /// Returns whether Okta is listed as an identity provider in `app-config.json`.
@@ -252,11 +253,10 @@ private func isAuthenticationEnabled() -> Bool {
 /// ```
 ///
 /// - Returns: `true` if `authSettings.idProviders` contains `"okta"`, else `false`.
-/// - Important: Uses force-casts based on the expected config shape; misconfigured JSON will crash.
+/// - Note: `authSettings` is optional; a missing section or key means no identity providers.
 private func isOktaEnabled() -> Bool {
-    let config = readAppConfig()
-    let authSettings = config["authSettings"] as! [String: Any]
-    let idProviders = authSettings["idProviders"] as! [String]
+    let authSettings = readAppConfig()["authSettings"] as? [String: Any]
+    let idProviders = authSettings?["idProviders"] as? [String] ?? []
     return idProviders.contains("okta")
 }
 
