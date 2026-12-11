@@ -1,0 +1,16 @@
+VERA/Project.swift
+  h_25498f8d57a266 238,240-241,256,258-259
+VERA/Scripts/generate-app-config.py
+  h_25498f8d57a266 27-28,118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "498b2e510f09708b520303162b18af1e5655393f",
+  "prompts": {},
+  "humans": {
+    "h_25498f8d57a266": {
+      "author": "Manuel Vera <manuel.veranieto@vonage.com>"
+    }
+  }
+}
