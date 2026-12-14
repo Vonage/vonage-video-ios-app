@@ -1,0 +1,19 @@
+VERA/VERAVonageScreenSharePlugin/VERAVonageScreenSharePlugin/InProcessScreenShareCapturer.swift
+  s_d4b83ea05d62c5::t_9f13cc6fdc16b1 245,247
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "49fa18c47c8bd28bce38355e581482ef24e2a290",
+  "prompts": {},
+  "sessions": {
+    "s_d4b83ea05d62c5": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1797285393350472000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    }
+  }
+}
