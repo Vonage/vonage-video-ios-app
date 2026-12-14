@@ -1,0 +1,19 @@
+"VERA/VERADomain/VERADomainTests/Session Keys/SessionKeyParserTests.swift"
+  s_10d6cbbdb8c32e::t_d8560815b2656e 148-149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "a329439b3396d46b121a6992064cc23474fdb24b",
+  "prompts": {},
+  "sessions": {
+    "s_10d6cbbdb8c32e": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_44360582-bb9c-439e-bf1c-5bd39a4a0e33",
+        "model": "auto"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    }
+  }
+}
