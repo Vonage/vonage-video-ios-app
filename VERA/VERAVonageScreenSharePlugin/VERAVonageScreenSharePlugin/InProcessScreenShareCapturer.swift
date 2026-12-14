@@ -242,7 +242,9 @@ final class InProcessScreenShareCapturer: NSObject, OTVideoCapture, @unchecked S
             return true
         }
         guard shouldStart else {
+            // Releasing a never-activated dispatch source traps, so activate it after cancelling.
             timer.cancel()
+            timer.activate()
             return
         }
         timer.activate()
