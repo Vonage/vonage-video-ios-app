@@ -24,7 +24,8 @@ def generate_app_config():
     # Extract configurations
     video = config['videoSettings']
     audio = config['audioSettings']
-    auth = config['authSettings']
+    # authSettings is optional: when absent, authentication is disabled.
+    auth = config.get('authSettings', {})
     waiting = config['waitingRoomSettings']
     meeting = config['meetingRoomSettings']
 
@@ -114,7 +115,7 @@ public struct AppConfig: Sendable {{
         public let idProviders: [String]
 
         public init(
-            allowAuthentication: Bool = {bool_str(auth['allowAuthentication'])},
+            allowAuthentication: Bool = {bool_str(auth.get('allowAuthentication', False))},
             idProviders: [String] = {json.dumps(auth.get('idProviders', []))}
         ) {{
             self.allowAuthentication = allowAuthentication
@@ -140,13 +141,13 @@ public struct AppConfig: Sendable {{
         public init(
             allowArchiving: Bool = {bool_str(meeting['allowArchiving'])},
             allowCaptions: Bool = {bool_str(meeting['allowCaptions'])},
-            allowCaptionTranslation: Bool = {bool_str(meeting.get('allowCaptionTranslation', False))},
+            allowCaptionTranslation: Bool = {bool_str(meeting['allowCaptionTranslation'])},
             allowChat: Bool = {bool_str(meeting['allowChat'])},
             allowDeviceSelection: Bool = {bool_str(meeting['allowDeviceSelection'])},
             allowEmojis: Bool = {bool_str(meeting['allowEmojis'])},
             allowFeedback: Bool = {bool_str(meeting['allowFeedback'])},
             allowPictureInPicture: Bool = {bool_str(meeting['allowPictureInPicture'])},
-            allowPostCallTranscription: Bool = {bool_str(meeting.get('allowPostCallTranscription', False))},
+            allowPostCallTranscription: Bool = {bool_str(meeting['allowPostCallTranscription'])},
             allowScreenShare: Bool = {bool_str(meeting['allowScreenShare'])},
             defaultLayoutMode: MeetingRoomLayout = {layout_mode(meeting['defaultLayoutMode'])},
             showParticipantList: Bool = {bool_str(meeting['showParticipantList'])},

@@ -11,6 +11,7 @@ public enum E2EConfiguration {
     public static let failStatusArgument = "VERA_E2E_FAIL_STATUS"
     public static let scenarioArgument = "VERA_E2E_SCENARIO"
     public static let forceMuteScenarioArgument = "VERA_E2E_FORCE_MUTE_SCENARIO"
+    public static let defaultResolutionArgument = "VERA_E2E_DEFAULT_RESOLUTION"
     public static let defaultLayoutArgument = "VERA_E2E_DEFAULT_LAYOUT"
 
     public static var isEnabled: Bool {
@@ -42,6 +43,11 @@ public enum E2EConfiguration {
         }
 
         return E2ETestScenarioRegistry.defaultScenarioName
+    }
+
+    /// Overrides `AppConfig.videoSettings.defaultResolution` for E2E flows (raw `"WIDTHxHEIGHT"`).
+    public static var defaultResolutionOverride: String? {
+        launchValue(for: defaultResolutionArgument)
     }
 
     static var failedEndpoint: E2EEndpoint? {

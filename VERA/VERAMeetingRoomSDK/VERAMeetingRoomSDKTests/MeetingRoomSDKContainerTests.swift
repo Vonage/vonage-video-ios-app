@@ -151,6 +151,23 @@ struct MeetingRoomSDKContainerTests {
         #expect(container.configuration == config)
     }
 
+    @Test("settingsRepository defaults to the configuration's video resolution, not .medium")
+    func settingsRepositoryUsesConfiguredDefaultResolution() async {
+        defer { UserDefaults.standard.removeObject(forKey: "com.vonage.vera.publisherSettingsPreferences") }
+        let config = MeetingRoomConfiguration(defaultVideoResolution: "1280x720")
+        let container = MeetingRoomSDKContainer(
+            baseURL: Self.testBaseURL,
+            enabledFeatures: [.settings],
+            configuration: config,
+            appGroupIdentifier: nil,
+            broadcastExtensionBundleId: nil
+        )
+
+        let preferences = await container.settingsRepository.getPreferences()
+
+        #expect(preferences.videoResolution == .high)
+    }
+
     @Test("Container uses injected HTTP client factory")
     func containerUsesInjectedHTTPClientFactory() {
         var didReceiveInterceptor = false
