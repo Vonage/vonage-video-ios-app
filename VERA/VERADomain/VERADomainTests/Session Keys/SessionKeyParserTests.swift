@@ -145,7 +145,8 @@ struct SessionKeyParserTests {
 
     @Test("Returns true when exp equals now")
     func expiredWhenExpEqualsNow() {
-        let now = Date()
+        // Whole seconds: a fractional exp can drift when round-tripped through JSON.
+        let now = Date(timeIntervalSince1970: Date().timeIntervalSince1970.rounded(.down))
         let jwt = makeJWT(payload: ["exp": now.timeIntervalSince1970, "roomName": "heart-of-gold"])
         #expect(SessionKeyParser.isExpired(jwt, now: now) == true)
     }
