@@ -1,0 +1,70 @@
+"VERA/VERASettings/VERASettings/UI/View models/SettingsViewModel.swift"
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 231-232,236
+VERA/Scripts/setUpOkta.example.sh
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 16
+VERA/VERAApp/VERA/App/DependencyContainer.swift
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 286-291,294-296
+.github/copilot-instructions.md
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 306-309,367-368
+VERA/Scripts/generate-app-config.py
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 27-28,118,144,150
+VERA/Project.swift
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 238,240-241,256,258-259
+VERA/VERASettings/VERASettingsTests/TestHelpers/MockSettingsRepository.swift
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 18-20,33-36,38,62
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/MeetingRoomSDKContainer.swift
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 348-353
+VERA/VERASettings/VERASettingsTests/Data/UserDefaultsSettingsRepositoryTests.swift
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 304-337
+VERA/VERASettings/VERASettings/UI/Entities/SettingsVideoResolution+AppConfig.swift
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 1-26
+VERA/VERASettings/VERASettingsTests/UI/Entities/SettingsVideoResolutionAppConfigTests.swift
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 1-39
+README.md
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 48,65,69,71,87-88,105,120-121,135-136
+.maestro/flows/settings-default-resolution-from-config.yaml
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 1-45
+"VERA/VERADomain/VERADomainTests/Session Keys/SessionKeyParserTests.swift"
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 148-151
+.github/workflows/validate-config-schemas.yml
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 31,51-52
+.github/workflows/maestro.yml
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 78
+VERA/VERAApp/VERA/App/VERAApp.swift
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 388-389
+docs/CONFIGURATION.md
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 14,18-42,46-64,66-74,142
+docs/BUILDER_FLOW_REFERENCE.md
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 1-97
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDKTests/MeetingRoomSDKContainerTests.swift
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 154-170
+.github/workflows/ci.yml
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 131,303
+VERA/VERAE2E/VERAE2E/Utils/E2EConfiguration.swift
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 14,48-50
+  s_631ad00ed3dd83::t_ae53a7bf91ebc1 51-52
+docs/REPOSITORY_SCRIPTS.md
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 1,3-6,8-9,11,13-19,21,23-25,27-29,31,33-36,38,40-41
+"VERA/VERASettings/VERASettingsTests/UI/View Models/SettingsViewModelTests.swift"
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 323-339
+VERA/VERASettings/VERASettings/Data/UserDefaultsSettingsRepository.swift
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 25-27,40-47,49-50,88
+VERA/VERAMeetingRoom/VERAMeetingRoom/MeetingRoomConfiguration.swift
+  s_631ad00ed3dd83::t_f5cbfcfb1d12b4 41-43,53,60-61,69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "7ce993d8e7d74f28793c178269f8772cc5a5315e",
+  "prompts": {},
+  "sessions": {
+    "s_631ad00ed3dd83": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1797285959684334000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    }
+  }
+}
