@@ -1,0 +1,45 @@
+docs/REPOSITORY_SCRIPTS.md
+  s_83cd117ef8925e::t_9b19da6c81d650 1,3-6,8-9,11,13-19,21,23-25,27-29,31,33-36,41
+  s_83cd117ef8925e::t_855526a96094e5 2,7,10,12,20,22,26,30,32,37-40
+docs/CONFIGURATION.md
+  s_83cd117ef8925e::t_d405dbd5730170 116
+  s_83cd117ef8925e::t_bb4739303bea0b 14,18-42
+docs/BUILDER_FLOW_REFERENCE.md
+  h_2499cc15b3806e 115
+  s_83cd117ef8925e::t_dca33fe841d170 3-8,10-15,19-97,99-111,116-128,132-133
+  s_83cd117ef8925e::t_f0e00c1a5bf5b8 16-18
+  s_83cd117ef8925e::t_ceb36e3aca68dc 1-2,98,129-131,134-135
+  s_83cd117ef8925e::t_28ae8e071c85b9 9
+  s_83cd117ef8925e::t_b3e9fd3a500052 112-114
+README.md
+  s_83cd117ef8925e::t_62bb9542f1eca5 65,69
+  s_83cd117ef8925e::t_c1116251d022cc 48
+  s_83cd117ef8925e::t_4cf6a10f9dfa5e 87
+  s_83cd117ef8925e::t_935b8358d96b63 88
+  s_83cd117ef8925e::t_c7a19412a3a8dc 120-121
+  s_83cd117ef8925e::t_8b5836bd12e85f 71
+.github/copilot-instructions.md
+  s_83cd117ef8925e::t_6a5889d2fb6235 367-368
+  s_83cd117ef8925e::t_8616e0c9ab2aa2 306-309
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9c05ee069bb4258c155f20a7158d784cca84ed91",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_83cd117ef8925e": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_50e4749c-26d6-4a26-a25a-30f3cbd7eff9",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}

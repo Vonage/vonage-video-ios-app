@@ -1,0 +1,21 @@
+docs/BUILDER_FLOW_REFERENCE.md
+  s_83cd117ef8925e::t_81afa2d2ad1694 20-37,39-41,52
+  s_83cd117ef8925e::t_326e7bab1d107a 38
+  s_83cd117ef8925e::t_9551e47c67b808 42-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "31e5414f6751c7f9aa13b5863c9277435f0b1ceb",
+  "prompts": {},
+  "sessions": {
+    "s_83cd117ef8925e": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_50e4749c-26d6-4a26-a25a-30f3cbd7eff9",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}

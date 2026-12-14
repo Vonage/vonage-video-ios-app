@@ -1,0 +1,32 @@
+.claude/skills/setup/SKILL.md
+  h_25498f8d57a266 65,70
+.github/copilot-instructions.md
+  h_25498f8d57a266 29
+.github/workflows/ci.yml
+  h_25498f8d57a266 126,298
+.github/workflows/maestro.yml
+  h_25498f8d57a266 71,99
+VERA/Config/app-config.json
+  h_25498f8d57a266 8
+VERA/Scripts/builder.sh
+  h_25498f8d57a266 196-197,219-220
+VERA/Scripts/generateEnvironmentConstants.sh
+  h_25498f8d57a266 10,12,29-31,36,86-87,94,104-105
+docs/BUILDER_FLOW_REFERENCE.md
+  h_25498f8d57a266 61
+docs/CONFIGURATION.md
+  h_25498f8d57a266 136,144
+scripts/run-maestro-tests.sh
+  h_25498f8d57a266 39,220-221,243,451
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "17ddf9b8f0ac0d68dc50bbe7fa598c35a14af883",
+  "prompts": {},
+  "humans": {
+    "h_25498f8d57a266": {
+      "author": "Manuel Vera <manuel.veranieto@vonage.com>"
+    }
+  }
+}

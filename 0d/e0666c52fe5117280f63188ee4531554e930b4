@@ -1,0 +1,18 @@
+.github/workflows/ci.yml
+  h_25498f8d57a266 131,303
+.github/workflows/maestro.yml
+  h_25498f8d57a266 78
+VERA/Scripts/setUpOkta.example.sh
+  h_25498f8d57a266 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0de0666c52fe5117280f63188ee4531554e930b4",
+  "prompts": {},
+  "humans": {
+    "h_25498f8d57a266": {
+      "author": "Manuel Vera <manuel.veranieto@vonage.com>"
+    }
+  }
+}
