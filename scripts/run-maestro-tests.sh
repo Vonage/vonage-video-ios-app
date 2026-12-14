@@ -36,7 +36,7 @@ MOCK_ONLY_MARKER="# vera-runner: mock-only"
 # routes directly to the app. The host is preserved so HandleUniversalLink can
 # still match it against baseURL (host-only comparison, scheme-agnostic).
 # shellcheck disable=SC2001 # sed is clearest for this anchored scheme swap
-DEEP_LINK_TEST_URL=$(echo "${BASE_API_URL%/}" | sed 's|^https://|vera://|')
+DEEP_LINK_TEST_URL=$(echo "${API_URL%/}" | sed 's|^https://|vera://|')
 echo -e "${BLUE}Deep link test URL: $DEEP_LINK_TEST_URL${NC}\n"
 
 print_usage() {
@@ -217,8 +217,8 @@ echo -e "${BLUE}🔍 Checking environment variables...${NC}\n"
 
 MISSING_VARS=()
 
-if [ -z "$BASE_API_URL" ]; then
-    MISSING_VARS+=("BASE_API_URL")
+if [ -z "$API_URL" ]; then
+    MISSING_VARS+=("API_URL")
 fi
 
 if [ -z "$DEVELOPMENT_TEAM" ]; then
@@ -240,7 +240,7 @@ if [ ${#MISSING_VARS[@]} -gt 0 ]; then
     done
     echo ""
     echo -e "${YELLOW}Set them with:${NC}"
-    echo -e "  export BASE_API_URL=https://api.example.net/"
+    echo -e "  export API_URL=https://api.example.net/"
     echo -e "  export DEVELOPMENT_TEAM=AB0C12DE34"
     echo -e "  export MARKETING_VERSION=1.0"
     echo -e "  export CURRENT_PROJECT_VERSION=1"
@@ -448,7 +448,7 @@ echo -e "${GREEN}✓ URL scheme registry primed${NC}\n"
 # routes directly to the app. The host is preserved so HandleUniversalLink can
 # still match it against baseURL (host-only comparison, scheme-agnostic).
 # shellcheck disable=SC2001 # sed is clearest for this anchored scheme swap
-DEEP_LINK_TEST_URL=$(echo "${BASE_API_URL%/}" | sed 's|^https://|vera://|')
+DEEP_LINK_TEST_URL=$(echo "${API_URL%/}" | sed 's|^https://|vera://|')
 echo -e "${BLUE}Deep link test URL: $DEEP_LINK_TEST_URL${NC}\n"
 
 echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"

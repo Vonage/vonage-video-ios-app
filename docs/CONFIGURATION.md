@@ -133,7 +133,7 @@ To install on a physical device you also need to be signed in to that team in **
 
 ## Environment Constants
 
-The `BASE_API_URL` and other environment values are written into a generated Swift file:
+The `API_URL` and other environment values are written into a generated Swift file:
 
 ```bash
 ./Scripts/builder.sh --update
@@ -141,7 +141,7 @@ The `BASE_API_URL` and other environment values are written into a generated Swi
 
 This produces `VERAApp/VERA/App/Generated/EnvironmentConstants.swift`. See [Builder Flow Reference](BUILDER_FLOW_REFERENCE.md#behavior-and-limits) for how `builder.sh` resolves and validates `baseApiUrl`.
 
-> **Debugging fallback:** to run just this codegen step and see its output directly, export `BASE_API_URL` yourself and use `./Scripts/generateEnvironmentConstants.sh` — unlike `builder.sh --update`, it reads `BASE_API_URL` directly from the environment and does not consult `app-config.json`.
+> **Debugging fallback:** to run just this codegen step and see its output directly, export `API_URL` yourself and use `./Scripts/generateEnvironmentConstants.sh` — unlike `builder.sh --update`, it reads `API_URL` directly from the environment and does not consult `app-config.json`.
 
 ## Updating a Dependency Version
 

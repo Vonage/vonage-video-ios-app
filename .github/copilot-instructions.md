@@ -26,7 +26,7 @@ Code generation + workspace generation are owned by `Scripts/builder.sh`:
 
 ```bash
 # Export required env vars (needed for EnvironmentConstants/signing on first setup)
-export BASE_API_URL=https://api.example.net/
+export API_URL=https://api.example.net/
 export DEVELOPMENT_TEAM=AB0C12DE34
 export MARKETING_VERSION=1.0
 export CURRENT_PROJECT_VERSION=1
