@@ -7,9 +7,9 @@
 #     The entitlements file must be stable during the Xcode build process
 #
 # Usage: 
-#   BASE_API_URL=https://api.example.com/ ./generateEnvironmentConstants.sh
+#   API_URL=https://api.example.com/ ./generateEnvironmentConstants.sh
 # 
-# Exits with error if BASE_API_URL is not set
+# Exits with error if API_URL is not set
 
 set -e  # Exit on error
 
@@ -26,14 +26,14 @@ fi
 
 cd "$VERA_DIR"
 
-if [ -z "$BASE_API_URL" ]; then
-    echo "❌ Error: BASE_API_URL environment variable is not set"
-    echo "Usage: BASE_API_URL=https://api.example.com/ ./generateEnvironmentConstants.sh"
+if [ -z "$API_URL" ]; then
+    echo "❌ Error: API_URL environment variable is not set"
+    echo "Usage: API_URL=https://api.example.com/ ./generateEnvironmentConstants.sh"
     exit 1
 fi
 
 # Extract domain from URL (remove protocol and trailing slash)
-DOMAIN=$(echo "$BASE_API_URL" | sed -E 's|^https?://||' | sed 's|/$||')
+DOMAIN=$(echo "$API_URL" | sed -E 's|^https?://||' | sed 's|/$||')
 
 # Output paths
 SWIFT_OUTPUT_DIR="VERAApp/VERA/App/Generated"
@@ -83,15 +83,15 @@ import Foundation
 
 enum EnvironmentConstants {
     /// Base API URL for the application
-    /// Generated from BASE_API_URL environment variable
-    static let baseAPIURL: String = "$BASE_API_URL"
+    /// Generated from API_URL environment variable
+    static let baseAPIURL: String = "$API_URL"
 
     static let veraAppGroupIdentifier = "group.com.vonage.VERA"
     
     /// Computed URL property for convenience
     static var baseURL: URL {
         guard let url = URL(string: baseAPIURL) else {
-            fatalError("Invalid BASE_API_URL: \(baseAPIURL)")
+            fatalError("Invalid API_URL: \(baseAPIURL)")
         }
         return url
     }
@@ -101,8 +101,8 @@ EOF
 write_if_changed \
     "$SWIFT_TEMP_FILE" \
     "$SWIFT_OUTPUT_FILE" \
-    "✅ EnvironmentConstants.swift already up to date with BASE_API_URL = $BASE_API_URL" \
-    "✅ EnvironmentConstants.swift generated with BASE_API_URL = $BASE_API_URL"
+    "✅ EnvironmentConstants.swift already up to date with API_URL = $API_URL" \
+    "✅ EnvironmentConstants.swift generated with API_URL = $API_URL"
 echo "   Output: $SWIFT_OUTPUT_FILE"
 
 # Update entitlements file with associated domain
