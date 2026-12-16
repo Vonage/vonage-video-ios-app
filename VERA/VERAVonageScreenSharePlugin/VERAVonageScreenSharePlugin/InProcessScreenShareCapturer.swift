@@ -279,7 +279,11 @@ final class InProcessScreenShareCapturer: NSObject, OTVideoCapture, @unchecked S
 
     /// Maps a `CGImagePropertyOrientation` raw value. A missing or unknown value gives `nil`.
     static func orientation(rawValue: UInt32?) -> OTVideoOrientation? {
-        guard let rawValue, let orientation = CGImagePropertyOrientation(rawValue: rawValue) else { return nil }
+        // Some SDKs let `init(rawValue:)` accept any value, and the exhaustive switch in
+        // `otOrientation` then traps, so check the documented 1...8 range first.
+        guard let rawValue, (1...8).contains(rawValue),
+            let orientation = CGImagePropertyOrientation(rawValue: rawValue)
+        else { return nil }
         return orientation.otOrientation
     }
 
