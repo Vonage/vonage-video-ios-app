@@ -20,9 +20,13 @@ on:
       - 'scripts/**'
       - '.github/workflows/ci.yml'
 
+env:
+  # xcode-27 images default to an older Xcode; pin the one the project targets.
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+
 jobs:
   format-check:
-    runs-on: macos-26
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v6
 
@@ -41,7 +45,7 @@ jobs:
 
   swiftlint:
     name: SwiftLint
-    runs-on: macos-26
+    runs-on: xcode-27
     needs: [format-check]
     steps:
       - uses: actions/checkout@v6
@@ -57,7 +61,7 @@ jobs:
             --quiet
 
   spm-build:
-    runs-on: macos-26
+    runs-on: xcode-27
     needs: [format-check, swiftlint]
     steps:
       - uses: actions/checkout@v6
@@ -70,7 +74,7 @@ jobs:
 
   tests:
     name: tests (${{ matrix.name }})
-    runs-on: macos-26
+    runs-on: xcode-27
     needs: [format-check, swiftlint]
     defaults:
       run:
@@ -89,13 +93,13 @@ jobs:
             extra_flags: ""
           - name: iOS
             scheme: VERAUnitTests-iOS
-            destination: platform=iOS Simulator,name=iPhone 17
+            destination: platform=iOS Simulator,name=iPhone 17,OS=27.2
             simulator: true
             timeout: 45
             extra_flags: ""
           - name: snapshots
             scheme: VERASnapshotTests-iOS
-            destination: platform=iOS Simulator,name=iPhone 17
+            destination: platform=iOS Simulator,name=iPhone 17,OS=27.2
             simulator: true
             timeout: 45
             extra_flags: -parallel-testing-enabled NO
@@ -151,7 +155,9 @@ jobs:
       - name: Preboot iOS Simulator
         if: matrix.simulator
         run: |
-          xcrun simctl boot "iPhone 17" || true
+          # "iPhone 17" exists on several runtimes; boot the iOS 27.2 one the tests use.
+          UDID=$(xcrun simctl list devices "iOS 27.2" available | grep -m1 "iPhone 17 (" | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot "$UDID" || true
 
       - name: Run ${{ matrix.scheme }}
         timeout-minutes: ${{ matrix.timeout }}
@@ -193,7 +199,7 @@ jobs:
 
   sonarcloud:
     name: SonarCloud Analysis
-    runs-on: macos-26
+    runs-on: xcode-27
     needs: [unit-tests]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'pull_request'
     
@@ -242,7 +248,7 @@ jobs:
 
   upload-testflight:
     name: Upload to TestFlight
-    runs-on: macos-26
+    runs-on: xcode-27
     needs: [unit-tests]
     if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') && github.event_name == 'push'
     timeout-minutes: 30
