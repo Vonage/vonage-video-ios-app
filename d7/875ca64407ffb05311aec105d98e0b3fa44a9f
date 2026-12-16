@@ -1,0 +1,19 @@
+VERA/VERAVonageScreenSharePlugin/VERAVonageScreenSharePlugin/InProcessScreenShareCapturer.swift
+  s_10d6cbbdb8c32e::t_6dc0a0c9e54b89 282-286
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "d7875ca64407ffb05311aec105d98e0b3fa44a9f",
+  "prompts": {},
+  "sessions": {
+    "s_10d6cbbdb8c32e": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_44360582-bb9c-439e-bf1c-5bd39a4a0e33",
+        "model": "auto"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    }
+  }
+}
