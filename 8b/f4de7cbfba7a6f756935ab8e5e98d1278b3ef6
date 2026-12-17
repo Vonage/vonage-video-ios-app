@@ -4,7 +4,7 @@ VERA/Scripts/generate-app-config.py
 {
   "schema_version": "authorship/3.0.0",
   "git_ai_version": "1.7.8",
-  "base_commit_sha": "c72b1733b474f3815afcfd19b3910d36ad514fbb",
+  "base_commit_sha": "8bf4de7cbfba7a6f756935ab8e5e98d1278b3ef6",
   "prompts": {},
   "humans": {
     "h_2499cc15b3806e": {
