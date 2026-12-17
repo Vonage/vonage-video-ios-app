@@ -1,0 +1,21 @@
+.github/workflows/ci.yml
+  s_ce15616018780e::t_9f3e7362d80458 25,44,60,73,196,245
+.github/workflows/maestro.yml
+  s_ce15616018780e::t_9f3e7362d80458 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "b3c870123efcf3d3623e7dda7f5af85e343ed05a",
+  "prompts": {},
+  "sessions": {
+    "s_ce15616018780e": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1797545033535654000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    }
+  }
+}
