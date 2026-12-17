@@ -1,0 +1,19 @@
+.github/workflows/ci.yml
+  s_17db2fa34d7809::t_7535e252607570 92,98,154
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "c290b1b89c74e15819e6900cf910f9fd6552b049",
+  "prompts": {},
+  "sessions": {
+    "s_17db2fa34d7809": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1797505888348606000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    }
+  }
+}
