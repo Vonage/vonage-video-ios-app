@@ -1,0 +1,46 @@
+VERA/VERAMeetingRoom/VERAMeetingRoomSnapshotTests/__Snapshots__/ParticipantsListViewUITests/ParticipantsList_Dark.Dark.png
+  h_5ddc9d372ac6a1 2-3
+VERA/VERAMeetingRoom/VERAMeetingRoomSnapshotTests/__Snapshots__/ParticipantsListViewUITests/ParticipantsList_iPad.iPad.png
+  h_5ddc9d372ac6a1 2-3
+VERA/VERAMeetingRoom/VERAMeetingRoomSnapshotTests/__Snapshots__/ParticipantsListViewUITests/ParticipantsList_iPhoneLandscape.iPhoneLandscape.png
+  h_5ddc9d372ac6a1 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_compact-captions.compact-captions.png
+  h_5ddc9d372ac6a1 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_compact-meeting-room.compact-meeting-room.png
+  h_5ddc9d372ac6a1 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_compact-waiting-room.compact-waiting-room.png
+  h_5ddc9d372ac6a1 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_custom-bitrates.custom-bitrates.png
+  h_5ddc9d372ac6a1 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_default-settings.default-settings.png
+  h_5ddc9d372ac6a1 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_iPad-audio-custom.iPad-audio-custom.png
+  h_5ddc9d372ac6a1 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_iPad-audio-default.iPad-audio-default.png
+  h_5ddc9d372ac6a1 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_iPad-audio.iPad-audio.png
+  h_5ddc9d372ac6a1 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_iPad-video.iPad-video.png
+  h_5ddc9d372ac6a1 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_iPhone-Dark.iPhone-Dark.png
+  h_5ddc9d372ac6a1 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_stats-list.stats-list.png
+  h_5ddc9d372ac6a1 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_stats-publisher-detail.stats-publisher-detail.png
+  h_5ddc9d372ac6a1 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_stats-subscriber-detail.stats-subscriber-detail.png
+  h_5ddc9d372ac6a1 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_vp8-codec.vp8-codec.png
+  h_5ddc9d372ac6a1 2-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "65065102fd23226345e00e3c145aab751bcfcfc0",
+  "prompts": {},
+  "humans": {
+    "h_5ddc9d372ac6a1": {
+      "author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    }
+  }
+}
