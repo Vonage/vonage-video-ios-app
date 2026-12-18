@@ -193,8 +193,8 @@ run_config_codegen() {
 # Requirement: when using builder.sh, a VALID baseApiUrl MUST resolve from
 # app-config.json. It is the single source for the API base URL and always
 # overrides EnvironmentConstants. The value supports ${VAR} placeholders, which
-# are expanded from the environment (e.g. "${BASE_API_URL}" picks up an exported
-# BASE_API_URL). If the resolved value is missing or invalid, the build stops
+# are expanded from the environment (e.g. "${API_URL}" picks up an exported
+# API_URL). If the resolved value is missing or invalid, the build stops
 # with an error.
 #
 # "Valid" means a non-empty absolute URL with an http/https scheme and a host.
@@ -216,8 +216,8 @@ except Exception:
         error_exit "A valid baseApiUrl is required in Config/app-config.json (absolute http/https URL with a host)."
     fi
 
-    export BASE_API_URL="$json_base_url"
-    ok "Base URL from app-config.json: $BASE_API_URL"
+    export API_URL="$json_base_url"
+    ok "Base URL from app-config.json: $API_URL"
 
     step "generateEnvironmentConstants.sh → EnvironmentConstants.swift"
     if ./Scripts/generateEnvironmentConstants.sh >/dev/null; then

@@ -26,7 +26,7 @@ Code generation + workspace generation are owned by `Scripts/builder.sh`:
 
 ```bash
 # Export required env vars (needed for EnvironmentConstants/signing on first setup)
-export BASE_API_URL=https://api.example.net/
+export API_URL=https://api.example.net/
 export DEVELOPMENT_TEAM=AB0C12DE34
 export MARKETING_VERSION=1.0
 export CURRENT_PROJECT_VERSION=1
@@ -40,7 +40,7 @@ After editing `Config/app-config.json` or `Config/theme.json`:
 ./Scripts/builder.sh --update   # regenerates AppConfig.swift + theme assets, then tuist generate
 ```
 
-> A plain `tuist generate` does **not** regenerate the JSON-driven files. Use `builder.sh --update`. See `VERA/PREBUILTS_README.md`.
+> A plain `tuist generate` does **not** regenerate the JSON-driven files. Use `builder.sh --update`. See `README.md`.
 
 ### Regenerate workspace after Project.swift changes
 ```bash
@@ -303,6 +303,10 @@ Some feature modules include a standalone demo app target for isolated developme
 
 ## Scripts & Code Generation
 
+See [Builder Flow Reference](../docs/BUILDER_FLOW_REFERENCE.md) for `builder.sh`'s
+phases and side effects, and [Repository Scripts](../docs/REPOSITORY_SCRIPTS.md) for
+every standalone script outside that flow.
+
 ### Code-generation scripts (run from `VERA/`)
 | Script | What it generates |
 |---|---|
@@ -355,11 +359,12 @@ Before proposing non-trivial changes, review `docs/CONTRIBUTING.md` and align wo
 | iOS App | [github.com/Vonage/vonage-video-ios-app](https://github.com/Vonage/vonage-video-ios-app) |
 | Android App | [github.com/Vonage/vonage-video-android-app](https://github.com/Vonage/vonage-video-android-app) |
 | Backend + Web Frontend | [github.com/Vonage/vonage-video-react-app](https://github.com/Vonage/vonage-video-react-app) |
-| Getting Started | [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) — prerequisites, setup, and first run |
 | Architecture | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — module graph, layers, DI, and patterns |
 | Configuration | [`docs/CONFIGURATION.md`](docs/CONFIGURATION.md) — feature flags, theme, signing, SDK version |
 | Testing | [`docs/TESTING.md`](docs/TESTING.md) — unit, snapshot, and Maestro E2E tests |
 | Localization | [`docs/LOCALIZATION.md`](docs/LOCALIZATION.md) — adding languages and String Catalogs |
 | Code Style | [`docs/CODE_STYLE.md`](docs/CODE_STYLE.md) — SwiftLint, swift-format, guidelines |
+| Builder Flow Reference | [`docs/BUILDER_FLOW_REFERENCE.md`](docs/BUILDER_FLOW_REFERENCE.md) — internal phases and side effects of `builder.sh` |
+| Repository Scripts | [`docs/REPOSITORY_SCRIPTS.md`](docs/REPOSITORY_SCRIPTS.md) — standalone scripts outside the builder flow |
 | Contributing | [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) — issues, PRs, and branching conventions |
 | Known Issues | [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md) — current known issues and workarounds |
