@@ -22,7 +22,7 @@ on:
 
 jobs:
   format-check:
-    runs-on: macos-26
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v6
 
@@ -41,7 +41,7 @@ jobs:
 
   swiftlint:
     name: SwiftLint
-    runs-on: macos-26
+    runs-on: xcode-27
     needs: [format-check]
     steps:
       - uses: actions/checkout@v6
@@ -57,7 +57,7 @@ jobs:
             --quiet
 
   spm-build:
-    runs-on: macos-26
+    runs-on: xcode-27
     needs: [format-check, swiftlint]
     steps:
       - uses: actions/checkout@v6
@@ -70,7 +70,7 @@ jobs:
 
   tests:
     name: tests (${{ matrix.name }})
-    runs-on: macos-26
+    runs-on: xcode-27
     needs: [format-check, swiftlint]
     defaults:
       run:
@@ -193,7 +193,7 @@ jobs:
 
   sonarcloud:
     name: SonarCloud Analysis
-    runs-on: macos-26
+    runs-on: xcode-27
     needs: [unit-tests]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'pull_request'
     
@@ -242,7 +242,7 @@ jobs:
 
   upload-testflight:
     name: Upload to TestFlight
-    runs-on: macos-26
+    runs-on: xcode-27
     needs: [unit-tests]
     if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') && github.event_name == 'push'
     timeout-minutes: 30

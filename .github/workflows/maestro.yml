@@ -18,7 +18,7 @@ concurrency:
 jobs:
   maestro-tests:
     name: Run Maestro UI Tests
-    runs-on: macos-26-xlarge
+    runs-on: xcode-27-xlarge
     timeout-minutes: 60
 
     steps:
