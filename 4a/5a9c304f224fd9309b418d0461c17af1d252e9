@@ -1,0 +1,39 @@
+sonar-project.properties
+  s_30327e3848872a::t_5079399d4aa8fa 9
+VERA/Scripts/regenerateSigningConfig.sh
+  s_bb5eb8f1fceaaa::t_423d9be36676cd 18
+docs/BUILDER_FLOW_REFERENCE.md
+  s_442556a2d0649c::t_ea1dcfc82b4615 64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "4a5a9c304f224fd9309b418d0461c17af1d252e9",
+  "prompts": {},
+  "sessions": {
+    "s_30327e3848872a": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1797587662539317000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    },
+    "s_442556a2d0649c": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1797587698176353000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    },
+    "s_bb5eb8f1fceaaa": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1797587662047727000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    }
+  }
+}
