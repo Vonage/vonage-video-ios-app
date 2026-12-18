@@ -1,0 +1,34 @@
+.claude/skills/setup/SKILL.md
+  h_5ddc9d372ac6a1 65,70
+.github/copilot-instructions.md
+  h_5ddc9d372ac6a1 29
+.github/workflows/ci.yml
+  h_5ddc9d372ac6a1 126,298
+.github/workflows/maestro.yml
+  h_5ddc9d372ac6a1 71,99
+VERA/Config/app-config.json
+  h_5ddc9d372ac6a1 8
+VERA/Scripts/builder.sh
+  h_5ddc9d372ac6a1 196-197,219-220
+VERA/Scripts/generate-app-config.py
+  h_5ddc9d372ac6a1 144,150
+VERA/Scripts/generateEnvironmentConstants.sh
+  h_5ddc9d372ac6a1 10,12,29-31,36,86-87,94,104-105
+docs/BUILDER_FLOW_REFERENCE.md
+  h_5ddc9d372ac6a1 61
+docs/CONFIGURATION.md
+  h_5ddc9d372ac6a1 136,144
+scripts/run-maestro-tests.sh
+  h_5ddc9d372ac6a1 39,220-221,243,451
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "eb9044e192100512ffda8c9dd0a90869681f691e",
+  "prompts": {},
+  "humans": {
+    "h_5ddc9d372ac6a1": {
+      "author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    }
+  }
+}
