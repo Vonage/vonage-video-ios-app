@@ -123,7 +123,7 @@ jobs:
         run: |
           cd VERA
           export DEVELOPMENT_TEAM=${{ secrets.DEVELOPMENT_TEAM }}
-          export BASE_API_URL=${{ secrets.BASE_API_URL }}
+          export API_URL=${{ secrets.BASE_API_URL }}
           export OKTA_ISSUER_URL=${{ secrets.OKTA_ISSUER_URL }}
           export OKTA_CLIENT_ID=${{ secrets.OKTA_CLIENT_ID }}
           export OKTA_REDIRECT_URI=${{ secrets.OKTA_REDIRECT_URI }}
@@ -295,7 +295,7 @@ jobs:
           cd VERA
           export DEVELOPMENT_TEAM=${{ secrets.DEVELOPMENT_TEAM }}
           export CURRENT_PROJECT_VERSION=${{ steps.buildnumber.outputs.BUILD_NUMBER }}
-          export BASE_API_URL=${{ secrets.BASE_API_URL }}
+          export API_URL=${{ secrets.BASE_API_URL }}
           export OKTA_ISSUER_URL=${{ secrets.OKTA_ISSUER_URL }}
           export OKTA_CLIENT_ID=${{ secrets.OKTA_CLIENT_ID }}
           export OKTA_REDIRECT_URI=${{ secrets.OKTA_REDIRECT_URI }}

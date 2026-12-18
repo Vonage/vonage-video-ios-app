@@ -62,12 +62,12 @@ Four env vars drive code generation:
 
 | Var | Meaning | Notes |
 |---|---|---|
-| `BASE_API_URL` | Backend base URL (from a running [vonage-video-react-app](https://github.com/Vonage/vonage-video-react-app) backend) | **Mandatory** — `generateEnvironmentConstants.sh` exits 1 without it. Also derives the `applinks:` associated domain in the entitlements. |
+| `API_URL` | Backend base URL (from a running [vonage-video-react-app](https://github.com/Vonage/vonage-video-react-app) backend) | **Mandatory** — `generateEnvironmentConstants.sh` exits 1 without it. Also derives the `applinks:` associated domain in the entitlements. |
 | `DEVELOPMENT_TEAM` | Apple Developer team ID | **Not validated** — missing value silently produces a blank team in Signing.xcconfig. |
 | `MARKETING_VERSION` | CFBundleShortVersionString | Defaults to 1.3 if unset. |
 | `CURRENT_PROJECT_VERSION` | CFBundleVersion (build number) | Defaults to 1 if unset. |
 
-For a persistent local setup, point the user at the gitignored personal script: copy `VERA/Scripts/setUpInfoPlist.example.sh` to `VERA/Scripts/setUpInfoPlist.sh`, fill it in, and `source` it before regenerating. Note the example template only contains `DEVELOPMENT_TEAM` and `CURRENT_PROJECT_VERSION` — `BASE_API_URL` still has to be exported separately.
+For a persistent local setup, point the user at the gitignored personal script: copy `VERA/Scripts/setUpInfoPlist.example.sh` to `VERA/Scripts/setUpInfoPlist.sh`, fill it in, and `source` it before regenerating. Note the example template only contains `DEVELOPMENT_TEAM` and `CURRENT_PROJECT_VERSION` — `API_URL` still has to be exported separately.
 
 ## Step 4: Generate
 
