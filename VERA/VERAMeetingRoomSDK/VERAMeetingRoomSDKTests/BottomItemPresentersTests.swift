@@ -5,6 +5,7 @@
 import Testing
 import VERACommonUI
 import VERAReactions
+import VERAScreenShare
 
 @testable import VERAMeetingRoomSDK
 
@@ -91,23 +92,40 @@ struct BottomItemPresentersTests {
     @Test("Screen share presenter exposes metadata and hidden accessory")
     @MainActor
     func screenSharePresenterExposesMetadataAndHiddenAccessory() {
-        let sut = ScreenShareBottomItemPresenter(extensionId: "com.vonage.test.BroadcastExtension")
+        let controller = ScreenCaptureControllerSpy()
+        let sut = ScreenShareBottomItemPresenter(
+            extensionId: "com.vonage.test.BroadcastExtension",
+            captureController: controller)
 
         #expect(sut.id == "screen-share-button")
         #expect(sut.label == String(localized: "Share Screen"))
         #expect(sut.accessibilityIdentifier == nil)
         #expect(sut.isActive == false)
         #expect(sut.overflowSelectionBehavior == .performActionBeforeDismiss)
-        #expect(sut.accessory?.placement == .hiddenInteractionLayer)
+        if ScreenShareAvailability.usesSystemContentPicker {
+            #expect(sut.accessory == nil)
+        } else {
+            #expect(sut.accessory?.placement == .hiddenInteractionLayer)
+            _ = sut.accessory?.content()
+        }
         if case .gridItem = sut.overflowPresentation {
             #expect(true)
         } else {
             #expect(false)
         }
 
-        _ = sut.accessory?.content()
         sut.performAction()
+        #expect(controller.presented == (ScreenShareAvailability.usesSystemContentPicker ? 1 : 0))
     }
+}
+
+private final class ScreenCaptureControllerSpy: ScreenCaptureControlling, @unchecked Sendable {
+    private(set) var presented = 0
+
+    func activate() {}
+    func deactivate() {}
+    func presentPicker() { presented += 1 }
+    func setFrameConsumer(_ consumer: (any ScreenShareFrameConsuming & Sendable)?) {}
 }
 
 private final class SendReactionUseCaseSpy: SendReactionUseCase {
