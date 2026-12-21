@@ -1,0 +1,42 @@
+VERA/Project.swift
+  h_5ddc9d372ac6a1 283,477-479
+VERA/VERAApp/VERA/App/DependencyContainer.swift
+  h_5ddc9d372ac6a1 14,204-207
+VERA/VERAApp/VERATests/MeetingRoomEnabledFeaturesTests.swift
+  h_5ddc9d372ac6a1 17-18
+VERA/VERAMeetingRoomSDK/Project.swift
+  h_5ddc9d372ac6a1 67-69,92
+VERA/VERAMeetingRoomSDK/README.md
+  h_5ddc9d372ac6a1 122
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/BottomBarButtonsAssembler.swift
+  h_5ddc9d372ac6a1 216-218
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/MeetingRoomFeature.swift
+  h_5ddc9d372ac6a1 42
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/MeetingRoomSDKContainer.swift
+  h_5ddc9d372ac6a1 339-341,343-344
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/ScreenShareBottomItemPresenter.swift
+  h_5ddc9d372ac6a1 14,16,18,27-28,37-41
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDKTests/BottomItemPresentersTests.swift
+  h_5ddc9d372ac6a1 8,95-98,105-110,118,122-130
+VERA/VERAScreenShare/README.md
+  h_5ddc9d372ac6a1 3,13,22-25
+VERA/VERAScreenShare/VERAScreenShare/UI/View/ScreenSharingButton.swift
+  h_5ddc9d372ac6a1 35,44,47-48,52,61-65,68,76-84
+VERA/VERAScreenShare/VERAScreenShare/Wireframe/ScreenShareFactory.swift
+  h_5ddc9d372ac6a1 22,26-27,30-31
+VERA/VERAVonageScreenSharePlugin/VERAVonageScreenSharePlugin/VonageScreenSharePlugin.swift
+  h_5ddc9d372ac6a1 45
+docs/ARCHITECTURE.md
+  h_5ddc9d372ac6a1 175
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "9c4dc494f4da55985dae0d41498c41e2ead9f0e3",
+  "prompts": {},
+  "humans": {
+    "h_5ddc9d372ac6a1": {
+      "author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    }
+  }
+}
