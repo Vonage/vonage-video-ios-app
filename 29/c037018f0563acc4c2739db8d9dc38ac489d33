@@ -1,23 +1,38 @@
-VERA/VERAVonageScreenSharePlugin/VERAVonageScreenSharePlugin/InterfaceOrientationObserver.swift
-  s_c725220c549e61::t_87d14f3c395f07 1-53
-VERA/VERAVonageScreenSharePlugin/VERAVonageScreenSharePluginTests/InProcessScreenShareCapturerTests.swift
-  s_c725220c549e61::t_87d14f3c395f07 1-218
 VERA/VERAVonageScreenSharePlugin/VERAVonageScreenSharePlugin/InProcessScreenShareCapturer.swift
-  s_c725220c549e61::t_87d14f3c395f07 1-330
+  612da6e0188b20ba 1-330
+VERA/VERAVonageScreenSharePlugin/VERAVonageScreenSharePlugin/InterfaceOrientationObserver.swift
+  612da6e0188b20ba 1-53
+VERA/VERAVonageScreenSharePlugin/VERAVonageScreenSharePluginTests/InProcessScreenShareCapturerTests.swift
+  612da6e0188b20ba 1-218
 ---
 {
   "schema_version": "authorship/3.0.0",
-  "git_ai_version": "1.6.23",
+  "git_ai_version": "vonage-override-1.0.0",
   "base_commit_sha": "29c037018f0563acc4c2739db8d9dc38ac489d33",
-  "prompts": {},
-  "sessions": {
-    "s_c725220c549e61": {
+  "prompts": {
+    "612da6e0188b20ba": {
       "agent_id": {
-        "tool": "mock_ai",
-        "id": "ai-thread-1797852477597935000",
-        "model": "unknown"
+        "tool": "kiro-cli",
+        "id": "c07bc4f2-67e0-4fd5-92cd-4ba6f1547834",
+        "model": "claude-opus-5.5"
       },
-      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>",
+      "messages": [
+        {
+          "type": "user",
+          "text": "[vg-ai attribution override: 100% AI]",
+          "timestamp": "2026-12-21T11:45:09.888Z"
+        },
+        {
+          "type": "assistant",
+          "text": "Attribution set via vg-ai attribution override (kiro-cli/claude-opus-5.5).",
+          "timestamp": "2026-12-21T11:45:09.888Z"
+        }
+      ],
+      "total_additions": 601,
+      "total_deletions": 0,
+      "accepted_lines": 601,
+      "overriden_lines": 0
     }
   }
 }
