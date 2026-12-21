@@ -42,7 +42,7 @@ public final class VonageScreenSharePlugin: VonagePlugin {
     ///   Defaults to the App Group-backed implementation.
     public init(
         credentialsRepository: ScreenShareCredentialsRepository,
-        captureController: (any ScreenCaptureControlling)? = nil
+        captureController: (any ScreenCaptureControlling)? = ScreenCaptureControllerFactory.make()
     ) {
         self.credentialsRepository = credentialsRepository
         self.captureController = captureController
