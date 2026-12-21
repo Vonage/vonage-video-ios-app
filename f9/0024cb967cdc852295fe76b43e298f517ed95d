@@ -1,0 +1,29 @@
+.github/workflows/maestro.yml
+  s_1f4a9df7967fc6::t_a36620d61e46f0 14-16
+.github/workflows/check-release.yml
+  s_df2ce6054e3ff8::t_84a3d180413bf6 4-8,13-16,23-24,30,32,36,42,49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "f90024cb967cdc852295fe76b43e298f517ed95d",
+  "prompts": {},
+  "sessions": {
+    "s_1f4a9df7967fc6": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1797845445417622000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    },
+    "s_df2ce6054e3ff8": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1797845444695567000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    }
+  }
+}
