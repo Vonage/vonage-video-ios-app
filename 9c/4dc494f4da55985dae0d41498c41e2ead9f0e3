@@ -1,42 +1,62 @@
 VERA/Project.swift
-  h_5ddc9d372ac6a1 283,477-479
+  38c69bdf23224944 283,477-479
 VERA/VERAApp/VERA/App/DependencyContainer.swift
-  h_5ddc9d372ac6a1 14,204-207
+  38c69bdf23224944 14,204-207
 VERA/VERAApp/VERATests/MeetingRoomEnabledFeaturesTests.swift
-  h_5ddc9d372ac6a1 17-18
+  38c69bdf23224944 17-18
 VERA/VERAMeetingRoomSDK/Project.swift
-  h_5ddc9d372ac6a1 67-69,92
+  38c69bdf23224944 67-69,92
 VERA/VERAMeetingRoomSDK/README.md
-  h_5ddc9d372ac6a1 122
+  38c69bdf23224944 122
 VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/BottomBarButtonsAssembler.swift
-  h_5ddc9d372ac6a1 216-218
+  38c69bdf23224944 216-218
 VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/MeetingRoomFeature.swift
-  h_5ddc9d372ac6a1 42
+  38c69bdf23224944 42
 VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/MeetingRoomSDKContainer.swift
-  h_5ddc9d372ac6a1 339-341,343-344
+  38c69bdf23224944 339-341,343-344
 VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/ScreenShareBottomItemPresenter.swift
-  h_5ddc9d372ac6a1 14,16,18,27-28,37-41
+  38c69bdf23224944 14,16,18,27-28,37-41
 VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDKTests/BottomItemPresentersTests.swift
-  h_5ddc9d372ac6a1 8,95-98,105-110,118,122-130
+  38c69bdf23224944 8,95-98,105-110,118,122-130
 VERA/VERAScreenShare/README.md
-  h_5ddc9d372ac6a1 3,13,22-25
+  38c69bdf23224944 3,13,22-25
 VERA/VERAScreenShare/VERAScreenShare/UI/View/ScreenSharingButton.swift
-  h_5ddc9d372ac6a1 35,44,47-48,52,61-65,68,76-84
+  38c69bdf23224944 35,44,47-48,52,61-65,68,76-84
 VERA/VERAScreenShare/VERAScreenShare/Wireframe/ScreenShareFactory.swift
-  h_5ddc9d372ac6a1 22,26-27,30-31
+  38c69bdf23224944 22,26-27,30-31
 VERA/VERAVonageScreenSharePlugin/VERAVonageScreenSharePlugin/VonageScreenSharePlugin.swift
-  h_5ddc9d372ac6a1 45
+  38c69bdf23224944 45
 docs/ARCHITECTURE.md
-  h_5ddc9d372ac6a1 175
+  38c69bdf23224944 175
 ---
 {
   "schema_version": "authorship/3.0.0",
-  "git_ai_version": "1.6.23",
+  "git_ai_version": "vonage-override-1.0.0",
   "base_commit_sha": "9c4dc494f4da55985dae0d41498c41e2ead9f0e3",
-  "prompts": {},
-  "humans": {
-    "h_5ddc9d372ac6a1": {
-      "author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+  "prompts": {
+    "38c69bdf23224944": {
+      "agent_id": {
+        "tool": "kiro-cli",
+        "id": "2cd4d19c-3ad6-4ebe-9c09-4c647abcda2c",
+        "model": "claude-opus-5.5"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>",
+      "messages": [
+        {
+          "type": "user",
+          "text": "[vg-ai attribution override: 100% AI]",
+          "timestamp": "2026-12-21T11:45:10.465Z"
+        },
+        {
+          "type": "assistant",
+          "text": "Attribution set via vg-ai attribution override (kiro-cli/claude-opus-5.5).",
+          "timestamp": "2026-12-21T11:45:10.465Z"
+        }
+      ],
+      "total_additions": 89,
+      "total_deletions": 31,
+      "accepted_lines": 89,
+      "overriden_lines": 0
     }
   }
 }
