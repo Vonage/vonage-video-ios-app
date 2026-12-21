@@ -1,29 +1,36 @@
-.github/workflows/maestro.yml
-  s_1f4a9df7967fc6::t_a36620d61e46f0 14-16
 .github/workflows/check-release.yml
-  s_df2ce6054e3ff8::t_84a3d180413bf6 4-8,13-16,23-24,30,32,36,42,49
+  1035bddff25d4727 4-8,13-16,23-24,30,32,36,42,49
+.github/workflows/maestro.yml
+  1035bddff25d4727 14-16
 ---
 {
   "schema_version": "authorship/3.0.0",
-  "git_ai_version": "1.6.23",
+  "git_ai_version": "vonage-override-1.0.0",
   "base_commit_sha": "f90024cb967cdc852295fe76b43e298f517ed95d",
-  "prompts": {},
-  "sessions": {
-    "s_1f4a9df7967fc6": {
+  "prompts": {
+    "1035bddff25d4727": {
       "agent_id": {
-        "tool": "mock_ai",
-        "id": "ai-thread-1797845445417622000",
-        "model": "unknown"
+        "tool": "kiro-cli",
+        "id": "c3625ae6-9ef0-4383-b298-146f7cab7caa",
+        "model": "claude-opus-5.5"
       },
-      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
-    },
-    "s_df2ce6054e3ff8": {
-      "agent_id": {
-        "tool": "mock_ai",
-        "id": "ai-thread-1797845444695567000",
-        "model": "unknown"
-      },
-      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>",
+      "messages": [
+        {
+          "type": "user",
+          "text": "[vg-ai attribution override: 100% AI]",
+          "timestamp": "2026-12-21T09:35:25.606Z"
+        },
+        {
+          "type": "assistant",
+          "text": "Attribution set via vg-ai attribution override (kiro-cli/claude-opus-5.5).",
+          "timestamp": "2026-12-21T09:35:25.606Z"
+        }
+      ],
+      "total_additions": 19,
+      "total_deletions": 22,
+      "accepted_lines": 19,
+      "overriden_lines": 0
     }
   }
 }
