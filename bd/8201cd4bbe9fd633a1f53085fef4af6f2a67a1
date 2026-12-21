@@ -1,31 +1,46 @@
-VERA/VERAScreenShare/VERAScreenShare/Domain/ScreenShareAvailability.swift
-  s_c725220c549e61::t_87d14f3c395f07 1-28
-VERA/VERAScreenShare/VERAScreenShareTests/ScreenShareAvailabilityTests.swift
-  s_c725220c549e61::t_87d14f3c395f07 1-95
-VERA/VERAScreenShare/VERAScreenShare/Capture/ScreenCaptureSession.swift
-  s_c725220c549e61::t_87d14f3c395f07 1-35
-VERA/VERAScreenShare/VERAScreenShare/Domain/ScreenShareFrameSize.swift
-  s_c725220c549e61::t_87d14f3c395f07 1-43
 VERA/VERAScreenShare/VERAScreenShare/Capture/ScreenCaptureKitController.swift
-  s_c725220c549e61::t_87d14f3c395f07 1-275
-sonar-project.properties
-  s_c725220c549e61::t_87d14f3c395f07 9,50-51
+  f080a3c21e88f3ab 1-275
+VERA/VERAScreenShare/VERAScreenShare/Capture/ScreenCaptureSession.swift
+  f080a3c21e88f3ab 1-35
+VERA/VERAScreenShare/VERAScreenShare/Domain/ScreenShareAvailability.swift
+  f080a3c21e88f3ab 1-28
+VERA/VERAScreenShare/VERAScreenShare/Domain/ScreenShareFrameSize.swift
+  f080a3c21e88f3ab 1-43
 VERA/VERAScreenShare/VERAScreenShareTests/ScreenCaptureKitControllerTests.swift
-  s_c725220c549e61::t_87d14f3c395f07 1-96
+  f080a3c21e88f3ab 1-96
+VERA/VERAScreenShare/VERAScreenShareTests/ScreenShareAvailabilityTests.swift
+  f080a3c21e88f3ab 1-95
+sonar-project.properties
+  f080a3c21e88f3ab 9,50-51
 ---
 {
   "schema_version": "authorship/3.0.0",
-  "git_ai_version": "1.6.23",
+  "git_ai_version": "vonage-override-1.0.0",
   "base_commit_sha": "bd8201cd4bbe9fd633a1f53085fef4af6f2a67a1",
-  "prompts": {},
-  "sessions": {
-    "s_c725220c549e61": {
+  "prompts": {
+    "f080a3c21e88f3ab": {
       "agent_id": {
-        "tool": "mock_ai",
-        "id": "ai-thread-1797852477597935000",
-        "model": "unknown"
+        "tool": "kiro-cli",
+        "id": "db10b87f-958c-456c-b67c-d87a506f1487",
+        "model": "claude-opus-5.5"
       },
-      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>",
+      "messages": [
+        {
+          "type": "user",
+          "text": "[vg-ai attribution override: 100% AI]",
+          "timestamp": "2026-12-21T11:45:09.570Z"
+        },
+        {
+          "type": "assistant",
+          "text": "Attribution set via vg-ai attribution override (kiro-cli/claude-opus-5.5).",
+          "timestamp": "2026-12-21T11:45:09.570Z"
+        }
+      ],
+      "total_additions": 575,
+      "total_deletions": 3,
+      "accepted_lines": 575,
+      "overriden_lines": 0
     }
   }
 }
