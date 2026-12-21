@@ -336,8 +336,12 @@ final class MeetingRoomSDKContainer {
         return UserDefaultsScreenShareCredentialsRepository(userDefaults: .standard)
     }()
 
+    /// Shared by the plugin, which drives capture, and the bottom bar button, which presents the picker.
+    lazy var screenCaptureController = ScreenCaptureControllerFactory.make()
+
     lazy var vonageScreenSharePlugin = VonageScreenSharePlugin(
-        credentialsRepository: screenShareCredentialsRepository)
+        credentialsRepository: screenShareCredentialsRepository,
+        captureController: screenCaptureController)
 
     // MARK: - Settings Feature
 
