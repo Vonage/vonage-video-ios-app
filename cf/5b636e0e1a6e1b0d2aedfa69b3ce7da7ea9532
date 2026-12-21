@@ -1,0 +1,35 @@
+VERA/VERAVonageScreenSharePlugin/VERAVonageScreenSharePlugin/VonageScreenSharePlugin.swift
+  s_c725220c549e61::t_87d14f3c395f07 8,11-13,33-34,44,48,71,79-91,98
+  s_618737a41db33e::t_c9fc374fcc1fbc 45
+VERA/VERAVonageScreenSharePlugin/VERAVonageScreenSharePluginTests/VonageScreenSharePluginTests.swift
+  s_c725220c549e61::t_87d14f3c395f07 7,11,60-83,106-124
+  s_c725220c549e61::t_e9213aff1323b5 125
+VERA/VERAVonageScreenSharePlugin/VERAVonageScreenSharePluginTests/InProcessScreenSharePublisherTests.swift
+  s_c725220c549e61::t_87d14f3c395f07 1-120
+VERA/VERAVonageScreenSharePlugin/VERAVonageScreenSharePlugin/InProcessScreenSharePublisher.swift
+  s_c725220c549e61::t_87d14f3c395f07 1-204
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "cf5b636e0e1a6e1b0d2aedfa69b3ce7da7ea9532",
+  "prompts": {},
+  "sessions": {
+    "s_618737a41db33e": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_f0a150a9-ec0a-4bc3-8041-8450a8a73c54",
+        "model": "auto"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    },
+    "s_c725220c549e61": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1797852477597935000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    }
+  }
+}
