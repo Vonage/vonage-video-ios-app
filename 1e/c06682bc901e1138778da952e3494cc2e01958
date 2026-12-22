@@ -60,3 +60,49 @@ VERA/VERACaptions/VERACaptions/Data/DefaultCaptionsStatusDataSource.swift
     }
   }
 }
+
+VERA/VERAVonage/VERAVonageTests/VonageCallOwnCaptionsTests.swift
+  s_b5ae46ee894e94::t_170ffdebfa576a 115-116
+  h_2499cc15b3806e 127
+  s_b5ae46ee894e94::t_1d3857e96ce3a3 100-101
+  s_b5ae46ee894e94::t_dc195bc59c0050 77-78
+VERA/VERADomain/VERADomain/Captions/CaptionsNotice.swift
+  s_b5ae46ee894e94::t_467a01584eeda7 7-8,10-11
+VERA/VERAVonageCaptionsPlugin/VERAVonageCaptionsPlugin/VonageCaptionsPlugin.swift
+  s_b5ae46ee894e94::t_a240fb6f889ecb 110-112
+  s_b5ae46ee894e94::t_193ec9c60a6544 36-37
+VERA/VERAVonage/VERAVonage/VonageCall.swift
+  s_b5ae46ee894e94::t_c8fdc63691bc57 188-189
+  s_b5ae46ee894e94::t_fc810f55f89262 1159-1160
+  s_b5ae46ee894e94::t_93516e0b3d36c4 1081-1083
+  s_b5ae46ee894e94::t_38377f4bbc82d7 1063
+VERA/VERADomain/VERADomain/Captions/CaptionsStatusDataSource.swift
+  s_b5ae46ee894e94::t_3d3afa822d3f20 11-12,21
+VERA/VERADomain/VERADomain/CaptionsRestartable.swift
+  s_b5ae46ee894e94::t_5b83ef8e5e4eaf 7-8,10-11,14-15
+VERA/VERAVonageCaptionsPlugin/VERAVonageCaptionsPlugin/CaptionsSignalEvent.swift
+  s_b5ae46ee894e94::t_105b601fb20d98 9,22-23
+VERA/VERAVonageCaptionsPlugin/VERAVonageCaptionsPluginTests/VonageCaptionsPluginTests.swift
+  s_b5ae46ee894e94::t_16a685640d09f8 237
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4266df16260efd10ff4f0d21bf885e6d74536c53",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_b5ae46ee894e94": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_d772c06f-9096-4b1c-8504-759d94c76555",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
