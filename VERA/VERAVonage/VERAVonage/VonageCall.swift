@@ -182,7 +182,7 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
     /// Test seam used to resolve a participant stream without changing the public initializer.
     var participantStreamResolver: ((String) async -> OTStream?)?
 
-    /// Test seam for pausing the replacement after unpublish; production yields to the run loop.
+    /// Test seam for pausing between an unpublish/unsubscribe and the matching redo.
     @MainActor var publisherReplacementSuspension: () async -> Void = { await Task.yield() }
 
     /// Test seam overriding the stream used to build the hidden own-captions subscriber,
@@ -1063,6 +1063,7 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
         // Always rebuilt: a previous hidden subscriber is unusable after a server-side restart.
         releasePublisherCaptions()
         if let stream = publisherCaptionsStreamOverride ?? publisher.stream {
+            await publisherReplacementSuspension()  // let the SDK process the unsubscribe first
             subscribeToPublisherCaptions(stream)
         }
         publisher.enableCaptions()
@@ -1078,9 +1079,8 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
         stopCaptionCleanup()
     }
 
-    /// Tears down the hidden own-captions subscriber, if one exists. Calls `cleanUp()`
-    /// explicitly, rather than relying on `deinit`, so a late SDK callback on the old
-    /// subscriber can't fire after a new one has taken its place.
+    /// Tears down the hidden own-captions subscriber, if any. Calls `cleanUp()` explicitly
+    /// so a late SDK callback on it can't fire after a new one takes its place.
     @MainActor
     private func releasePublisherCaptions() {
         guard let captionsSub = publisherCaptions else { return }
@@ -1098,8 +1098,7 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
             }
             vonageSubscriber.setCaptionsTranslationLanguage(captionsTranslationLanguage)
 
-            try requireSession().subscribe(subscriber: vonageSubscriber)
-
+            // Set before subscribing: a self-subscription can connect almost instantly.
             vonageSubscriber.onConnected = { [weak vonageSubscriber] in
                 vonageSubscriber?.enableCaptions()
                 vonageSubscriber?.enableAudioSubscription(false)
@@ -1108,6 +1107,8 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
             vonageSubscriber.onCaption = { [weak self] caption in
                 self?.appendCaption(caption, isMe: true)
             }
+
+            try requireSession().subscribe(subscriber: vonageSubscriber)
 
             publisherCaptions = vonageSubscriber
         } catch {
@@ -1162,6 +1163,7 @@ extension VonageCall: CaptionsRestartable {
     public func restartOwnCaptions() async {
         guard areCaptionsEnabled, let stream = publisherCaptionsStreamOverride ?? publisher.stream else { return }
         releasePublisherCaptions()
+        await publisherReplacementSuspension()  // let the SDK process the unsubscribe first
         subscribeToPublisherCaptions(stream)
     }
 }
