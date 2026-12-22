@@ -30,3 +30,32 @@ VERA/VERAVonage/VERAVonageTests/VonageCallOwnCaptionsTests.swift
     }
   }
 }
+
+"VERA/VERACaptions/VERACaptions/UI/View model/CaptionsButtonViewModel.swift"
+  s_b5ae46ee894e94::t_7128d9c3570257 108-109
+VERA/VERADomain/VERADomain/Captions/CaptionsStatusDataSource.swift
+  s_b5ae46ee894e94::t_71c9798973855a 27
+VERA/VERADomain/VERADomainTests/Captions/CaptionsStatusDataSourceDefaultsTests.swift
+  s_b5ae46ee894e94::t_2dc8b8d6af22d0 34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f410af02b3f5c10ffcb7d6e2227f473600097c92",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_b5ae46ee894e94": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_d772c06f-9096-4b1c-8504-759d94c76555",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}

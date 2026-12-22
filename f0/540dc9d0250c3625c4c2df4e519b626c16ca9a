@@ -1,0 +1,64 @@
+VERA/VERAVonage/VERAVonageTests/VonageCallOwnCaptionsTests.swift
+  s_b5ae46ee894e94::t_32a972104d2f08 134-137
+  s_b5ae46ee894e94::t_26a2b0d2194fb0 138-152,156,165-172
+  s_b5ae46ee894e94::t_a84524b6f6e3e8 27-36,38-49
+  s_b5ae46ee894e94::t_13357d87a98d23 153-155,161
+  s_b5ae46ee894e94::t_d63cd3a1e2a00c 37
+  s_b5ae46ee894e94::t_953bf6438f820c 157-160,162-164
+VERA/VERAVonage/VERAVonage/VonageCall.swift
+  s_b5ae46ee894e94::t_1f2aa40097b48e 185-186
+  s_b5ae46ee894e94::t_8964081236e136 1067-1069
+  s_b5ae46ee894e94::t_d3f9782482fd75 1172-1174
+  s_b5ae46ee894e94::t_ca2ef2230d0b7e 1105-1107,1117
+  s_b5ae46ee894e94::t_dfd55fc8d4c5fd 1118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9048e32e459158b57f83708df97849ed26a05d25",
+  "prompts": {},
+  "sessions": {
+    "s_b5ae46ee894e94": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_d772c06f-9096-4b1c-8504-759d94c76555",
+        "model": "auto"
+      },
+      "human_author": null
+    }
+  }
+}
+
+VERA/VERAVonage/VERAVonageTests/VonageCallOwnCaptionsTests.swift
+  s_b5ae46ee894e94::t_a4d6d33e05ad1a 88
+  s_b5ae46ee894e94::t_7d3716ce98d9ea 121
+  s_b5ae46ee894e94::t_fa2b38bbdbeb7a 64
+  s_b5ae46ee894e94::t_76f21103d22b04 149
+VERA/VERAVonage/VERAVonage/VonageCall.swift
+  s_b5ae46ee894e94::t_a102b99d1699e2 185
+  h_2499cc15b3806e 1166
+  s_b5ae46ee894e94::t_31bf0204dfcdda 1082-1083
+  s_b5ae46ee894e94::t_68a63c7eee1710 1066
+  s_b5ae46ee894e94::t_cdac659fb51ad4 1101
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0e79f5ff230168243ca39d6e0b7cbf97662b6ae7",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_b5ae46ee894e94": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_d772c06f-9096-4b1c-8504-759d94c76555",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
