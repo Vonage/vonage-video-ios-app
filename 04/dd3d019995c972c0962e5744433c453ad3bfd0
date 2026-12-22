@@ -1,0 +1,32 @@
+VERA/VERADomain/VERADomain/Captions/CaptionsStatusDataSource.swift
+  s_b5ae46ee894e94::t_bcc7442ed5a602 26-27
+"VERA/VERACaptions/VERACaptionsTests/UI/View model/CaptionsButtonViewModelTests.swift"
+  s_b5ae46ee894e94::t_d2e116966edec3 129-146
+VERA/VERACaptions/VERACaptions/Data/DefaultCaptionsStatusDataSource.swift
+  s_b5ae46ee894e94::t_7fb8ca00b988ca 11,18,29
+VERA/VERADomain/VERADomainTests/Captions/CaptionsStatusDataSourceDefaultsTests.swift
+  s_b5ae46ee894e94::t_fe5a4144ebda28 1-49
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/Overlays/CaptionsOverlayModifier.swift
+  s_b5ae46ee894e94::t_f1bcf398e05b77 29-30
+"VERA/VERACaptions/VERACaptions/UI/View model/CaptionsButtonViewModel.swift"
+  s_b5ae46ee894e94::t_3709df20929b66 108-117
+VERA/VERAVonage/VERAVonageTests/VonageCallOwnCaptionsTests.swift
+  s_b5ae46ee894e94::t_dd25c51429df48 41-42,44
+  s_b5ae46ee894e94::t_e8e2437f921c68 16-19,24,27-29,34-35,38-40,49,52-55,67,80,100-107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "04dd3d019995c972c0962e5744433c453ad3bfd0",
+  "prompts": {},
+  "sessions": {
+    "s_b5ae46ee894e94": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_d772c06f-9096-4b1c-8504-759d94c76555",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
