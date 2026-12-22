@@ -28,6 +28,8 @@ struct CaptionsOverlayModifier: ViewModifier {
                 .onChange(of: captionsButtonViewModel?.toast) { _, toast in
                     guard let toast else { return }
                     meetingRoomViewModel.toast = toast
+                    // Clear it so an identical toast fired again later isn't missed.
+                    captionsButtonViewModel?.toast = nil
                 }
                 .dismissibleOverlay(
                     isPresented: $showCaptions,

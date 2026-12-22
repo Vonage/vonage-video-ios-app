@@ -113,6 +113,19 @@ struct CaptionsButtonViewModelTests {
         #expect(sut.toast?.message.isEmpty == false)
     }
 
+    @Test("A restart-failed notice from the data source sets a failure toast")
+    func restartFailedNoticeSetsToast() async throws {
+        let (sut, mocks) = makeSUT()
+        sut.setup()
+
+        mocks.statusDataSource.notify(.restartFailed)
+
+        try await waitUntil { sut.toast != nil }
+
+        #expect(sut.toast?.mode == .failure)
+        #expect(sut.toast?.message.isEmpty == false)
+    }
+
     @Test("Successful enable does not set toast")
     func successfulEnableNoToast() async throws {
         let (sut, mocks) = makeSUT()
