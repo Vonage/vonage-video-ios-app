@@ -185,6 +185,10 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
     /// Test seam for pausing the replacement after unpublish; production yields to the run loop.
     @MainActor var publisherReplacementSuspension: () async -> Void = { await Task.yield() }
 
+    /// Test seam overriding the stream used to build the hidden own-captions subscriber,
+    /// since `publisher.stream` is only set once the SDK actually publishes.
+    @MainActor var publisherCaptionsStreamOverride: OTStream?
+
     /// The collection of plugins extending call functionality (e.g., chat, CallKit, recording).
     ///
     /// - SeeAlso: ``assignPlugins(_:)``, `VonageSignalEmitter`, `VonagePluginCallHolder`, `VonageSignalHandler`
@@ -854,10 +858,7 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
         let currentAudioTransformers = publisher.audioTransformers
 
         // 2. Clean up publisher captions subscriber if it exists
-        if let captionsSub = publisherCaptions {
-            try? requireSession().unsubscribe(subscriber: captionsSub)
-            publisherCaptions = nil
-        }
+        releasePublisherCaptions()
 
         // 3. Unpublish and clean up the current publisher
         // Cancel publisher observation BEFORE cleanUp() — cleanUp() fires $participant
@@ -1059,7 +1060,9 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
     public func enableCaptions() async {
         await callStateManager.enableCaptions()
 
-        if let stream = publisher.stream, publisherCaptions == nil {
+        // Always rebuilt: a previous hidden subscriber is unusable after a server-side restart.
+        releasePublisherCaptions()
+        if let stream = publisherCaptionsStreamOverride ?? publisher.stream {
             subscribeToPublisherCaptions(stream)
         }
         publisher.enableCaptions()
@@ -1073,6 +1076,17 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
         publisher.disableCaptions()
         _captionsEnabled.value = false
         stopCaptionCleanup()
+    }
+
+    /// Tears down the hidden own-captions subscriber, if one exists. Calls `cleanUp()`
+    /// explicitly, rather than relying on `deinit`, so a late SDK callback on the old
+    /// subscriber can't fire after a new one has taken its place.
+    @MainActor
+    private func releasePublisherCaptions() {
+        guard let captionsSub = publisherCaptions else { return }
+        try? requireSession().unsubscribe(subscriber: captionsSub)
+        captionsSub.cleanUp()
+        publisherCaptions = nil
     }
 
     @MainActor
@@ -1136,5 +1150,18 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
         }
 
         _captionsPublisher.value = value
+    }
+}
+
+// MARK: - CaptionsRestartable
+
+extension VonageCall: CaptionsRestartable {
+    /// Rebuilds the hidden own-captions subscriber after a server-side restart. Unlike
+    /// ``enableCaptions()``, doesn't touch remotes, the publisher, or the cleanup timer.
+    @MainActor
+    public func restartOwnCaptions() async {
+        guard areCaptionsEnabled, let stream = publisherCaptionsStreamOverride ?? publisher.stream else { return }
+        releasePublisherCaptions()
+        subscribeToPublisherCaptions(stream)
     }
 }

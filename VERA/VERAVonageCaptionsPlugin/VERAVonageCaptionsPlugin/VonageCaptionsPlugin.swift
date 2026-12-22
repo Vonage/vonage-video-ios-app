@@ -33,8 +33,17 @@ import VERAVonage
 ///                       └─ cancel all Combine subscriptions
 /// ```
 ///
-/// - SeeAlso: ``VonagePlugin``, ``VonagePluginCallHolder``, ``CaptionsStatusDataSource``
-public final class VonageCaptionsPlugin: VonagePlugin, VonagePluginCallHolder {
+/// Also handles the `captions` signal the backend sends after it restarts the captions
+/// job (e.g. after a session migration); see ``handleSignal(_:)``.
+///
+/// - SeeAlso: ``VonagePlugin``, ``VonagePluginCallHolder``, ``CaptionsStatusDataSource``,
+///   ``CaptionsRestartable``
+public final class VonageCaptionsPlugin: VonagePlugin, VonagePluginCallHolder, VonageSignalHandler {
+
+    enum SignalType: String {
+        case captions
+    }
+
     private var cancellables = Set<AnyCancellable>()
     /// Ordered consumers of the two subscriptions, cancelled or drained on call end.
     private var stateTask: Task<Void, Never>?
@@ -94,6 +103,26 @@ public final class VonageCaptionsPlugin: VonagePlugin, VonagePluginCallHolder {
     /// 3. Cancels all active Combine subscriptions to prevent further updates.
     public func callDidEnd() async throws {
         try await cancelObservables()
+    }
+
+    // MARK: - VonageSignalHandler
+
+    /// `restarted` rebuilds the hidden own-captions subscriber through ``CaptionsRestartable``,
+    /// without touching remotes or the publisher. `restartFailed` turns captions off locally
+    /// and emits a notice, only if they were on. Only trusts signals without a `connectionId`.
+    public func handleSignal(_ signal: VonageSignal) {
+        guard signal.type == SignalType.captions.rawValue,
+            let event = CaptionsSignalEvent.parse(signal)
+        else { return }
+
+        switch event {
+        case .restarted:
+            Task { await (call as? CaptionsRestartable)?.restartOwnCaptions() }
+        case .restartFailed:
+            guard call?.areCaptionsEnabled == true else { return }
+            captionsStatusDataSource.set(captionsState: .disabled)
+            captionsStatusDataSource.notify(.restartFailed)
+        }
     }
 
     // MARK: - Private
