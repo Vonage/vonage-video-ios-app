@@ -4,6 +4,7 @@ import ProjectDescriptionHelpers
 let project = Project(
     name: "VERADomain",
     options: defaultProjectOptions(),
+    settings: defaultProjectSettings(),
     targets: [
         .target(
             name: "VERADomain",
@@ -12,6 +13,7 @@ let project = Project(
             bundleId: "com.vonage.VERADomain",
             deploymentTargets: multiplatformDeploymentTarget,
             sources: ["VERADomain/**"],
+            resources: ["VERADomain/Resources/**"],
             scripts: [.swiftLint(targetName: "VERADomain")],
             settings: createBaseBuildSettings()
         ),

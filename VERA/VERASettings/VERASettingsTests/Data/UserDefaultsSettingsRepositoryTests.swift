@@ -181,6 +181,35 @@ struct UserDefaultsSettingsRepositoryTests {
         #expect(decodedPreferences.opusDtxEnabled == false)
     }
 
+    @Test("transcriptionSummaryEnabled defaults to true and persists correctly")
+    func transcriptionSummaryDefaultsAndPersists() async throws {
+        let suiteName = "com.vonage.vera.tests.\(UUID().uuidString)"
+        defer { UserDefaults(suiteName: suiteName)?.removePersistentDomain(forName: suiteName) }
+        let userDefaults = UserDefaults(suiteName: suiteName)!
+        let repository = UserDefaultsSettingsRepository(userDefaults: userDefaults)
+
+        #expect(await repository.getPreferences().transcriptionSummaryEnabled == true)
+
+        await repository.save(PublisherSettingsPreferences(transcriptionSummaryEnabled: false))
+
+        #expect(await repository.getPreferences().transcriptionSummaryEnabled == false)
+        let storedData = try #require(userDefaults.data(forKey: "com.vonage.vera.publisherSettingsPreferences"))
+        let decoded = try JSONDecoder().decode(PublisherSettingsPreferences.self, from: storedData)
+        #expect(decoded.transcriptionSummaryEnabled == false)
+    }
+
+    @Test("Preferences saved before the transcription summary setting default it to true")
+    func transcriptionSummaryDefaultsToTrueForOlderSavedPreferences() throws {
+        let data = try JSONEncoder().encode(PublisherSettingsPreferences(transcriptionSummaryEnabled: false))
+        var json = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        json.removeValue(forKey: "transcriptionSummaryEnabled")
+        let olderData = try JSONSerialization.data(withJSONObject: json)
+
+        let decoded = try JSONDecoder().decode(PublisherSettingsPreferences.self, from: olderData)
+
+        #expect(decoded.transcriptionSummaryEnabled == true)
+    }
+
     @Test("save() updates subject and emits through publisher")
     func saveUpdatesSubjectAndEmits() async throws {
         let suiteName = "com.vonage.vera.tests.\(UUID().uuidString)"
@@ -270,6 +299,40 @@ struct UserDefaultsSettingsRepositoryTests {
         #expect(emittedValues[2] == prefs2)
 
         cancellable.cancel()
+    }
+
+    // MARK: - Custom Default Preferences Tests
+
+    @Test("Fresh start uses provided defaultPreferences")
+    func freshStartUsesCustomDefault() async {
+        let suiteName = "com.vonage.vera.tests.\(UUID().uuidString)"
+        defer { UserDefaults(suiteName: suiteName)?.removePersistentDomain(forName: suiteName) }
+        let customDefault = PublisherSettingsPreferences(videoResolution: .high)
+        let repository = UserDefaultsSettingsRepository(
+            userDefaults: UserDefaults(suiteName: suiteName)!,
+            defaultPreferences: customDefault
+        )
+
+        let preferences = await repository.getPreferences()
+
+        #expect(preferences.videoResolution == .high)
+    }
+
+    @Test("Reset reverts to provided defaultPreferences, not .medium")
+    func resetRevertsToCustomDefault() async {
+        let suiteName = "com.vonage.vera.tests.\(UUID().uuidString)"
+        defer { UserDefaults(suiteName: suiteName)?.removePersistentDomain(forName: suiteName) }
+        let customDefault = PublisherSettingsPreferences(videoResolution: .high1080p)
+        let repository = UserDefaultsSettingsRepository(
+            userDefaults: UserDefaults(suiteName: suiteName)!,
+            defaultPreferences: customDefault
+        )
+
+        await repository.save(PublisherSettingsPreferences(videoResolution: .low))
+        await repository.reset()
+        let preferences = await repository.getPreferences()
+
+        #expect(preferences.videoResolution == .high1080p)
     }
 
     // MARK: - Reset Tests

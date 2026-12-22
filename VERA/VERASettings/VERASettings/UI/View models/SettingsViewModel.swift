@@ -109,6 +109,12 @@ public final class SettingsViewModel {
         settingsPreference.senderStatsEnabled
     }
 
+    /// Whether the default for including an AI summary in post-call transcriptions is offered.
+    ///
+    /// Only `true` when post-call transcription is enabled for the app.
+    @ObservationIgnored
+    public let showsTranscriptionSummary: Bool
+
     // MARK: - Dependencies
 
     /// The repository responsible for persisting and retrieving publisher settings.
@@ -154,14 +160,17 @@ public final class SettingsViewModel {
     ///   - repository: The repository to use for persisting and retrieving settings.
     ///   - settingsPreference: The initial settings preferences. Defaults to `.default`.
     ///   - autoSaveDebounce: Debounce interval for auto-save in seconds. Defaults to `0.3`.
+    ///   - showsTranscriptionSummary: Whether to offer the AI summary default. Defaults to `false`.
     public init(
         repository: PublisherSettingsRepository,
         settingsPreference: PublisherSettingsPreferences = .default,
-        autoSaveDebounce: TimeInterval = 0.3
+        autoSaveDebounce: TimeInterval = 0.3,
+        showsTranscriptionSummary: Bool = false
     ) {
         self.repository = repository
         self.settingsPreference = settingsPreference
         self.autoSaveDebounce = autoSaveDebounce
+        self.showsTranscriptionSummary = showsTranscriptionSummary
     }
 
     // MARK: - Actions
@@ -219,11 +228,12 @@ public final class SettingsViewModel {
     }
 
     /// Reverts all settings to their default values and persists the changes.
-    /// This resets both the local state and the persisted preferences.
+    /// Reads the value back from the repository instead of assuming `.default`,
+    /// since the repository's default may be configured (e.g. `videoResolution`).
     @MainActor
     public func resetToDefaults() async {
         await repository.reset()
-        setAsDefault()
+        settingsPreference = await repository.getPreferences()
     }
 
     // MARK: - Private
@@ -269,11 +279,5 @@ public final class SettingsViewModel {
             sanitized.maxVideoBitrate = 0
         }
         return sanitized
-    }
-
-    /// Resets the local settings preference to default values.
-    /// This only affects the local state, not the persisted values.
-    private func setAsDefault() {
-        settingsPreference = PublisherSettingsPreferences.default
     }
 }

@@ -14,6 +14,8 @@ enum MeetingRoomAccessibilityID {
     static let participantsListScreen = "participants-list-screen"
     static let recordingIndicator = "archiving-recording-indicator"
     static let transcriptionIndicator = "archiving-transcription-indicator"
+    static let layoutGrid = "meeting-room-layout-grid"
+    static let layoutActiveSpeaker = "meeting-room-layout-active-speaker"
 
     static func participantCard(_ participantID: String) -> String {
         "participant-card-\(participantID)"

@@ -381,13 +381,17 @@ struct VonageCaptionsPluginTests {
 
     // MARK: - Test Helpers
 
-    /// Allows queued forwarding work to run until the condition holds or the deadline expires.
+    /// Polls a condition until it holds or the deadline passes.
+    ///
+    /// The plugin forwards values on tasks outside the main actor, so the wait is bounded
+    /// by time rather than by a number of main-actor yields, which a loaded CI runner can
+    /// exhaust before those tasks are scheduled.
     private func waitUntil(
         timeout: Duration = .seconds(2),
         _ condition: @escaping @Sendable @MainActor () -> Bool
     ) async throws {
-        let deadline = ContinuousClock.now.advanced(by: timeout)
-        while !(await condition()) {
+        let deadline = ContinuousClock.now + timeout
+        while !condition() {
             guard ContinuousClock.now < deadline else { throw WaitTimeoutError() }
             try await Task.sleep(for: .milliseconds(1))
         }
