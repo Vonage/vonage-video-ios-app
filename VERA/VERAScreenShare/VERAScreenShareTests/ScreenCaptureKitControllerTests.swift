@@ -57,6 +57,23 @@ import os
             controller.deactivate()
         }
 
+        @Test("A stop from a stream that is not the current one keeps the share running")
+        func staleStreamStopIsIgnored() async {
+            guard #available(iOS 27, macOS 14.6, *) else { return }
+            let controller = ScreenCaptureKitController()
+            let consumer = CaptureEventSpy()
+            controller.setFrameConsumer(consumer)
+            let staleStream = SCStream(
+                filter: SCContentFilter(), configuration: SCStreamConfiguration(), delegate: nil)
+            controller.stream(
+                staleStream,
+                didStopWithError: NSError(
+                    domain: SCStreamErrorDomain,
+                    code: SCStreamError.Code.userStopped.rawValue))
+            await flushMain()
+            #expect(consumer.stopped == 0)
+        }
+
         @Test("Activation from a background queue still reaches the picker")
         func activateFromBackgroundQueue() async {
             guard #available(iOS 27, macOS 14.6, *) else { return }
