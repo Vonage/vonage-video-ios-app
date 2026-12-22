@@ -1,0 +1,49 @@
+"VERA/VERAArchiving/VERAArchivingTests/UI/View model/ArchiveButtonViewModelTests.swift"
+  s_8079d39e9d6354::t_1ee712127ea5ec 335-336,338,341-345,347-349,352,355-383,386,389-415,418,422-448,458,470,487,491-492,510,521
+"VERA/VERAArchiving/VERAArchiving/UI/View model/ArchivesViewModel.swift"
+  s_8079d39e9d6354::t_1ee712127ea5ec 24-25,51,62,68-75,79-80,108-122,125
+  s_8079d39e9d6354::t_a90e73a517f03d 123-124,126
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPluginTests/NetworkStatsStorageTests.swift
+  s_8079d39e9d6354::t_1ee712127ea5ec 13,21,27,32,40,45,49-79,83-84,86-88,93-94,96-155,159,176,182,193,197-202
+VERA/VERAArchiving/VERAArchiving/Data/DefaultArchivesRepository.swift
+  s_8079d39e9d6354::t_1ee712127ea5ec 57,67-69,76,82-83
+VERA/VERASettings/VERASettings/Data/UserDefaultsSettingsRepository.swift
+  s_8079d39e9d6354::t_1ee712127ea5ec 25-27,40-47,49-50,88
+VERA/VERAVonageCaptionsPlugin/VERAVonageCaptionsPlugin/VonageCaptionsPlugin.swift
+  s_8079d39e9d6354::t_1ee712127ea5ec 41
+VERA/VERAVonage/VERAVonage/VonageCall.swift
+  s_8079d39e9d6354::t_1ee712127ea5ec 27,178-180,193-195,351-353,468-469,566,879-881,884-914,944-948,1130-1147,1168,1175
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDKTests/BottomBarButtonsAssemblerTests.swift
+  s_8079d39e9d6354::t_1ee712127ea5ec 839-933,951-953
+  s_8079d39e9d6354::t_ab2969d29c17f5 954
+"VERA/VERASettings/VERASettingsTests/UI/View Models/SettingsViewModelTests.swift"
+  s_8079d39e9d6354::t_1ee712127ea5ec 323-339
+VERA/VERAArchiving/VERAArchiving/Wireframe/ArchivingFactory.swift
+  s_8079d39e9d6354::t_1ee712127ea5ec 8,37,41,52
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPlugin/NetworkStatsStorage.swift
+  s_8079d39e9d6354::t_1ee712127ea5ec 5-8,20-21,28,31,35-40,42-43,48-52,55-59,65-71,77-85,90-97,99-100,102-108,110-117,122,125,127-135,138-141
+VERA/VERAConfiguration/VERAConfiguration/AppConfig.swift
+  s_8079d39e9d6354::t_df66538dd425cf 79,94,108
+VERA/VERASettings/VERASettingsTests/TestHelpers/MockSettingsRepository.swift
+  s_8079d39e9d6354::t_1ee712127ea5ec 18-20,33-36,38,62
+VERA/VERAApp/VERATests/MeetingRoomEnabledFeaturesTests.swift
+  s_8079d39e9d6354::t_1ee712127ea5ec 18-19,24-33,43,47-49,62,71-72,75,79,94-96,99,101-106,114,122,132,137,148-157,206,223,233-234,244,249,265,290,308,322,329,379
+VERA/VERAVonageChatPlugin/VERAVonageChatPlugin/VonageChatPlugin.swift
+  s_8079d39e9d6354::t_1ee712127ea5ec 9,41-48,50-55,61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4308c1653575f78f3485dafe834ed282c8c33625",
+  "prompts": {},
+  "sessions": {
+    "s_8079d39e9d6354": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f9c03a03-f9b8-4189-97ec-8af07b94d127",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "aos-svg <artur.osinski@vonage.com>"
+    }
+  }
+}
