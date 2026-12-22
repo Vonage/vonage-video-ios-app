@@ -22,7 +22,7 @@ on:
 
 jobs:
   format-check:
-    runs-on: macos-26
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v6
 
@@ -41,7 +41,7 @@ jobs:
 
   swiftlint:
     name: SwiftLint
-    runs-on: macos-26
+    runs-on: xcode-27
     needs: [format-check]
     steps:
       - uses: actions/checkout@v6
@@ -57,7 +57,7 @@ jobs:
             --quiet
 
   spm-build:
-    runs-on: macos-26
+    runs-on: xcode-27
     needs: [format-check, swiftlint]
     steps:
       - uses: actions/checkout@v6
@@ -70,7 +70,7 @@ jobs:
 
   tests:
     name: tests (${{ matrix.name }})
-    runs-on: macos-26
+    runs-on: xcode-27
     needs: [format-check, swiftlint]
     defaults:
       run:
@@ -123,12 +123,12 @@ jobs:
         run: |
           cd VERA
           export DEVELOPMENT_TEAM=${{ secrets.DEVELOPMENT_TEAM }}
-          export BASE_API_URL=${{ secrets.BASE_API_URL }}
+          export API_URL=${{ secrets.BASE_API_URL }}
           export OKTA_ISSUER_URL=${{ secrets.OKTA_ISSUER_URL }}
           export OKTA_CLIENT_ID=${{ secrets.OKTA_CLIENT_ID }}
           export OKTA_REDIRECT_URI=${{ secrets.OKTA_REDIRECT_URI }}
           export OKTA_LOGOUT_REDIRECT_URI=${{ secrets.OKTA_LOGOUT_REDIRECT_URI }}
-          jq '.authSettings.allowAuthentication = true | .authSettings.idProviders |= (if contains(["okta"]) then . else . + ["okta"] end)' Config/app-config.json > Config/app-config.tmp && mv Config/app-config.tmp Config/app-config.json
+          jq '.authSettings.allowAuthentication = true | .authSettings.idProviders |= ((. // []) | if index("okta") then . else . + ["okta"] end)' Config/app-config.json > Config/app-config.tmp && mv Config/app-config.tmp Config/app-config.json
           ./Scripts/generateEnvironmentConstants.sh
           ./Scripts/regenerateSigningConfig.sh
           ./Scripts/generateOktaConfig.sh
@@ -193,7 +193,7 @@ jobs:
 
   sonarcloud:
     name: SonarCloud Analysis
-    runs-on: macos-26
+    runs-on: xcode-27
     needs: [unit-tests]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'pull_request'
     
@@ -242,7 +242,7 @@ jobs:
 
   upload-testflight:
     name: Upload to TestFlight
-    runs-on: macos-26
+    runs-on: xcode-27
     needs: [unit-tests]
     if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') && github.event_name == 'push'
     timeout-minutes: 30
@@ -295,12 +295,12 @@ jobs:
           cd VERA
           export DEVELOPMENT_TEAM=${{ secrets.DEVELOPMENT_TEAM }}
           export CURRENT_PROJECT_VERSION=${{ steps.buildnumber.outputs.BUILD_NUMBER }}
-          export BASE_API_URL=${{ secrets.BASE_API_URL }}
+          export API_URL=${{ secrets.BASE_API_URL }}
           export OKTA_ISSUER_URL=${{ secrets.OKTA_ISSUER_URL }}
           export OKTA_CLIENT_ID=${{ secrets.OKTA_CLIENT_ID }}
           export OKTA_REDIRECT_URI=${{ secrets.OKTA_REDIRECT_URI }}
           export OKTA_LOGOUT_REDIRECT_URI=${{ secrets.OKTA_LOGOUT_REDIRECT_URI }}
-          jq '.authSettings.allowAuthentication = true | .authSettings.idProviders |= (if contains(["okta"]) then . else . + ["okta"] end)' Config/app-config.json > Config/app-config.tmp && mv Config/app-config.tmp Config/app-config.json
+          jq '.authSettings.allowAuthentication = true | .authSettings.idProviders |= ((. // []) | if index("okta") then . else . + ["okta"] end)' Config/app-config.json > Config/app-config.tmp && mv Config/app-config.tmp Config/app-config.json
           ./Scripts/generateEnvironmentConstants.sh
           ./Scripts/regenerateSigningConfig.sh
           ./Scripts/generateOktaConfig.sh
