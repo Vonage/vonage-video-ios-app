@@ -19,8 +19,6 @@
         /// Touched only on the main queue.
         nonisolated(unsafe) private var stream: SCStream?
         nonisolated(unsafe) private var isActivated = false
-        /// Stops caused by replacing an iOS stream. Those must not end the published share.
-        nonisolated(unsafe) private var ignoredStopCount = 0
 
         func activate() {
             performOnMainSync { [self] in
@@ -98,13 +96,8 @@
                     return
                 }
             #else
-                if let stream {
-                    ignoredStopCount += 1
-                    self.stream = nil
-                    stream.stopCapture { _ in
-                        // The replacement stream is already installed. This stop must not end the share.
-                    }
-                }
+                // The old stream is no longer self.stream, so its stop callback does not end the share.
+                stopStreamOnMain()
             #endif
 
             let newStream = SCStream(filter: filter, configuration: configuration, delegate: self)
@@ -118,6 +111,7 @@
             stream = newStream
             let consumer = consumerLock.withLock { $0 }
             consumer?.captureWillStart()
+            let started = UncheckedSendableBox(newStream)
             newStream.startCapture { [weak self] error in
                 guard let error else { return }
                 let nsError = error as NSError
@@ -125,7 +119,9 @@
                 let domain = nsError.domain
                 let code = nsError.code
                 DispatchQueue.main.async { [weak self] in
-                    self?.handleStartFailure(domain: domain, code: code, message: message)
+                    // A stream that was already replaced must not stop its replacement.
+                    guard let self, started.value === self.stream else { return }
+                    self.handleStartFailure(domain: domain, code: code, message: message)
                 }
             }
         }
@@ -236,17 +232,15 @@
 
     @available(iOS 27, macOS 14.6, *)
     extension ScreenCaptureKitController: SCStreamDelegate {
-        func stream(_: SCStream, didStopWithError error: Error) {
+        func stream(_ stream: SCStream, didStopWithError error: Error) {
+            let stopped = UncheckedSendableBox(stream)
             let nsError = error as NSError
             let message = nsError.localizedDescription
             let domain = nsError.domain
             let code = nsError.code
             DispatchQueue.main.async { [weak self] in
-                guard let self else { return }
-                if self.ignoredStopCount > 0 {
-                    self.ignoredStopCount -= 1
-                    return
-                }
+                // Streams we replaced or stopped ourselves are no longer self.stream.
+                guard let self, stopped.value === self.stream else { return }
                 self.handleStreamStopped(domain: domain, code: code, message: message)
             }
         }
