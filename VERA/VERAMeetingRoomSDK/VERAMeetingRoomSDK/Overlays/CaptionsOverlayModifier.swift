@@ -26,10 +26,8 @@ struct CaptionsOverlayModifier: ViewModifier {
                     showCaptions = state.captionsEnabled
                 }
                 .onChange(of: captionsButtonViewModel?.toast) { _, toast in
-                    guard let toast else { return }
-                    meetingRoomViewModel.toast = toast
-                    // Clear it so an identical toast fired again later isn't missed.
-                    captionsButtonViewModel?.toast = nil
+                    guard toast != nil else { return }
+                    meetingRoomViewModel.toast = captionsButtonViewModel?.consumeToast()
                 }
                 .dismissibleOverlay(
                     isPresented: $showCaptions,

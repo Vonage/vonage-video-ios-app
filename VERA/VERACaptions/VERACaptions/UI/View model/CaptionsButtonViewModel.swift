@@ -105,6 +105,13 @@ public final class CaptionsButtonViewModel {
             .store(in: &cancellables)
     }
 
+    /// Returns and clears the pending toast, so a repeated notice with the same value
+    /// still reads as a change from `nil`.
+    public func consumeToast() -> ToastItem? {
+        defer { toast = nil }
+        return toast
+    }
+
     /// Handles a user tap on the captions button.
     ///
     /// - When captions are **enabled**, immediately calls ``DisableCaptionsUseCase``

@@ -23,6 +23,7 @@ extension CaptionsStatusDataSource {
         Empty().eraseToAnyPublisher()
     }
 
-    public func notify(_ notice: CaptionsNotice) {
+    public func notify(_: CaptionsNotice) {
+        // No-op default.
     }
 }

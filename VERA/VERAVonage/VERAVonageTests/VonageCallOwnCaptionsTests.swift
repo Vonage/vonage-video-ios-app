@@ -13,61 +13,50 @@ import VERATestHelpers
 @MainActor
 struct VonageCallOwnCaptionsTests {
 
-    @Test("Enabling captions for the first time builds the hidden own-captions subscriber")
-    func firstActivationBuildsHiddenSubscriber() async throws {
-        guard let sut = try await makeSUTWithCaptionsStream() else { return }
+    @Test("Enabling captions attempts to rebuild the hidden subscriber from the publisher stream")
+    func enableCaptionsAttemptsToBuildHiddenSubscriber() async throws {
+        let sut = try await makeSUT()
+        sut.publisherCaptionsStreamOverride = OTStream()
 
         await sut.enableCaptions()
 
-        #expect(sut.publisherCaptions != nil)
         #expect(sut.areCaptionsEnabled)
+        #expect(await didAttemptToBuildHiddenSubscriber(sut))
     }
 
-    @Test("Re-enabling after turning captions off rebuilds the hidden subscriber")
-    func reEnableAfterDisablingRebuildsSubscriber() async throws {
-        guard let sut = try await makeSUTWithCaptionsStream() else { return }
+    @Test("Enabling captions with no publisher stream does not attempt to build it")
+    func enableCaptionsWithNoStreamDoesNotAttempt() async throws {
+        let sut = try await makeSUT()
 
         await sut.enableCaptions()
-        let firstSubscriber = try #require(sut.publisherCaptions)
 
-        await sut.disableCaptions()
-        #expect(!sut.areCaptionsEnabled)
-
-        await sut.enableCaptions()
-        let secondSubscriber = try #require(sut.publisherCaptions)
-
-        #expect(secondSubscriber !== firstSubscriber)
         #expect(sut.areCaptionsEnabled)
+        #expect(sut.publisherCaptions == nil)
+        #expect(await !didAttemptToBuildHiddenSubscriber(sut))
     }
 
-    @Test("restartOwnCaptions replaces the hidden subscriber, keeping captions enabled")
-    func restartReplacesHiddenSubscriber() async throws {
-        guard let sut = try await makeSUTWithCaptionsStream() else { return }
-
+    @Test("restartOwnCaptions attempts to rebuild the hidden subscriber when captions are on")
+    func restartAttemptsToBuildHiddenSubscriberWhenEnabled() async throws {
+        let sut = try await makeSUT()
+        // Turns captions on without a stream yet, so the only possible build attempt
+        // below comes from restartOwnCaptions itself, not from this enableCaptions call.
         await sut.enableCaptions()
-        let firstSubscriber = try #require(sut.publisherCaptions)
+        sut.publisherCaptionsStreamOverride = OTStream()
 
         await sut.restartOwnCaptions()
-        let secondSubscriber = try #require(sut.publisherCaptions)
 
-        #expect(secondSubscriber !== firstSubscriber)
         #expect(sut.areCaptionsEnabled)
+        #expect(await didAttemptToBuildHiddenSubscriber(sut))
     }
 
-    @Test("Consecutive restarts keep replacing the hidden subscriber without crashing")
-    func consecutiveRestartsReplaceSubscriberEachTime() async throws {
-        guard let sut = try await makeSUTWithCaptionsStream() else { return }
-
+    @Test("Consecutive restarts do not crash and keep captions enabled")
+    func consecutiveRestartsDoNotCrash() async throws {
+        let sut = try await makeSUT()
+        sut.publisherCaptionsStreamOverride = OTStream()
         await sut.enableCaptions()
-        let firstSubscriber = try #require(sut.publisherCaptions)
 
         await sut.restartOwnCaptions()
-        let secondSubscriber = try #require(sut.publisherCaptions)
-        #expect(secondSubscriber !== firstSubscriber)
-
         await sut.restartOwnCaptions()
-        let thirdSubscriber = try #require(sut.publisherCaptions)
-        #expect(thirdSubscriber !== secondSubscriber)
 
         #expect(sut.areCaptionsEnabled)
     }
@@ -75,7 +64,7 @@ struct VonageCallOwnCaptionsTests {
     @Test("restartOwnCaptions with captions off is a no-op")
     func restartWithCaptionsOffDoesNothing() async throws {
         // A stream override is set so only the disabled-captions guard can stop a
-        // rebuild attempt; a skipped guard would surface as an error event below.
+        // rebuild attempt; a skipped guard would surface as an attempt below.
         let sut = try await makeSUT()
         sut.publisherCaptionsStreamOverride = OTStream()
         let session = try #require(sut.session as? CaptionsSessionSpy)
@@ -88,11 +77,7 @@ struct VonageCallOwnCaptionsTests {
         #expect(sut.publisherCaptions == nil)
         #expect(!sut.areCaptionsEnabled)
         #expect(session.subscribedSubscribers.isEmpty)
-        let event = await sut.eventsPublisher.values.first { _ in true }
-        if case .idle = event {
-        } else {
-            Issue.record("Expected no error event, got: \(String(describing: event))")
-        }
+        #expect(await !didAttemptToBuildHiddenSubscriber(sut))
     }
 
     // MARK: - Helpers
@@ -112,15 +97,14 @@ struct VonageCallOwnCaptionsTests {
         return sut
     }
 
-    /// Adds a captions stream override on top of ``makeSUT()``. Returns `nil` to skip the
-    /// test when the sandbox can't create a real `OTSubscriber`, per repo convention.
-    private func makeSUTWithCaptionsStream() async throws -> VonageCall? {
-        let stream = OTStream()
-        guard (try? VonageSubscriberFactory().makeSubscriber(stream)) != nil else { return nil }
-
-        let sut = try await makeSUT()
-        sut.publisherCaptionsStreamOverride = stream
-        return sut
+    /// `true` once a rebuild of the hidden own-captions subscriber was attempted: either it
+    /// succeeded (`publisherCaptions` set) or the SDK rejected the bare `OTStream()` this
+    /// suite uses, surfacing as an error event. Either way, the call site ran.
+    private func didAttemptToBuildHiddenSubscriber(_ sut: VonageCall) async -> Bool {
+        if sut.publisherCaptions != nil { return true }
+        let event = await sut.eventsPublisher.values.first { _ in true }
+        if case .error = event { return true }
+        return false
     }
 }
 

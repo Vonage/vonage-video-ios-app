@@ -126,6 +126,24 @@ struct CaptionsButtonViewModelTests {
         #expect(sut.toast?.message.isEmpty == false)
     }
 
+    @Test("consumeToast returns the pending toast and clears it, so a repeated notice is not missed")
+    func consumeToastReturnsAndClearsToast() async throws {
+        let (sut, mocks) = makeSUT()
+        sut.setup()
+
+        mocks.statusDataSource.notify(.restartFailed)
+        try await waitUntil { sut.toast != nil }
+
+        let consumed = sut.consumeToast()
+        #expect(consumed?.mode == .failure)
+        #expect(sut.toast == nil)
+        #expect(sut.consumeToast() == nil)
+
+        mocks.statusDataSource.notify(.restartFailed)
+        try await waitUntil { sut.toast != nil }
+        #expect(sut.consumeToast() != nil)
+    }
+
     @Test("Successful enable does not set toast")
     func successfulEnableNoToast() async throws {
         let (sut, mocks) = makeSUT()
