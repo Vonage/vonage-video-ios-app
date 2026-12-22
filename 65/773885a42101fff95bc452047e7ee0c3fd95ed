@@ -1,0 +1,21 @@
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/Overlays/CaptionsOverlayModifier.swift
+  s_b5ae46ee894e94::t_4c5f02d93d636d 31
+"VERA/VERACaptions/VERACaptions/UI/View model/CaptionsButtonViewModel.swift"
+  s_b5ae46ee894e94::t_4312a73fc962fc 89-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "65773885a42101fff95bc452047e7ee0c3fd95ed",
+  "prompts": {},
+  "sessions": {
+    "s_b5ae46ee894e94": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_d772c06f-9096-4b1c-8504-759d94c76555",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
