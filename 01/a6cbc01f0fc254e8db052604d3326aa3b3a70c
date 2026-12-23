@@ -1,0 +1,59 @@
+VERA/VERAVonage/VERAVonage/VonageCall.swift
+  s_4906108cad8559::t_e5dca570a76583 1124
+  s_4906108cad8559::t_2920d7eb33bde4 1127-1128,1131
+  s_4906108cad8559::t_9fa9248b9830e7 1114-1119
+  s_4906108cad8559::t_81e07e9d906fc3 8
+  s_4906108cad8559::t_5da94b722f0dc5 1206-1209
+  s_4906108cad8559::t_8ff2e31c39be5e 1103
+  s_4906108cad8559::t_f823a11f88b45d 1129-1130
+  s_4906108cad8559::t_7bd125f16af0f7 1138
+  s_4906108cad8559::t_73b36d7c5c2b6e 1205,1210-1212
+  s_4906108cad8559::t_b5f2489f9ec1fc 1143-1144,1146
+  h_2499cc15b3806e 29-32,1154-1155
+  s_4906108cad8559::t_a837bd3fe06f1e 172-175
+  s_4906108cad8559::t_69cff8fbae916c 1120-1121
+  s_4906108cad8559::t_9d05ec0f4b7f1b 1081
+  s_4906108cad8559::t_c726a65252ab5e 1074,1077,1080,1090,1102,1125-1126,1139,1145
+  s_4906108cad8559::t_b315270f64de39 1075-1076
+  s_4906108cad8559::t_cc1bd2bd19c2ee 1113
+  s_4906108cad8559::t_aad72421ce578b 1122-1123
+VERA/VERAVonageCaptionsPlugin/VERAVonageCaptionsPlugin/VonageCaptionsPlugin.swift
+  s_4906108cad8559::t_ba869a33db3d27 191-192,194
+  s_4906108cad8559::t_b838ed2e19e624 193
+  h_2499cc15b3806e 44-47
+  s_4906108cad8559::t_8ca2a18ae90ea6 7
+VERA/VERAVonage/VERAVonage/VonageSubscriber.swift
+  s_4906108cad8559::t_d2c7ce36713528 304-305
+  s_4906108cad8559::t_a9b8ed4c4475dc 365-366
+  s_4906108cad8559::t_f6ee3f4e8b6f72 250-261
+  s_4906108cad8559::t_2fe899817cf810 236-249
+  s_4906108cad8559::t_65c115ff696514 367
+  s_4906108cad8559::t_db48ff712595b9 8
+  h_2499cc15b3806e 50-53
+  s_4906108cad8559::t_5c61f58e25827e 311
+VERA/VERAVonage/VERAVonage/VonagePublisher.swift
+  s_4906108cad8559::t_c9ed8de4e9fc4b 8
+  h_2499cc15b3806e 31-34,295
+  s_4906108cad8559::t_b95fdc2d3dd7aa 361-362,367
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "01a6cbc01f0fc254e8db052604d3326aa3b3a70c",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_4906108cad8559": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_ff8bcc40-8c22-4b37-85d8-6d35d944eb3c",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
