@@ -2,6 +2,7 @@
 //  Created by Vonage on 19/06/2026.
 //
 
+import Combine
 import Testing
 import VERACommonUI
 import VERAReactions
@@ -122,6 +123,7 @@ struct BottomItemPresentersTests {
 private final class ScreenCaptureControllerSpy: ScreenCaptureControlling, @unchecked Sendable {
     private(set) var presented = 0
 
+    var isCapturing: AnyPublisher<Bool, Never> { Just(false).eraseToAnyPublisher() }
     func activate() {}
     func deactivate() {}
     func presentPicker() { presented += 1 }

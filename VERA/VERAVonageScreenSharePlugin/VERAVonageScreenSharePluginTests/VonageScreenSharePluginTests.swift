@@ -2,6 +2,7 @@
 //  Created by Vonage on 26/2/26.
 //
 
+import Combine
 import Testing
 import VERAScreenShare
 import os
@@ -115,6 +116,7 @@ private final class CaptureControllerSpy: ScreenCaptureControlling, @unchecked S
     var deactivated: Int { lock.withLock { $0.deactivated } }
     var presented: Int { lock.withLock { $0.presented } }
     var consumer: (any ScreenShareFrameConsuming & Sendable)? { consumerLock.withLock { $0 } }
+    var isCapturing: AnyPublisher<Bool, Never> { Just(false).eraseToAnyPublisher() }
 
     func activate() { lock.withLock { $0.activated += 1 } }
     func deactivate() { lock.withLock { $0.deactivated += 1 } }

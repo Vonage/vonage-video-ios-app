@@ -32,6 +32,8 @@ final class BottomBarButtonsAssembler {
     private var isEffectsPresented = false
     private var isFeedbackFormPresented = false
     private var isAudioDiagnosticsPresented = false
+    private var isScreenSharing = false
+    private var screenShareCancellable: AnyCancellable?
 
     // Feature view models created during meeting room setup
     var videoEffectsViewModel: VideoEffectsViewModel? {
@@ -91,6 +93,13 @@ final class BottomBarButtonsAssembler {
         self.enabledFeatures = enabledFeatures
         if enabledFeatures.contains(.chat) {
             observeChanges(container.chatBadgeButtonViewModel) { $0.unreadMessagesCount }
+        }
+        if enabledFeatures.contains(.screenShare) {
+            screenShareCancellable = container.screenCaptureController?.isCapturing
+                .receive(on: DispatchQueue.main)
+                .sink { [weak self] isCapturing in
+                    MainActor.assumeIsolated { self?.setScreenSharing(isCapturing) }
+                }
         }
     }
 
@@ -216,7 +225,7 @@ final class BottomBarButtonsAssembler {
         let item = ScreenShareBottomItemPresenter(
             extensionId: extensionId,
             captureController: container.screenCaptureController)
-        return .init(item)
+        return .init(item, isActive: isScreenSharing)
     }
 
     private func makeSettingsButton() -> BottomBarButton {
@@ -291,6 +300,13 @@ final class BottomBarButtonsAssembler {
         guard isAudioDiagnosticsPresented != isPresented else { return }
 
         isAudioDiagnosticsPresented = isPresented
+        buttonsDidChangeSubject.send()
+    }
+
+    func setScreenSharing(_ isSharing: Bool) {
+        guard isScreenSharing != isSharing else { return }
+
+        isScreenSharing = isSharing
         buttonsDidChangeSubject.send()
     }
 
