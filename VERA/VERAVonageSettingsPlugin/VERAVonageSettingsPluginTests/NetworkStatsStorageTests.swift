@@ -9,23 +9,49 @@ import VERADomain
 struct NetworkStatsStorageTests {
     private final class Source {}
 
-    @Test("A removed connection cannot be recreated by a late callback")
+    @Test("A removed stream cannot be recreated by a late callback")
     func removedSubscriberCannotReturn() async {
         let storage = NetworkStatsStorage()
         let source = Source()
         var received: NetworkMediaStats = .empty
         storage.setHandler { snapshot, _ in received = snapshot }
-        storage.update(source: ObjectIdentifier(source), connectionId: "remote") { state, _ in
+        storage.update(source: ObjectIdentifier(source), streamId: "remote") { state, _ in
             state.ensureSubscriber("remote", name: "Before removal")
         }
         await nextMainLoopPass()
         #expect(received.subscriberStats.count == 1)
-        storage.removeSubscriber(connectionId: "remote")
-        storage.update(source: ObjectIdentifier(source), connectionId: "remote") { state, _ in
+        storage.removeSubscriber(streamId: "remote")
+        storage.update(source: ObjectIdentifier(source), streamId: "remote") { state, _ in
             state.ensureSubscriber("remote", name: "Late callback")
         }
         await nextMainLoopPass()
         #expect(received.subscriberStats.isEmpty)
+    }
+
+    @Test("Ending a screen share keeps the same participant's camera stats updating")
+    func removingOneStreamKeepsTheOther() async {
+        let storage = NetworkStatsStorage()
+        let camera = Source()
+        let screen = Source()
+        var received: NetworkMediaStats = .empty
+        storage.setHandler { snapshot, _ in received = snapshot }
+        storage.registerSubscriber(ObjectIdentifier(camera), streamId: "camera")
+        storage.registerSubscriber(ObjectIdentifier(screen), streamId: "screen")
+        for (source, id) in [(camera, "camera"), (screen, "screen")] {
+            storage.update(source: ObjectIdentifier(source), streamId: id) { state, _ in
+                state.ensureSubscriber(id, name: "Remote")
+            }
+        }
+        await nextMainLoopPass()
+        #expect(received.subscriberStats.map(\.subscriberID) == ["camera", "screen"])
+
+        storage.removeSubscriber(streamId: "screen")
+        storage.update(source: ObjectIdentifier(camera), streamId: "camera") { state, _ in
+            state.updateSubscriberAudio(AudioReceiveStats(packetsReceived: 42), streamId: "camera")
+        }
+        await nextMainLoopPass()
+        #expect(received.subscriberStats.map(\.subscriberID) == ["camera"])
+        #expect(received.subscriberStats.first?.receivedAudio?.packetsReceived == 42)
     }
 
     @Test("Reset rejects old sources until an SDK object is registered again")
@@ -52,7 +78,7 @@ struct NetworkStatsStorageTests {
         let source = Source()
         var received: [NetworkMediaStats] = []
         storage.setHandler { snapshot, _ in received.append(snapshot) }
-        storage.update(source: ObjectIdentifier(source), connectionId: "remote") { state, _ in
+        storage.update(source: ObjectIdentifier(source), streamId: "remote") { state, _ in
             state.ensureSubscriber("remote", name: "Remote")
         }
         await nextMainLoopPass()
@@ -68,7 +94,7 @@ struct NetworkStatsStorageTests {
         var deliveries = 0
         storage.setHandler { _, _ in deliveries += 1 }
         storage.update(source: ObjectIdentifier(source)) { state, _ in state.updatePublisherName("name") }
-        storage.removeSubscriber(connectionId: "remote")
+        storage.removeSubscriber(streamId: "remote")
         storage.reset()
         #expect(deliveries == 0)
         await nextMainLoopPass()
@@ -137,7 +163,7 @@ struct NetworkStatsStorageTests {
     func changesBeforeHandlerAreDelivered() async {
         let storage = NetworkStatsStorage()
         let source = Source()
-        storage.update(source: ObjectIdentifier(source), connectionId: "remote") { state, retryIDs in
+        storage.update(source: ObjectIdentifier(source), streamId: "remote") { state, retryIDs in
             state.ensureSubscriber("remote", name: "Early")
             retryIDs.insert("remote")
         }
@@ -155,21 +181,21 @@ struct NetworkStatsStorageTests {
         #expect(receivedRetries == ["remote"])
     }
 
-    @Test("A replacement on the same connection cannot revive the retired SDK source")
+    @Test("A replacement for the same stream cannot revive the retired SDK source")
     func replacementRejectsOldSource() async {
         let storage = NetworkStatsStorage()
         let oldSource = Source()
         let newSource = Source()
         var received: NetworkMediaStats = .empty
         storage.setHandler { snapshot, _ in received = snapshot }
-        storage.registerSubscriber(ObjectIdentifier(oldSource), connectionId: "remote")
-        storage.removeSubscriber(connectionId: "remote")
-        storage.registerSubscriber(ObjectIdentifier(newSource), connectionId: "remote")
-        storage.update(source: ObjectIdentifier(newSource), connectionId: "remote") { state, _ in
+        storage.registerSubscriber(ObjectIdentifier(oldSource), streamId: "remote")
+        storage.removeSubscriber(streamId: "remote")
+        storage.registerSubscriber(ObjectIdentifier(newSource), streamId: "remote")
+        storage.update(source: ObjectIdentifier(newSource), streamId: "remote") { state, _ in
             state.ensureSubscriber("remote", name: "Current")
         }
         var staleCallbackApplied = false
-        storage.update(source: ObjectIdentifier(oldSource), connectionId: "remote") { state, _ in
+        storage.update(source: ObjectIdentifier(oldSource), streamId: "remote") { state, _ in
             staleCallbackApplied = true
             state.ensureSubscriber("remote", name: "Stale")
         }

@@ -1124,6 +1124,10 @@ struct CallPluginLifecycleOrderingTests {
         try await call.connect()
         session.onSessionDidConnect?()
         await plugin.startEntered.wait()
+        #expect(publisher.publishAudio)
+        #expect(publisher.publishVideo)
+        var mediaStates: [SessionState] = []
+        let mediaObservation = call.statePublisher.dropFirst().sink { mediaStates.append($0) }
         var didEnd = false
         let end = Task {
             try await call.disconnect()
@@ -1132,6 +1136,17 @@ struct CallPluginLifecycleOrderingTests {
         await plugin.startCancelled.wait()
         #expect(!didEnd)
         #expect(plugin.actions == ["start:begin"])
+        // Media stops before the suspended plugin finishes, and late controls cannot resume it.
+        call.toggleLocalAudio()
+        call.toggleLocalVideo()
+        call.muteLocalMedia(false)
+        call.muteLocalAudio(false)
+        call.setOnHold(true)
+        await Task { @MainActor in }.value
+        #expect(!publisher.publishAudio)
+        #expect(!publisher.publishVideo)
+        #expect(!publisher.isOnHold)
+        #expect(mediaStates.isEmpty)
         session.onSessionDidConnect?()
         #expect(states.last == .disconnecting)
         call.enableNetworkStats()
@@ -1142,7 +1157,7 @@ struct CallPluginLifecycleOrderingTests {
         try await end.value
         #expect(plugin.actions == ["start:begin", "start:finished", "end"])
         #expect(states.last == .disconnected)
-        withExtendedLifetime(observation) {}
+        withExtendedLifetime((observation, mediaObservation)) {}
     }
 }
 

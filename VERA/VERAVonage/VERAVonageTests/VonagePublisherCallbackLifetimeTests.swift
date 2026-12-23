@@ -69,16 +69,19 @@ struct VonagePublisherCallbackLifetimeTests {
         let session = ImmediatePublisherFailureSession()
         let receivedFailure = ValueWorkerTestGate()
         var receivedError: Error?
-        publisher.onError = { error in
-            receivedError = error
-            Task { await receivedFailure.open() }
-        }
         let call = VonageCall(
             roomName: "room", makeSession: { _ in session }, publisher: publisher,
             publisherRepository: MockPublisherRepository(), statsCollector: MockStatsCollector())
+        // The call owns `publisher.onError`, so observe the failure where the app does.
+        let observation = call.eventsPublisher.sink { event in
+            guard case .error(let error) = event else { return }
+            receivedError = error
+            Task { await receivedFailure.open() }
+        }
         call.setup()
         try await call.connect()
         await receivedFailure.wait()
+        observation.cancel()
         #expect((receivedError as? OTError)?.code == 1500)
     }
 

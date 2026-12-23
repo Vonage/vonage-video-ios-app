@@ -476,7 +476,7 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
     private func discardUnregisteredSubscriber(_ subscriber: VonageSubscriber) async {
         subscriberCancellables[subscriber.id] = nil
         await participantUpdates.remove(id: subscriber.id)
-        statsCollector.removeSubscriber(connectionId: subscriber.stream.connection.connectionId)
+        statsCollector.removeSubscriber(streamId: subscriber.id)
         subscriber.cleanUp()
     }
 
@@ -519,7 +519,7 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
             // from re-adding the participant to the repository.
             self.subscriberCancellables[stream.streamId] = nil
             await self.participantUpdates.remove(id: stream.streamId)
-            self.statsCollector.removeSubscriber(connectionId: stream.connection.connectionId)
+            self.statsCollector.removeSubscriber(streamId: stream.streamId)
             let (_, state) = await callStateManager.removeSubscriber(id: stream.streamId)
             // There is no need to do a session unsubscribe if the stream has been destroyed
             self.updateParticipantsState(state)
@@ -570,6 +570,10 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
             throw CallError.callNotConnected
         }
         _callState.value = .disconnecting
+        // Stop sending media before anything below can suspend; a slow plugin must not keep it live.
+        // `statePublisher` is left alone so this is not reported as the user muting.
+        publisher.publishAudio = false
+        publisher.publishVideo = false
         networkStatsGeneration &+= 1
         subscriberExtraStatsGeneration &+= 1
         isNetworkStatsEnabled = false
@@ -657,6 +661,7 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
     /// The updated state is emitted through ``statePublisher``.
     /// - SeeAlso: ``statePublisher``
     public func toggleLocalVideo() {
+        guard _callState.value != .disconnecting else { return }
         publisher.publishVideo.toggle()
         updateMediaState()
     }
@@ -667,6 +672,7 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
     /// The updated state is emitted through ``statePublisher``.
     /// - SeeAlso: ``statePublisher``
     public func toggleLocalAudio() {
+        guard _callState.value != .disconnecting else { return }
         publisher.publishAudio.toggle()
         updateMediaState()
     }
@@ -692,7 +698,9 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
     /// - SeeAlso: ``isOnHold``, ``muteLocalMedia(_:)``
     public func setOnHold(_ isOnHold: Bool) {
         Task { @MainActor [weak self] in
-            guard let self, self.publisher.isOnHold != isOnHold else { return }
+            guard let self, self._callState.value != .disconnecting,
+                self.publisher.isOnHold != isOnHold
+            else { return }
             self.publisher.setOnHold(isOnHold)
             self.updateMediaState()
             await self.callStateManager.setOnHold(isOnHold)
@@ -705,7 +713,7 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
     /// - Warning: Overrides individual audio/video toggles. Use ``toggleLocalAudio()`` or ``toggleLocalVideo()`` for independent control.
     public func muteLocalMedia(_ isMuted: Bool) {
         Task { @MainActor [weak self] in
-            guard let self else { return }
+            guard let self, self._callState.value != .disconnecting else { return }
             self.publisher.publishAudio = !isMuted
             self.publisher.publishVideo = !isMuted
             self.updateMediaState()
@@ -715,7 +723,7 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
     /// Handles system microphone mute without changing the user's video choice.
     public func muteLocalAudio(_ isMuted: Bool) {
         Task { @MainActor [weak self] in
-            guard let self else { return }
+            guard let self, self._callState.value != .disconnecting else { return }
             self.publisher.setAudioMuted(isMuted)
             self.updateMediaState()
         }
