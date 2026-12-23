@@ -1,0 +1,19 @@
+VERA/VERACommonUI/VERACommonUITests/ToastModifierTests.swift
+  s_ef6190b43d52e9::t_010423c87ebe64 38-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "27dbf00d5bf4a5e986f7aca634bc9db58846968a",
+  "prompts": {},
+  "sessions": {
+    "s_ef6190b43d52e9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "51132039-a2c5-4cd4-b91d-5c4762ea6292",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "aos-svg <artur.osinski@vonage.com>"
+    }
+  }
+}
