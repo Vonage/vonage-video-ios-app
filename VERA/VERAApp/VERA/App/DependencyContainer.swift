@@ -293,13 +293,15 @@ final class DependencyContainer {
     }
 
     #if SETTINGS_ENABLED
-        lazy var settingsRepository: PublisherSettingsRepository = {
+        lazy var settingsRepository: PublisherSettingsRepository = makeSettingsRepository()
+
+        private func makeSettingsRepository() -> PublisherSettingsRepository {
             let defaultResolution = SettingsVideoResolution(appConfigString: defaultVideoResolutionString)
             let defaultPreferences = PublisherSettingsPreferences(videoResolution: defaultResolution)
             let repository = UserDefaultsSettingsRepository(defaultPreferences: defaultPreferences)
             Task { await repository.setup() }
             return repository
-        }()
+        }
 
         lazy var settingsFactory = SettingsFactory(
             repository: settingsRepository,
