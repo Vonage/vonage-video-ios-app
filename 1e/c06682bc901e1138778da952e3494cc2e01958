@@ -1,0 +1,108 @@
+VERA/VERAVonageCaptionsPlugin/VERAVonageCaptionsPluginTests/CaptionsSignalEventTests.swift
+  s_b5ae46ee894e94::t_d5c26ec078d6c7 1-56
+VERA/VERADomain/VERADomain/Captions/CaptionsStatusDataSource.swift
+  s_b5ae46ee894e94::t_69e70727ebba50 10-15,17-20,23-33
+  s_b5ae46ee894e94::t_8d569f3c3769a0 34
+VERA/VERAVonage/VERAVonageTests/VonageCallOwnCaptionsTests.swift
+  s_b5ae46ee894e94::t_c91d1b61b1fecd 81,83,92,102-104,114-126
+  s_b5ae46ee894e94::t_2e46aa33e39bbb 1-76,84-91,98-101,105-113,127-146
+  s_b5ae46ee894e94::t_031272dc7f32af 77-80,82,93-97
+VERA/VERAVonage/VERAVonage/VonageCall.swift
+  s_b5ae46ee894e94::t_28b2814a4d8c42 188-192
+  s_b5ae46ee894e94::t_4ab341f6427924 1067
+  s_b5ae46ee894e94::t_aa894e48bef516 1095,1160-1170,1172-1175
+  s_b5ae46ee894e94::t_7834dc6de35fe6 1171
+  s_b5ae46ee894e94::t_1f340bd670c02a 1064-1066,1083-1094
+  h_2499cc15b3806e 862
+  s_b5ae46ee894e94::t_fb041757e456b0 1096
+VERA/VERAVonageCaptionsPlugin/VERAVonageCaptionsPlugin/CaptionsSignalEvent.swift
+  s_b5ae46ee894e94::t_d1d460bdb2c173 1-34
+VERA/VERADomain/VERADomain/CaptionsRestartable.swift
+  s_b5ae46ee894e94::t_541788708e3583 1-18,20
+  s_b5ae46ee894e94::t_58702439851f78 19
+VERA/VERAVonageCaptionsPlugin/VERAVonageCaptionsPluginTests/VonageCaptionsPluginTests.swift
+  s_b5ae46ee894e94::t_c8777283207660 343,349-352,359-361,387
+  s_b5ae46ee894e94::t_25625db3bab194 198-236,241-252,254-287
+  s_b5ae46ee894e94::t_ecd7243647db77 237-240,253
+  s_b5ae46ee894e94::t_ea852f97e95107 362
+  s_b5ae46ee894e94::t_cf1ae5f00a3eae 384-386
+  h_2499cc15b3806e 383
+VERA/VERACaptions/VERACaptionsTests/Data/DefaultCaptionsStatusDataSourceNoticeTests.swift
+  s_b5ae46ee894e94::t_d99f7ff57f629f 1-38
+VERA/VERADomain/VERADomain/Captions/CaptionsNotice.swift
+  s_b5ae46ee894e94::t_9f762ba6a6e7f4 1-13
+VERA/VERAVonageCaptionsPlugin/VERAVonageCaptionsPlugin/VonageCaptionsPlugin.swift
+  s_b5ae46ee894e94::t_e3971d9629fa90 36-56
+  s_b5ae46ee894e94::t_b56d774fe49558 133
+  s_b5ae46ee894e94::t_508e30e6c05a5a 118-132,134-140
+VERA/VERACaptions/VERACaptions/Data/DefaultCaptionsStatusDataSource.swift
+  s_b5ae46ee894e94::t_d0eb8a9768efc4 11-12,17-20,28-29
+  s_b5ae46ee894e94::t_c05ef891dc4f9e 30-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aec1b47ce4882445769a35fbf2bb282637afaf25",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_b5ae46ee894e94": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_d772c06f-9096-4b1c-8504-759d94c76555",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
+
+VERA/VERAVonage/VERAVonageTests/VonageCallOwnCaptionsTests.swift
+  s_b5ae46ee894e94::t_170ffdebfa576a 115-116
+  h_2499cc15b3806e 127
+  s_b5ae46ee894e94::t_1d3857e96ce3a3 100-101
+  s_b5ae46ee894e94::t_dc195bc59c0050 77-78
+VERA/VERADomain/VERADomain/Captions/CaptionsNotice.swift
+  s_b5ae46ee894e94::t_467a01584eeda7 7-8,10-11
+VERA/VERAVonageCaptionsPlugin/VERAVonageCaptionsPlugin/VonageCaptionsPlugin.swift
+  s_b5ae46ee894e94::t_a240fb6f889ecb 110-112
+  s_b5ae46ee894e94::t_193ec9c60a6544 36-37
+VERA/VERAVonage/VERAVonage/VonageCall.swift
+  s_b5ae46ee894e94::t_c8fdc63691bc57 188-189
+  s_b5ae46ee894e94::t_fc810f55f89262 1159-1160
+  s_b5ae46ee894e94::t_93516e0b3d36c4 1081-1083
+  s_b5ae46ee894e94::t_38377f4bbc82d7 1063
+VERA/VERADomain/VERADomain/Captions/CaptionsStatusDataSource.swift
+  s_b5ae46ee894e94::t_3d3afa822d3f20 11-12,21
+VERA/VERADomain/VERADomain/CaptionsRestartable.swift
+  s_b5ae46ee894e94::t_5b83ef8e5e4eaf 7-8,10-11,14-15
+VERA/VERAVonageCaptionsPlugin/VERAVonageCaptionsPlugin/CaptionsSignalEvent.swift
+  s_b5ae46ee894e94::t_105b601fb20d98 9,22-23
+VERA/VERAVonageCaptionsPlugin/VERAVonageCaptionsPluginTests/VonageCaptionsPluginTests.swift
+  s_b5ae46ee894e94::t_16a685640d09f8 237
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4266df16260efd10ff4f0d21bf885e6d74536c53",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_b5ae46ee894e94": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_d772c06f-9096-4b1c-8504-759d94c76555",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}

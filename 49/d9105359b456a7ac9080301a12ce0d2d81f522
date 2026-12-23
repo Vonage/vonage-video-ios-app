@@ -1,0 +1,39 @@
+sonar-project.properties
+  s_2296d18532d0f5::t_36002fb591fe75 9,50
+VERA/VERAScreenShare/VERAScreenShare/Capture/ScreenCaptureKitController.swift
+  s_8a571d58d98378::t_75de8692f93535 99-100,114,122-124,235-236,242-243
+VERA/VERAScreenShare/VERAScreenShareTests/ScreenCaptureKitControllerTests.swift
+  s_10d6cbbdb8c32e::t_86536432bb32ca 60-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "49d9105359b456a7ac9080301a12ce0d2d81f522",
+  "prompts": {},
+  "sessions": {
+    "s_10d6cbbdb8c32e": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_44360582-bb9c-439e-bf1c-5bd39a4a0e33",
+        "model": "auto"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    },
+    "s_2296d18532d0f5": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1797957050601527000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    },
+    "s_8a571d58d98378": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1797957069562548000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    }
+  }
+}
