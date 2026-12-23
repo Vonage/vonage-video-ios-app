@@ -2,6 +2,7 @@
 //  Created by Vonage on 19/11/26.
 //
 
+import Combine
 import CoreMedia
 import Foundation
 
@@ -16,6 +17,9 @@ public protocol ScreenShareFrameConsuming: AnyObject {
 
 /// Starts and stops system screen capture and presents the system content picker.
 public protocol ScreenCaptureControlling: AnyObject, Sendable {
+    /// Emits `true` while a capture stream is running, on the main queue.
+    var isCapturing: AnyPublisher<Bool, Never> { get }
+
     func activate()
     func deactivate()
     func presentPicker()

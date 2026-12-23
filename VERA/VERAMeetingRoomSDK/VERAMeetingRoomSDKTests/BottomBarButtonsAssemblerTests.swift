@@ -9,6 +9,7 @@ import VERABackgroundEffects
 import VERAChat
 import VERADomain
 import VERAMeetingRoom
+import VERAScreenShare
 import VERATestHelpers
 
 @testable import VERAMeetingRoomSDK
@@ -208,6 +209,28 @@ struct BottomBarButtonsAssemblerTests {
         #expect(buttons.first?.label == String(localized: "Share Screen"))
         #expect(buttons.first?.accessory != nil)
         #expect(buttons.first?.overflowSelectionBehavior == .performActionBeforeDismiss)
+    }
+
+    @Test("Screen share button follows the capture state")
+    @MainActor
+    func screenShareButtonFollowsCaptureState() async {
+        let features: Set<MeetingRoomFeature> = [.screenShare]
+        let container = makeContainer(enabledFeatures: features)
+        let controller = CapturingControllerStub()
+        container.screenCaptureController = controller
+        let assembler = BottomBarButtonsAssembler(
+            container: container,
+            enabledFeatures: features
+        )
+        #expect(assembler.buildButtons().first?.isActive == false)
+
+        controller.subject.send(true)
+        await waitUntil { assembler.buildButtons().first?.isActive == true }
+        #expect(assembler.buildButtons().first?.isActive == true)
+
+        controller.subject.send(false)
+        await waitUntil { assembler.buildButtons().first?.isActive == false }
+        #expect(assembler.buildButtons().first?.isActive == false)
     }
 
     @Test("Archiving button requires pre-created view model")
@@ -950,4 +973,14 @@ struct BottomBarButtonsAssemblerTests {
 
 private final class FeatureModelWeakReference {
     weak var object: AnyObject?
+}
+
+private final class CapturingControllerStub: ScreenCaptureControlling, @unchecked Sendable {
+    let subject = CurrentValueSubject<Bool, Never>(false)
+
+    var isCapturing: AnyPublisher<Bool, Never> { subject.eraseToAnyPublisher() }
+    func activate() {}
+    func deactivate() {}
+    func presentPicker() {}
+    func setFrameConsumer(_ consumer: (any ScreenShareFrameConsuming & Sendable)?) {}
 }

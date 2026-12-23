@@ -3,6 +3,7 @@
 //
 
 #if canImport(ScreenCaptureKit)
+    import Combine
     import CoreMedia
     import CoreVideo
     import Foundation
@@ -15,10 +16,18 @@
         private let logger = Logger(subsystem: "com.vonage.vera", category: "ScreenCapture")
         private let sampleQueue = DispatchQueue(label: "com.vonage.VERA.screenshare.capture")
         private let consumerLock = OSAllocatedUnfairLock<(any ScreenShareFrameConsuming & Sendable)?>(initialState: nil)
+        /// Sent only on the main queue, from `stream`'s observer.
+        private let isCapturingSubject = CurrentValueSubject<Bool, Never>(false)
 
         /// Touched only on the main queue.
-        nonisolated(unsafe) private var stream: SCStream?
+        nonisolated(unsafe) private var stream: SCStream? {
+            didSet { isCapturingSubject.send(stream != nil) }
+        }
         nonisolated(unsafe) private var isActivated = false
+
+        var isCapturing: AnyPublisher<Bool, Never> {
+            isCapturingSubject.removeDuplicates().eraseToAnyPublisher()
+        }
 
         func activate() {
             performOnMainSync { [self] in
