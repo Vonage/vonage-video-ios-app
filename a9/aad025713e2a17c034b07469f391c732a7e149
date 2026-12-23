@@ -1,0 +1,135 @@
+VERA/VERAScreenShare/VERAScreenShare/Capture/ScreenCaptureSession.swift
+  s_c8f84dd46439a1::t_8114b97463898f 20-22
+  s_0c547d4a5e5de9::t_233aa7cde47316 5
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDKTests/BottomBarButtonsAssemblerTests.swift
+  s_1e774adb892975::t_be206d1987569d 12,214-235,977-985
+  s_1e774adb892975::t_1deedb95b35114 986
+VERA/VERAScreenShare/VERAScreenShare/Capture/ScreenCaptureKitController.swift
+  s_ea67a09f48bbeb::t_5137b548664e7b 6,19-20,23-25,28-30
+  s_ea67a09f48bbeb::t_6d97b3c9056b83 31
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/BottomBarButtonsAssembler.swift
+  s_06db5e009cd610::t_213d6f25274fb5 228
+  s_c9b605d3742d85::t_ee446b3ac0c12d 35-36
+  s_da09cd2f5719b5::t_611a2101f8b282 97-103
+  s_2499666801e862::t_fea970e66e2039 306-312
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDKTests/BottomItemPresentersTests.swift
+  s_e2144c17e4de97::t_5c7c6d7234f319 5
+  s_702be55c84e87c::t_c9b23b23b58049 126
+VERA/VERAVonageScreenSharePlugin/VERAVonageScreenSharePlugin/VonageScreenSharePlugin.swift
+  s_0ae8901401e664::t_5549fb67733f47 45
+VERA/VERAVonageScreenSharePlugin/VERAVonageScreenSharePluginTests/VonageScreenSharePluginTests.swift
+  s_4aece95d17401f::t_9b9981dfc47fce 5
+  s_153ac78abda00c::t_d0dbd9771b3760 119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "a9aad025713e2a17c034b07469f391c732a7e149",
+  "prompts": {},
+  "sessions": {
+    "s_06db5e009cd610": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1798041515981576000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    },
+    "s_0ae8901401e664": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1798041449390599000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    },
+    "s_0c547d4a5e5de9": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1798041470181519000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    },
+    "s_153ac78abda00c": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1798041562270915000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    },
+    "s_1e774adb892975": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1798041585950801000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    },
+    "s_2499666801e862": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1798041528018079000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    },
+    "s_4aece95d17401f": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1798041562560607000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    },
+    "s_702be55c84e87c": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1798041547033953000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    },
+    "s_c8f84dd46439a1": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1798041475046352000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    },
+    "s_c9b605d3742d85": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1798041500112944000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    },
+    "s_da09cd2f5719b5": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1798041507881042000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    },
+    "s_e2144c17e4de97": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1798041555112023000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    },
+    "s_ea67a09f48bbeb": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1798041489596933000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    }
+  }
+}
