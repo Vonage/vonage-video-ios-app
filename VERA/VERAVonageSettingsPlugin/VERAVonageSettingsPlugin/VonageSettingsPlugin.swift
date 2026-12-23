@@ -138,18 +138,7 @@ public final class VonageSettingsPlugin: VonagePlugin, VonagePluginCallHolder {
             .receive(on: DispatchQueue.main)
             .sink { @Sendable [weak self] settings in
                 MainActor.assumeIsolated {
-                    guard let self, let call = self.call else { return }
-                    // Cancel any in-flight republish cycle before starting a new one so
-                    // the latest settings always win and the overlay can't get stuck.
-                    let predecessor = self.applySettingsTask
-                    predecessor?.cancel()
-                    self.applySettingsTask = Task { [weak call] in
-                        // An active SDK republish must finish its restore phase before the next
-                        // cycle begins; cancellation can only skip a cycle that has not started.
-                        await predecessor?.value
-                        guard !Task.isCancelled else { return }
-                        try? await call?.applyPublisherAdvancedSettings(settings)
-                    }
+                    self?.scheduleRepublish(with: settings)
                 }
             }
             .store(in: &cancellables)
@@ -162,17 +151,7 @@ public final class VonageSettingsPlugin: VonagePlugin, VonagePluginCallHolder {
             .receive(on: DispatchQueue.main)
             .sink { @Sendable [weak self] settings in
                 MainActor.assumeIsolated {
-                    guard let self, let call = self.call else { return }
-                    self.liveSettingsGeneration += 1
-                    let generation = self.liveSettingsGeneration
-                    self.updateLiveSettingsTask?.cancel()
-                    self.updateLiveSettingsTask = Task { [weak self, weak call] in
-                        guard let self,
-                            !Task.isCancelled,
-                            self.liveSettingsGeneration == generation
-                        else { return }
-                        await call?.updateLivePublisherAdvancedSettings(settings)
-                    }
+                    self?.scheduleLiveUpdate(with: settings)
                 }
             }
             .store(in: &cancellables)
@@ -198,6 +177,35 @@ public final class VonageSettingsPlugin: VonagePlugin, VonagePluginCallHolder {
         if let publisher = call?.networkStatsPublisher {
             let start = await statsForwarding.start(publisher)
             await start.value
+        }
+    }
+
+    private func scheduleRepublish(with settings: PublisherAdvancedSettings) {
+        guard let call else { return }
+        // Cancel any in-flight republish cycle before starting a new one so
+        // the latest settings always win and the overlay can't get stuck.
+        let predecessor = applySettingsTask
+        predecessor?.cancel()
+        applySettingsTask = Task { [weak call] in
+            // An active SDK republish must finish its restore phase before the next
+            // cycle begins; cancellation can only skip a cycle that has not started.
+            await predecessor?.value
+            guard !Task.isCancelled else { return }
+            try? await call?.applyPublisherAdvancedSettings(settings)
+        }
+    }
+
+    private func scheduleLiveUpdate(with settings: PublisherAdvancedSettings) {
+        guard let call else { return }
+        liveSettingsGeneration += 1
+        let generation = liveSettingsGeneration
+        updateLiveSettingsTask?.cancel()
+        updateLiveSettingsTask = Task { [weak self, weak call] in
+            guard let self,
+                !Task.isCancelled,
+                self.liveSettingsGeneration == generation
+            else { return }
+            await call?.updateLivePublisherAdvancedSettings(settings)
         }
     }
 

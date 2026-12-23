@@ -352,26 +352,26 @@ open class VonagePublisher: NSObject, VERAPublisher, OTPublisherKitDelegate {
     /// Vonage publisher delegate callback for errors.
     ///
     /// Forwards the error to ``onError`` for external handling.
-    nonisolated public func publisher(_ publisher: OTPublisherKit, didFailWithError error: OTError) {
+    nonisolated public func publisher(_: OTPublisherKit, didFailWithError error: OTError) {
         callbackEvents.send(.failed(error))
     }
 
     /// Vonage publisher delegate callback when the stream is created.
     ///
     /// Use to trigger post-publish actions, like informing the call façade.
-    nonisolated public func publisher(_ publisher: OTPublisherKit, streamCreated stream: OTStream) {
+    nonisolated public func publisher(_: OTPublisherKit, streamCreated _: OTStream) {
         callbackEvents.send(.created)
     }
 
     /// Vonage publisher delegate callback when the stream is destroyed.
     ///
     /// Use to trigger teardown or UI updates.
-    nonisolated public func publisher(_ publisher: OTPublisherKit, streamDestroyed stream: OTStream) {
+    nonisolated public func publisher(_: OTPublisherKit, streamDestroyed _: OTStream) {
         callbackEvents.send(.destroyed)
     }
 
     /// Vonage publisher delegate callback when this local publisher is force-muted by a moderator.
-    nonisolated public func muteForced(_ publisher: OTPublisherKit) {
+    nonisolated public func muteForced(_: OTPublisherKit) {
         callbackEvents.send(.muteForced)
     }
 
@@ -471,7 +471,7 @@ extension VonagePublisher: OTPublisherKitAudioLevelDelegate {
     /// Vonage publisher audio level delegate callback.
     ///
     /// Smooths the raw audio level via a log-moving average and publishes the result.
-    nonisolated public func publisher(_ publisher: OTPublisherKit, audioLevelUpdated audioLevel: Float) {
+    nonisolated public func publisher(_: OTPublisherKit, audioLevelUpdated audioLevel: Float) {
         receiveAudioLevel(audioLevel)
     }
 }

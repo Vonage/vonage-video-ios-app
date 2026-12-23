@@ -21,7 +21,9 @@ public final class NullStatsCollector: NSObject, StatsCollector {
 
     public func requestRtcStats(from publisher: OTPublisherKit) {}
 
-    public func removeSubscriber(streamId: String) {}
+    public func removeSubscriber(streamId _: String) {
+        // Intentionally empty: this null object tracks no subscribers.
+    }
 
     // MARK: - OTPublisherKitNetworkStatsDelegate
 
@@ -49,11 +51,15 @@ public final class NullStatsCollector: NSObject, StatsCollector {
 
     // MARK: - OTPublisherKitRtcStatsReportDelegate
 
-    nonisolated public func publisher(_ publisher: OTPublisherKit, rtcStatsReport stats: [OTPublisherRtcStats]) {}
+    nonisolated public func publisher(_: OTPublisherKit, rtcStatsReport _: [OTPublisherRtcStats]) {
+        // Intentionally empty: this null object discards publisher RTC stats.
+    }
 
     // MARK: - OTSubscriberKitRtcStatsReportDelegate
 
-    nonisolated public func subscriber(_ subscriber: OTSubscriberKit, rtcStatsReport jsonArrayString: String) {}
+    nonisolated public func subscriber(_: OTSubscriberKit, rtcStatsReport _: String) {
+        // Intentionally empty: this null object discards subscriber RTC stats.
+    }
 
     // MARK: - Publisher Media Link Stats
 

@@ -357,14 +357,14 @@ extension VonageSubscriber: OTSubscriberDelegate {
     ///
     /// Sets the `subscriberDidConnect` flag, enabling visibility-driven subscription changes,
     /// and refreshes the participant model.
-    nonisolated public func subscriberDidConnect(toStream subscriber: OTSubscriberKit) {
+    nonisolated public func subscriberDidConnect(toStream _: OTSubscriberKit) {
         callbackEvents.send(.connected)
     }
 
     /// Vonage subscriber delegate callback for errors.
     ///
     /// Forwards the error event to ``onError`` for external handling.
-    nonisolated public func subscriber(_ subscriber: OTSubscriberKit, didFailWithError error: OTError) {
+    nonisolated public func subscriber(_: OTSubscriberKit, didFailWithError _: OTError) {
         callbackEvents.send(.failed)
     }
 }
@@ -375,7 +375,7 @@ extension VonageSubscriber: OTSubscriberKitAudioLevelDelegate {
     /// Vonage audio level delegate callback.
     ///
     /// Smooths the raw audio level via a log-moving average and publishes the result.
-    nonisolated public func subscriber(_ subscriber: OTSubscriberKit, audioLevelUpdated audioLevel: Float) {
+    nonisolated public func subscriber(_: OTSubscriberKit, audioLevelUpdated audioLevel: Float) {
         receiveAudioLevel(audioLevel)
     }
 }
