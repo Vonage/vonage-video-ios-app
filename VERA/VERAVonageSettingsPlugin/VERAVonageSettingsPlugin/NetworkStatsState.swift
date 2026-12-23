@@ -43,14 +43,14 @@ struct NetworkStatsState {
     mutating func updatePublisherMediaLink(_ value: PublisherMediaLinkStats) {
         lastPublisherMediaLinkStats = value
     }
-    mutating func updateSubscriberAudio(_ value: AudioReceiveStats, connectionId: String) {
-        subscribers[connectionId]?.audioReceive = value
+    mutating func updateSubscriberAudio(_ value: AudioReceiveStats, streamId: String) {
+        subscribers[streamId]?.audioReceive = value
     }
-    mutating func updateSubscriberVideo(_ value: VideoReceiveStats, connectionId: String) {
-        subscribers[connectionId]?.videoReceive = value
+    mutating func updateSubscriberVideo(_ value: VideoReceiveStats, streamId: String) {
+        subscribers[streamId]?.videoReceive = value
     }
-    mutating func updateSubscriberMediaLink(_ value: SubscriberMediaLinkStats, connectionId: String) {
-        subscribers[connectionId]?.mediaLink = value
+    mutating func updateSubscriberMediaLink(_ value: SubscriberMediaLinkStats, streamId: String) {
+        subscribers[streamId]?.mediaLink = value
     }
 
     mutating func reset() {
@@ -63,54 +63,27 @@ struct NetworkStatsState {
         subscriberOrder.removeAll()
     }
 
-    mutating func removeSubscriber(connectionId: String) {
-        subscribers.removeValue(forKey: connectionId)
-        subscriberOrder.removeAll { $0 == connectionId }
+    mutating func removeSubscriber(streamId: String) {
+        subscribers.removeValue(forKey: streamId)
+        subscriberOrder.removeAll { $0 == streamId }
     }
 
-    mutating func updateSubscriberCodecs(_ codecs: [NetworkStatsCodec], connectionId: String) {
+    mutating func updateSubscriberCodecs(_ codecs: [NetworkStatsCodec], streamId: String) {
+        guard var subscriber = subscribers[streamId] else { return }
         for codec in codecs {
             switch codec.kind {
-            case "audio": subscribers[connectionId]?.audioCodec = codec.name
-            case "video": subscribers[connectionId]?.videoCodec = codec.name
+            case "audio": subscriber.audioCodec = codec.name
+            case "video": subscriber.videoCodec = codec.name
             default: break
             }
         }
 
-        if let existing = subscribers[connectionId]?.audioReceive {
-            let audioCodec = subscribers[connectionId]?.audioCodec
-            subscribers[connectionId]?.audioReceive = AudioReceiveStats(
-                packetsReceived: existing.packetsReceived,
-                packetsLost: existing.packetsLost,
-                bytesReceived: existing.bytesReceived,
-                timestamp: existing.timestamp,
-                audioCodec: audioCodec,
-                estimatedBandwidth: existing.estimatedBandwidth
-            )
+        subscriber.audioReceive = subscriber.audioReceive?.withCodec(subscriber.audioCodec)
+        if let existing = subscriber.videoReceive {
+            let hasCodec = existing.codec?.isEmpty == false
+            subscriber.videoReceive = existing.withCodec(hasCodec ? existing.codec : subscriber.videoCodec)
         }
-
-        if let existing = subscribers[connectionId]?.videoReceive {
-            let videoCodec = subscribers[connectionId]?.videoCodec
-            let resolvedCodec =
-                (existing.codec?.isEmpty == false)
-                ? existing.codec : videoCodec
-            subscribers[connectionId]?.videoReceive = VideoReceiveStats(
-                packetsReceived: existing.packetsReceived,
-                packetsLost: existing.packetsLost,
-                bytesReceived: existing.bytesReceived,
-                timestamp: existing.timestamp,
-                width: existing.width,
-                height: existing.height,
-                decodedFrameRate: existing.decodedFrameRate,
-                bitrate: existing.bitrate,
-                totalBitrate: existing.totalBitrate,
-                codec: resolvedCodec,
-                pauseCount: existing.pauseCount,
-                totalPausesDuration: existing.totalPausesDuration,
-                freezeCount: existing.freezeCount,
-                totalFreezesDuration: existing.totalFreezesDuration
-            )
-        }
+        subscribers[streamId] = subscriber
     }
 
     mutating func updatePublisherCodecs(_ codecs: [NetworkStatsCodec]) {
@@ -119,22 +92,15 @@ struct NetworkStatsState {
         }
 
         if let existing = lastAudioSend {
-            lastAudioSend = AudioSendStats(
-                packetsSent: existing.packetsSent,
-                packetsLost: existing.packetsLost,
-                bytesSent: existing.bytesSent,
-                timestamp: existing.timestamp,
-                audioCodec: lastAudioCodec,
-                startTime: existing.startTime
-            )
+            lastAudioSend = existing.withCodec(lastAudioCodec)
         }
     }
 
     var snapshot: NetworkMediaStats {
-        let perSubscriber = subscriberOrder.compactMap { connectionId -> SubscriberMediaStats? in
-            guard let state = subscribers[connectionId] else { return nil }
+        let perSubscriber = subscriberOrder.compactMap { streamId -> SubscriberMediaStats? in
+            guard let state = subscribers[streamId] else { return nil }
             return SubscriberMediaStats(
-                subscriberID: connectionId,
+                subscriberID: streamId,
                 subscriberName: state.name,
                 receivedAudio: state.audioReceive,
                 receivedVideo: state.videoReceive,
@@ -148,6 +114,53 @@ struct NetworkStatsState {
             sentVideo: lastVideoSend,
             subscriberStats: perSubscriber,
             publisherMediaLinkStats: lastPublisherMediaLinkStats
+        )
+    }
+}
+
+extension AudioSendStats {
+    func withCodec(_ codec: String?) -> AudioSendStats {
+        AudioSendStats(
+            packetsSent: packetsSent,
+            packetsLost: packetsLost,
+            bytesSent: bytesSent,
+            timestamp: timestamp,
+            audioCodec: codec,
+            startTime: startTime
+        )
+    }
+}
+
+extension AudioReceiveStats {
+    func withCodec(_ codec: String?) -> AudioReceiveStats {
+        AudioReceiveStats(
+            packetsReceived: packetsReceived,
+            packetsLost: packetsLost,
+            bytesReceived: bytesReceived,
+            timestamp: timestamp,
+            audioCodec: codec,
+            estimatedBandwidth: estimatedBandwidth
+        )
+    }
+}
+
+extension VideoReceiveStats {
+    func withCodec(_ codec: String?) -> VideoReceiveStats {
+        VideoReceiveStats(
+            packetsReceived: packetsReceived,
+            packetsLost: packetsLost,
+            bytesReceived: bytesReceived,
+            timestamp: timestamp,
+            width: width,
+            height: height,
+            decodedFrameRate: decodedFrameRate,
+            bitrate: bitrate,
+            totalBitrate: totalBitrate,
+            codec: codec,
+            pauseCount: pauseCount,
+            totalPausesDuration: totalPausesDuration,
+            freezeCount: freezeCount,
+            totalFreezesDuration: totalFreezesDuration
         )
     }
 }

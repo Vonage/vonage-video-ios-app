@@ -48,6 +48,7 @@ public struct WaitingRoomState: Equatable, Sendable {
         self.publisher = publisher
     }
 
+    @MainActor
     public static let initial = WaitingRoomState(
         roomName: "",
         isMicrophoneEnabled: false,

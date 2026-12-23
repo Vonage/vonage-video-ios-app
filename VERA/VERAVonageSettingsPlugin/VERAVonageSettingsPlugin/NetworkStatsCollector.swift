@@ -61,12 +61,14 @@ public final class NetworkStatsCollector: NSObject, StatsCollector {
 
     // MARK: - Subscriber Removal
 
-    /// Removes all cached stats for a subscriber that has disconnected.
+    /// Removes all cached stats for one remote stream that has ended.
     ///
-    /// - Parameter connectionId: The connection ID of the subscriber to remove.
-    public func removeSubscriber(connectionId: String) {
-        subscribers[connectionId] = nil
-        storage.removeSubscriber(connectionId: connectionId)
+    /// Other streams from the same connection, such as a camera alongside a screen share, are unaffected.
+    ///
+    /// - Parameter streamId: The stream ID of the subscriber to remove.
+    public func removeSubscriber(streamId: String) {
+        subscribers[streamId] = nil
+        storage.removeSubscriber(streamId: streamId)
     }
 
     // MARK: - RTC Stats Requests
@@ -84,9 +86,9 @@ public final class NetworkStatsCollector: NSObject, StatsCollector {
     ///
     /// The result arrives asynchronously via the ``subscriber(_:rtcStatsReport:)`` delegate method.
     public func requestRtcStats(from subscriber: OTSubscriberKit) {
-        let id = connectionId(for: subscriber)
+        let id = streamId(for: subscriber)
         subscribers[id] = subscriber
-        storage.registerSubscriber(ObjectIdentifier(subscriber), connectionId: id)
+        storage.registerSubscriber(ObjectIdentifier(subscriber), streamId: id)
         subscriber.rtcStatsReportDelegate = self
         var error: OTError?
         subscriber.getRtcStatsReport(&error)
@@ -100,23 +102,22 @@ public final class NetworkStatsCollector: NSObject, StatsCollector {
         videoNetworkStatsUpdated stats: [OTPublisherKitVideoNetworkStats]
     ) {
         guard let first = stats.first else { return }
-        storage.update(source: ObjectIdentifier(publisher)) { state, retryIDs in
-            state.updatePublisherName(publisher.name ?? "")
-
-            let layers = mergedVideoLayers(from: stats)
-            let primaryLayer = first.videoLayers.first
-
-            state.updatePublisherVideo(
-                VideoSendStats(
-                    packetsSent: first.videoPacketsSent,
-                    packetsLost: first.videoPacketsLost,
-                    bytesSent: first.videoBytesSent,
-                    timestamp: first.timestamp,
-                    videoCodec: primaryLayer?.codec ?? layers.first?.codec,
-                    videoFrameRate: primaryLayer?.encodedFrameRate ?? layers.first?.encodedFrameRate ?? 0,
-                    startTime: first.startTime,
-                    videoLayers: layers
-                ))
+        let name = publisher.name ?? ""
+        let layers = mergedVideoLayers(from: stats)
+        let primaryLayer = first.videoLayers.first
+        let sendStats = VideoSendStats(
+            packetsSent: first.videoPacketsSent,
+            packetsLost: first.videoPacketsLost,
+            bytesSent: first.videoBytesSent,
+            timestamp: first.timestamp,
+            videoCodec: primaryLayer?.codec ?? layers.first?.codec,
+            videoFrameRate: primaryLayer?.encodedFrameRate ?? layers.first?.encodedFrameRate ?? 0,
+            startTime: first.startTime,
+            videoLayers: layers
+        )
+        storage.update(source: ObjectIdentifier(publisher)) { state, _ in
+            state.updatePublisherName(name)
+            state.updatePublisherVideo(sendStats)
         }
     }
 
@@ -126,17 +127,15 @@ public final class NetworkStatsCollector: NSObject, StatsCollector {
         audioNetworkStatsUpdated stats: [OTPublisherKitAudioNetworkStats]
     ) {
         guard let first = stats.first else { return }
-        storage.update(source: ObjectIdentifier(publisher)) { state, retryIDs in
-
-            state.updatePublisherAudio(
-                AudioSendStats(
-                    packetsSent: first.audioPacketsSent,
-                    packetsLost: first.audioPacketsLost,
-                    bytesSent: first.audioBytesSent,
-                    timestamp: first.timestamp,
-                    audioCodec: state.publisherAudioCodec,
-                    startTime: first.startTime
-                ))
+        let sendStats = AudioSendStats(
+            packetsSent: first.audioPacketsSent,
+            packetsLost: first.audioPacketsLost,
+            bytesSent: first.audioBytesSent,
+            timestamp: first.timestamp,
+            startTime: first.startTime
+        )
+        storage.update(source: ObjectIdentifier(publisher)) { state, _ in
+            state.updatePublisherAudio(sendStats.withCodec(state.publisherAudioCodec))
         }
     }
 
@@ -148,12 +147,9 @@ public final class NetworkStatsCollector: NSObject, StatsCollector {
         mediaLinkStatsUpdated mediaLinkStats: [OTPublisherKitMediaLinkStats]
     ) {
         guard let first = mediaLinkStats.first else { return }
-        storage.update(source: ObjectIdentifier(publisher)) { state, retryIDs in
-
-            state.updatePublisherMediaLink(
-                PublisherMediaLinkStats(
-                    transport: mapTransport(first.transport)
-                ))
+        let linkStats = PublisherMediaLinkStats(transport: mapTransport(first.transport))
+        storage.update(source: ObjectIdentifier(publisher)) { state, _ in
+            state.updatePublisherMediaLink(linkStats)
         }
     }
 
@@ -164,35 +160,34 @@ public final class NetworkStatsCollector: NSObject, StatsCollector {
         _ subscriber: OTSubscriberKit,
         videoNetworkStatsUpdated stats: OTSubscriberKitVideoNetworkStats
     ) {
-        let connectionId = connectionId(for: subscriber)
-        storage.update(source: ObjectIdentifier(subscriber), connectionId: connectionId) { state, retryIDs in
-            state.ensureSubscriber(connectionId, name: subscriber.stream?.name ?? "")
-
-            let sdkCodec = (stats.codec?.isEmpty == false) ? stats.codec : nil
-            let videoCodec = sdkCodec ?? state.subscriberVideoCodec(connectionId)
+        let streamId = streamId(for: subscriber)
+        let name = subscriber.stream?.name ?? ""
+        let sdkCodec = (stats.codec?.isEmpty == false) ? stats.codec : nil
+        let receiveStats = VideoReceiveStats(
+            packetsReceived: UInt64(stats.videoPacketsReceived),
+            packetsLost: UInt64(stats.videoPacketsLost),
+            bytesReceived: UInt64(stats.videoBytesReceived),
+            timestamp: stats.timestamp,
+            width: stats.width,
+            height: stats.height,
+            decodedFrameRate: stats.decodedFrameRate,
+            bitrate: stats.bitrate,
+            totalBitrate: stats.totalBitrate,
+            codec: sdkCodec,
+            pauseCount: stats.pauseCount,
+            totalPausesDuration: stats.totalPausesDuration,
+            freezeCount: stats.freezeCount,
+            totalFreezesDuration: stats.totalFreezesDuration
+        )
+        storage.update(source: ObjectIdentifier(subscriber), streamId: streamId) { state, retryIDs in
+            state.ensureSubscriber(streamId, name: name)
+            let videoCodec = sdkCodec ?? state.subscriberVideoCodec(streamId)
 
             // Re-request RTC stats until the video codec is resolved.
             if videoCodec == nil {
-                retryIDs.insert(connectionId)
+                retryIDs.insert(streamId)
             }
-
-            state.updateSubscriberVideo(
-                VideoReceiveStats(
-                    packetsReceived: UInt64(stats.videoPacketsReceived),
-                    packetsLost: UInt64(stats.videoPacketsLost),
-                    bytesReceived: UInt64(stats.videoBytesReceived),
-                    timestamp: stats.timestamp,
-                    width: stats.width,
-                    height: stats.height,
-                    decodedFrameRate: stats.decodedFrameRate,
-                    bitrate: stats.bitrate,
-                    totalBitrate: stats.totalBitrate,
-                    codec: videoCodec,
-                    pauseCount: stats.pauseCount,
-                    totalPausesDuration: stats.totalPausesDuration,
-                    freezeCount: stats.freezeCount,
-                    totalFreezesDuration: stats.totalFreezesDuration
-                ), connectionId: connectionId)
+            state.updateSubscriberVideo(receiveStats.withCodec(videoCodec), streamId: streamId)
         }
     }
 
@@ -201,26 +196,23 @@ public final class NetworkStatsCollector: NSObject, StatsCollector {
         _ subscriber: OTSubscriberKit,
         audioNetworkStatsUpdated stats: OTSubscriberKitAudioNetworkStats
     ) {
-        let connectionId = connectionId(for: subscriber)
-        storage.update(source: ObjectIdentifier(subscriber), connectionId: connectionId) { state, retryIDs in
-            state.ensureSubscriber(connectionId, name: subscriber.stream?.name ?? "")
-
-            let audioCodec = state.subscriberAudioCodec(connectionId)
+        let streamId = streamId(for: subscriber)
+        let name = subscriber.stream?.name ?? ""
+        let receiveStats = AudioReceiveStats(
+            packetsReceived: Int64(stats.audioPacketsReceived),
+            packetsLost: Int64(stats.audioPacketsLost),
+            bytesReceived: Int64(stats.audioBytesReceived),
+            timestamp: stats.timestamp
+        )
+        storage.update(source: ObjectIdentifier(subscriber), streamId: streamId) { state, retryIDs in
+            state.ensureSubscriber(streamId, name: name)
+            let audioCodec = state.subscriberAudioCodec(streamId)
 
             // Re-request RTC stats until the audio codec is resolved.
             if audioCodec == nil {
-                retryIDs.insert(connectionId)
+                retryIDs.insert(streamId)
             }
-
-            state.updateSubscriberAudio(
-                AudioReceiveStats(
-                    packetsReceived: Int64(stats.audioPacketsReceived),
-                    packetsLost: Int64(stats.audioPacketsLost),
-                    bytesReceived: Int64(stats.audioBytesReceived),
-                    timestamp: stats.timestamp,
-                    audioCodec: audioCodec,
-                    estimatedBandwidth: nil
-                ), connectionId: connectionId)
+            state.updateSubscriberAudio(receiveStats.withCodec(audioCodec), streamId: streamId)
         }
     }
 
@@ -231,16 +223,16 @@ public final class NetworkStatsCollector: NSObject, StatsCollector {
         _ subscriber: OTSubscriberKit,
         mediaLinkStatsUpdated mediaLinkStats: OTSubscriberKitMediaLinkStats
     ) {
-        let connectionId = connectionId(for: subscriber)
-        storage.update(source: ObjectIdentifier(subscriber), connectionId: connectionId) { state, retryIDs in
-            state.ensureSubscriber(connectionId, name: subscriber.stream?.name ?? "")
-
-            state.updateSubscriberMediaLink(
-                SubscriberMediaLinkStats(
-                    transport: mapTransport(mediaLinkStats.transport),
-                    remotePublisherTransport: mapTransport(mediaLinkStats.remotePublisherTransport),
-                    networkDegradationSource: mapDegradationSource(mediaLinkStats.networkDegradationSource)
-                ), connectionId: connectionId)
+        let streamId = streamId(for: subscriber)
+        let name = subscriber.stream?.name ?? ""
+        let linkStats = SubscriberMediaLinkStats(
+            transport: mapTransport(mediaLinkStats.transport),
+            remotePublisherTransport: mapTransport(mediaLinkStats.remotePublisherTransport),
+            networkDegradationSource: mapDegradationSource(mediaLinkStats.networkDegradationSource)
+        )
+        storage.update(source: ObjectIdentifier(subscriber), streamId: streamId) { state, _ in
+            state.ensureSubscriber(streamId, name: name)
+            state.updateSubscriberMediaLink(linkStats, streamId: streamId)
         }
     }
 
@@ -248,12 +240,10 @@ public final class NetworkStatsCollector: NSObject, StatsCollector {
 
     /// Handles RTC stats report from the publisher to extract audio codec.
     nonisolated public func publisher(_ publisher: OTPublisherKit, rtcStatsReport stats: [OTPublisherRtcStats]) {
-        storage.update(source: ObjectIdentifier(publisher)) { state, retryIDs in
-            for stat in stats {
-                if let codecs = NetworkStatsCodecReport.parse(stat.jsonArrayOfReports, direction: .outbound) {
-                    state.updatePublisherCodecs(codecs)
-                }
-            }
+        let reports = stats.compactMap { NetworkStatsCodecReport.parse($0.jsonArrayOfReports, direction: .outbound) }
+        guard !reports.isEmpty else { return }
+        storage.update(source: ObjectIdentifier(publisher)) { state, _ in
+            for codecs in reports { state.updatePublisherCodecs(codecs) }
         }
     }
 
@@ -261,18 +251,17 @@ public final class NetworkStatsCollector: NSObject, StatsCollector {
 
     /// Handles RTC stats report from a subscriber to extract audio and video codecs.
     nonisolated public func subscriber(_ subscriber: OTSubscriberKit, rtcStatsReport jsonArrayString: String) {
-        let connectionId = connectionId(for: subscriber)
-        storage.update(source: ObjectIdentifier(subscriber), connectionId: connectionId) { state, retryIDs in
-            if let codecs = NetworkStatsCodecReport.parse(jsonArrayString, direction: .inbound) {
-                state.updateSubscriberCodecs(codecs, connectionId: connectionId)
-            }
+        guard let codecs = NetworkStatsCodecReport.parse(jsonArrayString, direction: .inbound) else { return }
+        let streamId = streamId(for: subscriber)
+        storage.update(source: ObjectIdentifier(subscriber), streamId: streamId) { state, _ in
+            state.updateSubscriberCodecs(codecs, streamId: streamId)
         }
     }
 
     // MARK: - Private Helpers
 
-    nonisolated private func connectionId(for subscriber: OTSubscriberKit) -> String {
-        subscriber.stream?.connection.connectionId ?? ""
+    nonisolated private func streamId(for subscriber: OTSubscriberKit) -> String {
+        subscriber.stream?.streamId ?? ""
     }
 
     nonisolated private func mapTransport(_ transport: OTTransportStats) -> TransportStats {

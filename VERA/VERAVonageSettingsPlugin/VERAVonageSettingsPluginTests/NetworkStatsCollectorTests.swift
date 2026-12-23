@@ -447,7 +447,7 @@ struct NetworkStatsCollectorTests {
         #expect(receivedStats?.subscriberStats.count == 1)
 
         // Remove the subscriber
-        sut.removeSubscriber(connectionId: "")
+        sut.removeSubscriber(streamId: "")
 
         await delay()
 
