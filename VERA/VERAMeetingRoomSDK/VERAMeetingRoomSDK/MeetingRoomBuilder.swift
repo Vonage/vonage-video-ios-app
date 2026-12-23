@@ -60,6 +60,7 @@ public struct MeetingRoomPrebuilt {
 /// // Present the view
 /// result.view
 /// ```
+@MainActor
 public final class MeetingRoomBuilder {
 
     var baseURL: URL
@@ -512,7 +513,6 @@ public final class MeetingRoomBuilder {
 
     // MARK: - Top Trailing Buttons
 
-    @MainActor
     private static var topTrailingButtons: [ViewGenerator] {
         [ViewGenerator.avPicker()]
     }

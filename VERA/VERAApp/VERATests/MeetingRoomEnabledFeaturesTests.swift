@@ -31,6 +31,24 @@ struct MeetingRoomEnabledFeaturesTests {
         #endif
     }()
 
+    @Test("Mocked E2E calls omit native CallKit and preserve configured UI features")
+    func e2eCallsDoNotRegisterWithCallKit() {
+        let sut = makeContainer(audioDiagnostics: true, captions: true, chat: true)
+        #expect(
+            sut.meetingRoomFeatures(isE2EEnabled: true)
+                == sut.meetingRoomEnabledFeatures.subtracting([.callKit]))
+        #expect(sut.meetingRoomFeatures(isE2EEnabled: true).contains(.audioDiagnostics))
+    }
+
+    @Test("Normal calls keep every configured feature, and CallKit where it is supported")
+    func normalCallsKeepCallKit() {
+        let sut = makeContainer(captions: true, chat: true)
+        #expect(sut.meetingRoomFeatures(isE2EEnabled: false) == sut.meetingRoomEnabledFeatures)
+        #expect(
+            sut.meetingRoomFeatures(isE2EEnabled: false).contains(.callKit)
+                == !Self.callKitFeatures.isEmpty)
+    }
+
     // MARK: - Full configurations
 
     @Test("All flags enabled activates every feature")
@@ -107,7 +125,7 @@ struct MeetingRoomEnabledFeaturesTests {
     // MARK: - One flag at a time
 
     /// Every toggleable meeting room flag, paired with the feature it should enable.
-    static let singleFeatureCases: [MeetingRoomFeature] =
+    nonisolated static let singleFeatureCases: [MeetingRoomFeature] =
         MeetingRoomFeature.allCases.filter { $0 != .callKit }
 
     @Test(

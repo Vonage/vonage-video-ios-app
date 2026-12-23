@@ -2,50 +2,63 @@
 //  Created by Vonage on 12/10/2026.
 //
 
+import Foundation
 import Testing
 import VERADomain
 
 @testable import VERAVonageSettingsPlugin
 
 /// Exercises the actual collector subject without constructing publisher/subscriber SDK objects.
-@Suite("Network statistics synchronous delivery")
+@MainActor
+@Suite("Network statistics delivery", .timeLimit(.minutes(1)))
 struct NetworkStatsEmissionTests {
-    @Test("Initial replay, repeated resets and unknown removal deliver before returning")
-    func preservesSynchronousDelivery() {
+    @Test("Subscribing replays at once; resets and removals coalesce into one later delivery")
+    func coalescesMutationsIntoOneDelivery() async {
         let sut = makeSUT()
         var received: [NetworkMediaStats] = []
         let subscription = sut.statsPublisher.sink { received.append($0) }
         defer { subscription.cancel() }
         #expect(received == [.empty])
         sut.reset()
-        #expect(received == [.empty, .empty])
         sut.reset()
-        #expect(received == [.empty, .empty, .empty])
-        sut.removeSubscriber(connectionId: "unknown")
-        #expect(received == [.empty, .empty, .empty, .empty])
+        sut.removeSubscriber(streamId: "unknown")
+        #expect(received == [.empty])
+        await nextMainLoopPass()
+        #expect(received == [.empty, .empty])
     }
 
-    @Test("A reset callback can synchronously reenter subscriber removal")
-    func allowsReentrantRemoval() {
+    @Test("Removing a subscriber from inside a delivery schedules another, without reentering")
+    func removalDuringDeliveryIsNotReentrant() async {
         let sut = makeSUT()
         var count = 0
-        var reenter = false
+        var isDelivering = false
+        var reentered = false
+        var removeOnNextDelivery = false
         let subscription = sut.statsPublisher.sink { _ in
+            if isDelivering { reentered = true }
+            isDelivering = true
+            defer { isDelivering = false }
             count += 1
-            if reenter {
-                reenter = false
-                sut.removeSubscriber(connectionId: "unknown")
+            if removeOnNextDelivery {
+                removeOnNextDelivery = false
+                sut.removeSubscriber(streamId: "unknown")
             }
         }
         defer { subscription.cancel() }
-        reenter = true
+        removeOnNextDelivery = true
         sut.reset()
+        await nextMainLoopPass()
+        await nextMainLoopPass()
         #expect(count == 3)
-        var replay: NetworkMediaStats?
-        let replaySubscription = sut.statsPublisher.sink { replay = $0 }
-        defer { replaySubscription.cancel() }
-        #expect(replay == .empty)
+        #expect(!reentered)
     }
 
     private func makeSUT() -> NetworkStatsCollector { NetworkStatsCollector() }
+
+    /// Waits until main-queue work enqueued before this call (such as a scheduled delivery) has run.
+    private func nextMainLoopPass() async {
+        await withCheckedContinuation { continuation in
+            DispatchQueue.main.async { continuation.resume() }
+        }
+    }
 }

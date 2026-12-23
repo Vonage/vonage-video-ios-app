@@ -6,6 +6,7 @@ import Combine
 import OpenTok
 import VERADomain
 
+@MainActor
 public final class NullStatsCollector: NSObject, StatsCollector {
 
     private let subject = CurrentValueSubject<NetworkMediaStats, Never>(.empty)
@@ -20,50 +21,56 @@ public final class NullStatsCollector: NSObject, StatsCollector {
 
     public func requestRtcStats(from publisher: OTPublisherKit) {}
 
-    public func removeSubscriber(connectionId: String) {}
+    public func removeSubscriber(streamId _: String) {
+        // Intentionally empty: this null object tracks no subscribers.
+    }
 
     // MARK: - OTPublisherKitNetworkStatsDelegate
 
-    public func publisher(
+    nonisolated public func publisher(
         _ publisher: OTPublisherKit,
         videoNetworkStatsUpdated stats: [OTPublisherKitVideoNetworkStats]
     ) {}
 
-    public func publisher(
+    nonisolated public func publisher(
         _ publisher: OTPublisherKit,
         audioNetworkStatsUpdated stats: [OTPublisherKitAudioNetworkStats]
     ) {}
 
     // MARK: - OTSubscriberKitNetworkStatsDelegate
 
-    public func subscriber(
+    nonisolated public func subscriber(
         _ subscriber: OTSubscriberKit,
         videoNetworkStatsUpdated stats: OTSubscriberKitVideoNetworkStats
     ) {}
 
-    public func subscriber(
+    nonisolated public func subscriber(
         _ subscriber: OTSubscriberKit,
         audioNetworkStatsUpdated stats: OTSubscriberKitAudioNetworkStats
     ) {}
 
     // MARK: - OTPublisherKitRtcStatsReportDelegate
 
-    public func publisher(_ publisher: OTPublisherKit, rtcStatsReport stats: [OTPublisherRtcStats]) {}
+    nonisolated public func publisher(_: OTPublisherKit, rtcStatsReport _: [OTPublisherRtcStats]) {
+        // Intentionally empty: this null object discards publisher RTC stats.
+    }
 
     // MARK: - OTSubscriberKitRtcStatsReportDelegate
 
-    public func subscriber(_ subscriber: OTSubscriberKit, rtcStatsReport jsonArrayString: String) {}
+    nonisolated public func subscriber(_: OTSubscriberKit, rtcStatsReport _: String) {
+        // Intentionally empty: this null object discards subscriber RTC stats.
+    }
 
     // MARK: - Publisher Media Link Stats
 
-    public func publisher(
+    nonisolated public func publisher(
         _ publisher: OTPublisherKit,
         mediaLinkStatsUpdated mediaLinkStats: [OTPublisherKitMediaLinkStats]
     ) {}
 
     // MARK: - Subscriber Media Link Stats
 
-    public func subscriber(
+    nonisolated public func subscriber(
         _ subscriber: OTSubscriberKit,
         mediaLinkStatsUpdated mediaLinkStats: OTSubscriberKitMediaLinkStats
     ) {}
