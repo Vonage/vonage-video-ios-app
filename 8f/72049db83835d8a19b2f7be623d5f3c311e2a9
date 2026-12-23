@@ -1,0 +1,19 @@
+VERA/VERAApp/VERA/App/DependencyContainer.swift
+  s_ef6190b43d52e9::t_2ebe539a5f62c2 296-298,304
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8f72049db83835d8a19b2f7be623d5f3c311e2a9",
+  "prompts": {},
+  "sessions": {
+    "s_ef6190b43d52e9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "51132039-a2c5-4cd4-b91d-5c4762ea6292",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "aos-svg <artur.osinski@vonage.com>"
+    }
+  }
+}
