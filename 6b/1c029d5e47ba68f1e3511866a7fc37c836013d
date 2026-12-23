@@ -1,0 +1,52 @@
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPlugin/NetworkStatsState.swift
+  s_8079d39e9d6354::t_22ff624fe3d8b3 46-47,49-50,52-53,66-68,71,95,100-101,103,120-141,143-162,164-166
+  s_8079d39e9d6354::t_22294f05919a95 72,75-76,81,86
+  s_8079d39e9d6354::t_3d59c1e816fdb2 142,163
+  s_8079d39e9d6354::t_59b12862385611 82-84
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPlugin/NetworkStatsStorage.swift
+  s_8079d39e9d6354::t_22ff624fe3d8b3 12,47,50-51,62,68,82,89,91-92,94,99
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPluginTests/NetworkStatsEmissionTests.swift
+  s_8079d39e9d6354::t_1adb2c73a3412b 5,13,15-16,24-27,30-31,34-36,38-40,42-44,48,50-51,53,57-63
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPlugin/NetworkStatsCollector.swift
+  s_8079d39e9d6354::t_68145d750c3b4b 246
+  s_8079d39e9d6354::t_22ff624fe3d8b3 64,66-71,89,91,105-120,130-138,150-152,163-184,188,190,199-209,213,215,226-235,243-245,254-257,263-264
+VERA/VERAVonage/VERAVonage/Settings/Stats/StatsCollector.swift
+  s_8079d39e9d6354::t_22ff624fe3d8b3 20
+VERA/VERAVonage/VERAVonage/VonageCall.swift
+  s_8079d39e9d6354::t_22ff624fe3d8b3 479,522,573-576,664,675,701-703,716,726
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPluginTests/NetworkStatsCollectorTests.swift
+  s_8079d39e9d6354::t_22ff624fe3d8b3 450
+VERA/VERAVonage/VERAVonageTests/VonagePublisherCallbackLifetimeTests.swift
+  s_8079d39e9d6354::t_1adb2c73a3412b 75-80,84
+VERA/VERAVonage/VERAVonageTests/Mock/MockStatsCollector.swift
+  s_8079d39e9d6354::t_22ff624fe3d8b3 27,43,45
+VERA/VERAVonage/VERAVonageTests/VonageCallTests.swift
+  s_8079d39e9d6354::t_1adb2c73a3412b 1127-1130,1139-1149,1160
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPluginTests/NetworkStatsStateTests.swift
+  s_8079d39e9d6354::t_22ff624fe3d8b3 50,53,56,88,109-110,126,129,132,139-140,156,159,187,209,213,274,296,303,339,346,378,384,389,392
+VERA/VERAVonage/VERAVonage/Settings/Stats/NullStatsCollector.swift
+  s_8079d39e9d6354::t_22ff624fe3d8b3 24
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPluginTests/NetworkStatsStorageTests.swift
+  s_8079d39e9d6354::t_1adb2c73a3412b 12,31-56,184
+  s_8079d39e9d6354::t_22ff624fe3d8b3 18,23-24,81,97,166,191-194,198
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDKTests/FeedbackSessionDebugInfoCurrentCallTests.swift
+  s_8079d39e9d6354::t_22ff624fe3d8b3 100
+VERA/VERADomain/VERADomain/Settings/NetworkStats/SubscriberMediaStats.swift
+  s_8079d39e9d6354::t_22ff624fe3d8b3 10,12,15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6b1c029d5e47ba68f1e3511866a7fc37c836013d",
+  "prompts": {},
+  "sessions": {
+    "s_8079d39e9d6354": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f9c03a03-f9b8-4189-97ec-8af07b94d127",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "aos-svg <artur.osinski@vonage.com>"
+    }
+  }
+}
