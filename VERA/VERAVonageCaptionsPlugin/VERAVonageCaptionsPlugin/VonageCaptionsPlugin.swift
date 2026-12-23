@@ -4,7 +4,6 @@
 
 import Combine
 import Foundation
-import OSLog
 import VERACaptions
 import VERADomain
 import VERAVonage
@@ -40,10 +39,6 @@ import VERAVonage
 /// - SeeAlso: ``VonagePlugin``, ``VonagePluginCallHolder``, ``CaptionsStatusDataSource``,
 ///   ``CaptionsRestartable``
 public final class VonageCaptionsPlugin: VonagePlugin, VonagePluginCallHolder, VonageSignalHandler {
-
-    // ponytail: temporary diagnostic logging for VIDSOL-1787 own-captions investigation.
-    // Remove once the root cause of missing local captions is confirmed/fixed.
-    private static let captionsLogger = Logger(subsystem: "com.vonage.vera", category: "Captions")
 
     enum SignalType: String {
         case captions
@@ -188,10 +183,6 @@ public final class VonageCaptionsPlugin: VonagePlugin, VonagePluginCallHolder, V
     ///
     /// - Parameter state: The new captions activation state.
     private func processNewState(_ state: CaptionsState) async {
-        let stateDescription = String(describing: state)
-        let callIsNil = call == nil
-        Self.captionsLogger.debug(
-            "plugin.processNewState=\(stateDescription, privacy: .public) callIsNil=\(callIsNil, privacy: .public)")
         switch state {
         case .enabled: await call?.enableCaptions()
         case .disabled: await call?.disableCaptions()

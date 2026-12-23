@@ -5,7 +5,6 @@
 import Combine
 import Foundation
 import OpenTok
-import OSLog
 import SwiftUI
 import VERACore
 import VERADomain
@@ -28,10 +27,6 @@ import VERADomain
 /// It also maintains a `Participant` representation of the local publisher for consistent
 /// UI and domain integration across the app.
 open class VonagePublisher: NSObject, VERAPublisher, OTPublisherKitDelegate {
-    // ponytail: temporary diagnostic logging for VIDSOL-1787 own-captions investigation.
-    // Remove once the root cause of missing local captions is confirmed/fixed.
-    private static let captionsLogger = Logger(subsystem: "com.vonage.vera", category: "Captions")
-
     /// The underlying Vonage publisher.
     public let otPublisher: OTPublisher
     /// The class that will create the transformer instances
@@ -292,7 +287,6 @@ open class VonagePublisher: NSObject, VERAPublisher, OTPublisherKitDelegate {
     ///
     /// Use to trigger post-publish actions, like informing the call façade.
     public func publisher(_ publisher: OTPublisherKit, streamCreated stream: OTStream) {
-        Self.captionsLogger.debug("publisher.streamCreated streamId=\(stream.streamId, privacy: .public)")
         onStreamCreated?()
     }
 
@@ -358,13 +352,10 @@ open class VonagePublisher: NSObject, VERAPublisher, OTPublisherKitDelegate {
     // MARK: Captions
 
     func enableCaptions() {
-        Self.captionsLogger.debug(
-            "publisher.enableCaptions; streamIsNil=\(self.otPublisher.stream == nil, privacy: .public)")
         otPublisher.publishCaptions = true
     }
 
     func disableCaptions() {
-        Self.captionsLogger.debug("publisher.disableCaptions")
         otPublisher.publishCaptions = false
     }
 

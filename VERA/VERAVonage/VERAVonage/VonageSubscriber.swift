@@ -5,7 +5,6 @@
 import Combine
 import Foundation
 import OpenTok
-import OSLog
 import SwiftUI
 import UIKit
 import VERACore
@@ -47,10 +46,6 @@ private enum SubscriberConstants {
 ///
 /// Visibility changes are wired via the associated ``Participant``’s `onAppear` and `onDisappear` handlers.
 public class VonageSubscriber: NSObject {
-    // ponytail: temporary diagnostic logging for VIDSOL-1787 own-captions investigation.
-    // Remove once the root cause of missing local captions is confirmed/fixed.
-    private static let captionsLogger = Logger(subsystem: "com.vonage.vera", category: "Captions")
-
     /// The underlying Vonage subscriber.
     let otSubscriber: OTSubscriber
 
@@ -301,14 +296,11 @@ public class VonageSubscriber: NSObject {
     @Atomic private var captionsTranslationLanguage: String? = nil
 
     func enableCaptions() {
-        let streamId = otSubscriber.stream?.streamId ?? "nil"
-        Self.captionsLogger.debug("subscriber.enableCaptions streamId=\(streamId, privacy: .public)")
         otSubscriber.subscribeToCaptions = true
         otSubscriber.captionsTranslationLanguage = captionsTranslationLanguage
     }
 
     func disableCaptions() {
-        Self.captionsLogger.debug("subscriber.disableCaptions")
         otSubscriber.subscribeToCaptions = false
     }
 
@@ -361,10 +353,8 @@ extension VonageSubscriber: OTSubscriberKitCaptionsDelegate {
     ///
     /// Receives live captions; implementation can be extended to publish captions to the UI.
     public func subscriber(_ subscriber: OTSubscriberKit, caption text: String, isFinal: Bool) {
-        let id = subscriber.stream?.streamId
-        let message = "OTSubscriberKitCaptionsDelegate fired! streamId=\(id ?? "nil") textLength=\(text.count)"
-        Self.captionsLogger.debug("\(message, privacy: .public)")
         let name = subscriber.stream?.name
+        let id = subscriber.stream?.streamId
         onCaption?(.init(id: id, name: name, text: text, isFinal: isFinal, isRemote: true))
     }
 }
