@@ -5,6 +5,7 @@
 import Combine
 import Foundation
 import OpenTok
+import OSLog
 import VERACore
 import VERADomain
 
@@ -24,6 +25,10 @@ import VERADomain
 /// - Reactive state observation via Combine publishers
 /// - Optional extensibility via the plugin system
 public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTranslationControllable {
+
+    // ponytail: temporary diagnostic logging for VIDSOL-1787 own-captions investigation.
+    // Remove once the root cause of missing local captions is confirmed/fixed.
+    private static let captionsLogger = Logger(subsystem: "com.vonage.vera", category: "Captions")
 
     private var cancellables = Set<AnyCancellable>()
     /// Per-subscriber cancellable sets keyed by subscriber ID.
@@ -163,6 +168,10 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
 
     /// The subscriber for the local participant's captions.
     public var publisherCaptions: VonageSubscriber?
+
+    // ponytail: temporary diagnostic KVO for VIDSOL-1787 own-captions investigation.
+    // Remove along with the other captionsLogger diagnostics once resolved.
+    private var publisherCaptionsHasCaptionsObservation: NSKeyValueObservation?
 
     /// The participant representation of the local publisher, set after publishing.
     public var publisherParticipant: Participant?
@@ -1062,9 +1071,14 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
 
         // Always rebuilt: a previous hidden subscriber is unusable after a server-side restart.
         releasePublisherCaptions()
-        if let stream = publisherCaptionsStreamOverride ?? publisher.stream {
+        let stream = publisherCaptionsStreamOverride ?? publisher.stream
+        let streamState = stream == nil ? "nil" : "present"
+        Self.captionsLogger.debug("enableCaptions; publisher.stream=\(streamState, privacy: .public)")
+        if let stream {
             await publisherReplacementSuspension()  // let the SDK process the unsubscribe first
             subscribeToPublisherCaptions(stream)
+        } else {
+            Self.captionsLogger.error("enableCaptions: no publisher stream yet; hidden subscriber NOT created")
         }
         publisher.enableCaptions()
         _captionsEnabled.value = true
@@ -1073,6 +1087,7 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
     }
 
     public func disableCaptions() async {
+        Self.captionsLogger.debug("disableCaptions")
         await callStateManager.disableCaptions()
         publisher.disableCaptions()
         _captionsEnabled.value = false
@@ -1084,6 +1099,8 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
     @MainActor
     private func releasePublisherCaptions() {
         guard let captionsSub = publisherCaptions else { return }
+        Self.captionsLogger.debug("releasePublisherCaptions: tearing down existing hidden subscriber")
+        publisherCaptionsHasCaptionsObservation = nil
         try? requireSession().unsubscribe(subscriber: captionsSub)
         captionsSub.cleanUp()
         publisherCaptions = nil
@@ -1093,18 +1110,40 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
     private func subscribeToPublisherCaptions(_ stream: OTStream) {
         do {
             let vonageSubscriber = try subscriberFactory.makeSubscriber(stream)
+            vonageSubscriber.enableCaptions()
+            // Stay subscribed to audio (default) and mute via volume instead of
+            // enableAudioSubscription(false): disabling the audio subscription entirely
+            // silently stops own-stream captions from arriving. Matches the web client,
+            // which mutes its hidden subscriber the same way (audioVolume: 0) rather than
+            // unsubscribing. See VIDSOL-1787.
+            vonageSubscriber.setAudioVolume(0)
+            // Required even though this subscriber's view is never shown: a documented
+            // OpenTok SDK bug means own-stream captions never arrive unless subscribeToVideo
+            // stays true. See https://developer.vonage.com/en/opentok/guides/live-captions/ios
+            vonageSubscriber.enableVideoSubscription(true)
+
+            Self.captionsLogger.debug(
+                "subscribeToPublisherCaptions: hidden subscriber created streamId=\(stream.streamId, privacy: .public)")
+            publisherCaptionsHasCaptionsObservation = stream.observe(\.hasCaptions, options: [.initial, .new]) {
+                observedStream, _ in
+                let message = "own stream.hasCaptions=\(observedStream.hasCaptions) streamId=\(observedStream.streamId)"
+                Self.captionsLogger.debug("\(message, privacy: .public)")
+            }
             vonageSubscriber.onError = { [weak self] in
                 self?.removeSubscriber(stream)
             }
             vonageSubscriber.setCaptionsTranslationLanguage(captionsTranslationLanguage)
 
             // Set before subscribing: a self-subscription can connect almost instantly.
-            vonageSubscriber.onConnected = { [weak vonageSubscriber] in
-                vonageSubscriber?.enableCaptions()
-                vonageSubscriber?.enableAudioSubscription(false)
+            vonageSubscriber.onConnected = {
+                Self.captionsLogger.debug("subscribeToPublisherCaptions: hidden subscriber connected")
             }
 
             vonageSubscriber.onCaption = { [weak self] caption in
+                let captionId = caption.id ?? "nil"
+                let textLength = caption.text.count
+                Self.captionsLogger.debug(
+                    "onCaption (own): id=\(captionId, privacy: .public) textLength=\(textLength, privacy: .public)")
                 self?.appendCaption(caption, isMe: true)
             }
 
@@ -1112,6 +1151,8 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
 
             publisherCaptions = vonageSubscriber
         } catch {
+            let description = String(describing: error)
+            Self.captionsLogger.error("subscribeToPublisherCaptions failed: \(description, privacy: .public)")
             _eventsPublisher.send(.error(error))
         }
     }
@@ -1161,7 +1202,14 @@ extension VonageCall: CaptionsRestartable {
     /// ``enableCaptions()``, doesn't touch remotes, the publisher, or the cleanup timer.
     @MainActor
     public func restartOwnCaptions() async {
-        guard areCaptionsEnabled, let stream = publisherCaptionsStreamOverride ?? publisher.stream else { return }
+        guard areCaptionsEnabled, let stream = publisherCaptionsStreamOverride ?? publisher.stream else {
+            let message =
+                "restartOwnCaptions: skipped (areCaptionsEnabled=\(areCaptionsEnabled), "
+                + "stream present=\(publisher.stream != nil))"
+            Self.captionsLogger.debug("\(message, privacy: .public)")
+            return
+        }
+        Self.captionsLogger.debug("restartOwnCaptions: rebuilding hidden subscriber")
         releasePublisherCaptions()
         await publisherReplacementSuspension()  // let the SDK process the unsubscribe first
         subscribeToPublisherCaptions(stream)

@@ -5,6 +5,7 @@
 import Combine
 import Foundation
 import OpenTok
+import OSLog
 import SwiftUI
 import UIKit
 import VERACore
@@ -46,6 +47,10 @@ private enum SubscriberConstants {
 ///
 /// Visibility changes are wired via the associated ``Participant``’s `onAppear` and `onDisappear` handlers.
 public class VonageSubscriber: NSObject {
+    // ponytail: temporary diagnostic logging for VIDSOL-1787 own-captions investigation.
+    // Remove once the root cause of missing local captions is confirmed/fixed.
+    private static let captionsLogger = Logger(subsystem: "com.vonage.vera", category: "Captions")
+
     /// The underlying Vonage subscriber.
     let otSubscriber: OTSubscriber
 
@@ -228,6 +233,32 @@ public class VonageSubscriber: NSObject {
         otSubscriber.subscribeToAudio = enabled
     }
 
+    /// Sets the playout volume without unsubscribing from audio.
+    ///
+    /// - Parameter volume: 0–100. Clamped by the SDK if out of range.
+    ///
+    /// - Important: For the hidden own-captions subscriber, stay subscribed to audio
+    ///   (`subscribeToAudio = true`, the default) and mute via this property instead of
+    ///   calling ``enableAudioSubscription(_:)`` with `false`. Disabling the audio
+    ///   subscription entirely silently stops own-stream captions from arriving — matching
+    ///   the web client, which mutes its hidden subscriber the same way (`audioVolume: 0`)
+    ///   rather than unsubscribing. See VIDSOL-1787.
+    func setAudioVolume(_ volume: Double) {
+        otSubscriber.audioVolume = volume
+    }
+
+    /// Enables or disables video subscription.
+    ///
+    /// - Parameter enabled: `true` to subscribe to video; `false` to unsubscribe.
+    ///
+    /// - Important: For the hidden own-captions subscriber, this must stay `true` even though
+    ///   its view is never shown. Per Vonage's docs, a documented OpenTok SDK bug means a
+    ///   subscriber won't receive its own-stream captions unless subscribed to video.
+    ///   See https://developer.vonage.com/en/opentok/guides/live-captions/ios
+    func enableVideoSubscription(_ enabled: Bool) {
+        otSubscriber.subscribeToVideo = enabled
+    }
+
     /// Sets or clears hold mode on the subscriber.
     ///
     /// When entering hold, current audio/video subscription states are remembered and disabled.
@@ -270,11 +301,14 @@ public class VonageSubscriber: NSObject {
     @Atomic private var captionsTranslationLanguage: String? = nil
 
     func enableCaptions() {
+        let streamId = otSubscriber.stream?.streamId ?? "nil"
+        Self.captionsLogger.debug("subscriber.enableCaptions streamId=\(streamId, privacy: .public)")
         otSubscriber.subscribeToCaptions = true
         otSubscriber.captionsTranslationLanguage = captionsTranslationLanguage
     }
 
     func disableCaptions() {
+        Self.captionsLogger.debug("subscriber.disableCaptions")
         otSubscriber.subscribeToCaptions = false
     }
 
@@ -327,8 +361,10 @@ extension VonageSubscriber: OTSubscriberKitCaptionsDelegate {
     ///
     /// Receives live captions; implementation can be extended to publish captions to the UI.
     public func subscriber(_ subscriber: OTSubscriberKit, caption text: String, isFinal: Bool) {
-        let name = subscriber.stream?.name
         let id = subscriber.stream?.streamId
+        let message = "OTSubscriberKitCaptionsDelegate fired! streamId=\(id ?? "nil") textLength=\(text.count)"
+        Self.captionsLogger.debug("\(message, privacy: .public)")
+        let name = subscriber.stream?.name
         onCaption?(.init(id: id, name: name, text: text, isFinal: isFinal, isRemote: true))
     }
 }
