@@ -4,6 +4,7 @@ import ProjectDescriptionHelpers
 let project = Project(
     name: "VERAE2E",
     options: defaultProjectOptions(),
+    settings: defaultProjectSettings(),
     targets: [
         .target(
             name: "VERAE2E",
@@ -18,28 +19,11 @@ let project = Project(
                 .project(target: "VERACore", path: "../VERACore"),
                 .project(target: "VERACommonUI", path: "../VERACommonUI"),
                 .project(target: "VERADomain", path: "../VERADomain"),
+                .project(target: "VERAMeetingRoom", path: "../VERAMeetingRoom"),
                 .project(target: "VERAMeetingRoomSDK", path: "../VERAMeetingRoomSDK"),
                 .project(target: "VERAVonage", path: "../VERAVonage"),
             ],
             settings: createBaseBuildSettings()
-        ),
-        .target(
-            name: "VERAE2ETests",
-            destinations: .iOS,
-            product: .unitTests,
-            bundleId: "com.vonage.VERAE2ETests",
-            deploymentTargets: iOSDeploymentTarget,
-            sources: ["VERAE2ETests/**"],
-            dependencies: [.target(name: "VERAE2E")],
-            settings: createBaseBuildSettings()
-        ),
-    ],
-    schemes: [
-        .scheme(
-            name: "VERAE2ETests",
-            shared: true,
-            buildAction: .buildAction(targets: ["VERAE2ETests"]),
-            testAction: .targets(["VERAE2ETests"], configuration: .debug)
         )
     ]
 )

@@ -104,6 +104,12 @@ final class DependencyContainer {
 
     lazy var appConfig = AppConfig()
 
+    /// E2E override when enabled, pass-through otherwise.
+    lazy var meetingRoomConfigurationBuilder: any MeetingRoomConfigurationBuilding =
+        E2EConfiguration.isEnabled
+        ? E2EMeetingRoomConfigurationBuilder()
+        : DefaultMeetingRoomConfigurationBuilder()
+
     lazy var cameraDevicesRepository: any CameraDevicesRepository = {
         let repository = VonageCameraDevicesRepository(publisherRepository: publisherRepository)
         repository.loadCameraDevices()
@@ -167,6 +173,14 @@ final class DependencyContainer {
         lazy var audioDiagnosticsFactory = AudioDiagnosticsFactory(speakerTestService: speakerTestService)
     #endif
 
+    var isCallKitSupported: Bool {
+        #if targetEnvironment(simulator)
+            false
+        #else
+            true
+        #endif
+    }
+
     /// Computes the set of enabled meeting room features from the app configuration.
     ///
     /// Replaces compile-time `#if FEATURE_ENABLED` flags for meeting room features
@@ -177,6 +191,7 @@ final class DependencyContainer {
         if appConfig.meetingRoomSettings.allowArchiving { features.insert(.archiving) }
         if appConfig.meetingRoomSettings.allowPostCallTranscription { features.insert(.postCallTranscription) }
         if appConfig.meetingRoomSettings.allowCaptions { features.insert(.captions) }
+        if appConfig.meetingRoomSettings.allowCaptionTranslation { features.insert(.captionsTranslation) }
         if appConfig.meetingRoomSettings.allowEmojis { features.insert(.reactions) }
         if appConfig.meetingRoomSettings.allowSettings { features.insert(.settings) }
         if appConfig.meetingRoomSettings.allowFeedback { features.insert(.feedback) }
@@ -191,7 +206,9 @@ final class DependencyContainer {
         if appConfig.videoSettings.allowBackgroundEffects { features.insert(.backgroundEffects) }
         if appConfig.audioSettings.allowAdvancedNoiseSuppression { features.insert(.audioEffects) }
         if appConfig.audioSettings.allowAudioDiagnostics { features.insert(.audioDiagnostics) }
-        features.insert(.callKit)
+        if isCallKitSupported {
+            features.insert(.callKit)
+        }
         return features
     }
 
@@ -269,16 +286,27 @@ final class DependencyContainer {
 
     // MARK: - Settings feature (waiting room)
 
+    /// Fresh-install video resolution, as `"WIDTHxHEIGHT"`. E2E override when enabled, pass-through otherwise.
+    var defaultVideoResolutionString: String {
+        let e2eOverride = E2EConfiguration.isEnabled ? E2EConfiguration.defaultResolutionOverride : nil
+        return e2eOverride ?? appConfig.videoSettings.defaultResolution
+    }
+
     #if SETTINGS_ENABLED
         lazy var settingsRepository: PublisherSettingsRepository = {
-            let repository = UserDefaultsSettingsRepository()
+            let defaultResolution = SettingsVideoResolution(appConfigString: defaultVideoResolutionString)
+            let defaultPreferences = PublisherSettingsPreferences(videoResolution: defaultResolution)
+            let repository = UserDefaultsSettingsRepository(defaultPreferences: defaultPreferences)
             Task { await repository.setup() }
             return repository
         }()
 
         lazy var settingsFactory = SettingsFactory(
             repository: settingsRepository,
-            statsDataSource: InMemoryStatsRepository())
+            statsDataSource: InMemoryStatsRepository(),
+            isCaptionsTranslationAvailable: appConfig.meetingRoomSettings.allowCaptions
+                && appConfig.meetingRoomSettings.allowCaptionTranslation,
+            showsTranscriptionSummary: appConfig.meetingRoomSettings.allowPostCallTranscription)
     #endif
 
     // MARK: - AudioEffects feature (waiting room)

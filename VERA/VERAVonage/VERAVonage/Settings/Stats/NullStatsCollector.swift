@@ -21,7 +21,7 @@ public final class NullStatsCollector: NSObject, StatsCollector {
 
     public func requestRtcStats(from publisher: OTPublisherKit) {}
 
-    public func removeSubscriber(connectionId: String) {}
+    public func removeSubscriber(streamId: String) {}
 
     // MARK: - OTPublisherKitNetworkStatsDelegate
 

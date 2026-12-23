@@ -47,13 +47,13 @@ struct NetworkStatsStateTests {
         let receivedLink = SubscriberMediaLinkStats(transport: TransportStats(connectionEstimatedBandwidth: 5678))
         sut.updateSubscriberAudio(
             receivedAudio,
-            connectionId: "remote")
+            streamId: "remote")
         sut.updateSubscriberVideo(
             receivedVideo,
-            connectionId: "remote")
+            streamId: "remote")
         sut.updateSubscriberMediaLink(
             receivedLink,
-            connectionId: "remote")
+            streamId: "remote")
         #expect(
             sut.snapshot
                 == NetworkMediaStats(
@@ -85,7 +85,7 @@ struct NetworkStatsStateTests {
             name: "Renamed")
         sut.updateSubscriberAudio(
             AudioReceiveStats(packetsReceived: 99),
-            connectionId: "z")
+            streamId: "z")
         #expect(sut.snapshot.subscriberStats.map(\.subscriberID) == ["z", "a"])
         #expect(sut.snapshot.subscriberStats.map(\.subscriberName) == ["First", "Second"])
         #expect(sut.snapshot.subscriberStats.first?.receivedAudio?.packetsReceived == 99)
@@ -106,8 +106,8 @@ struct NetworkStatsStateTests {
                     kind: "audio",
                     name: "opus")
             ],
-            connectionId: "one")
-        sut.removeSubscriber(connectionId: "one")
+            streamId: "one")
+        sut.removeSubscriber(streamId: "one")
         #expect(!sut.hasSubscriber("one"))
         #expect(sut.subscriberAudioCodec("one") == nil)
         sut.ensureSubscriber(
@@ -123,21 +123,21 @@ struct NetworkStatsStateTests {
         var sut = makeSUT()
         sut.updateSubscriberAudio(
             AudioReceiveStats(packetsReceived: 1),
-            connectionId: "unknown")
+            streamId: "unknown")
         sut.updateSubscriberVideo(
             VideoReceiveStats(packetsReceived: 2),
-            connectionId: "unknown")
+            streamId: "unknown")
         sut.updateSubscriberMediaLink(
             SubscriberMediaLinkStats(),
-            connectionId: "unknown")
+            streamId: "unknown")
         sut.updateSubscriberCodecs(
             [
                 NetworkStatsCodec(
                     kind: "audio",
                     name: "opus")
             ],
-            connectionId: "unknown")
-        sut.removeSubscriber(connectionId: "unknown")
+            streamId: "unknown")
+        sut.removeSubscriber(streamId: "unknown")
         #expect(sut.snapshot == .empty)
         #expect(!sut.hasSubscriber("unknown"))
     }
@@ -153,10 +153,10 @@ struct NetworkStatsStateTests {
             name: "Second")
         sut.updateSubscriberAudio(
             AudioReceiveStats(packetsReceived: 1),
-            connectionId: "")
+            streamId: "")
         sut.updateSubscriberVideo(
             VideoReceiveStats(packetsReceived: 2),
-            connectionId: "")
+            streamId: "")
         #expect(sut.snapshot.subscriberStats.count == 1)
         #expect(sut.snapshot.subscriberStats.first?.subscriberName == "First")
         #expect(sut.snapshot.subscriberStats.first?.receivedAudio?.packetsReceived == 1)
@@ -184,7 +184,7 @@ struct NetworkStatsStateTests {
                     kind: "video",
                     name: "VP8")
             ],
-            connectionId: "old")
+            streamId: "old")
         sut.reset()
         #expect(sut.snapshot == .empty)
         #expect(sut.publisherAudioCodec == nil)
@@ -206,11 +206,11 @@ struct NetworkStatsStateTests {
             name: "First")
         sut.updateSubscriberAudio(
             AudioReceiveStats(packetsReceived: 12),
-            connectionId: "one")
+            streamId: "one")
         let earlier = sut.snapshot
         sut.updateSubscriberAudio(
             AudioReceiveStats(packetsReceived: 99),
-            connectionId: "one")
+            streamId: "one")
         sut.reset()
         #expect(earlier.subscriberStats.first?.receivedAudio?.packetsReceived == 12)
         #expect(sut.snapshot == .empty)
@@ -271,7 +271,7 @@ struct NetworkStatsStateTests {
                     kind: "video",
                     name: "VP9"),
             ],
-            connectionId: "one")
+            streamId: "one")
         #expect(sut.publisherAudioCodec == "opus")
         #expect(sut.subscriberAudioCodec("one") == "opus")
         #expect(sut.subscriberVideoCodec("one") == "VP9")
@@ -293,14 +293,14 @@ struct NetworkStatsStateTests {
                 bytesReceived: 456,
                 timestamp: 7,
                 estimatedBandwidth: 890),
-            connectionId: "one")
+            streamId: "one")
         sut.updateSubscriberCodecs(
             [
                 NetworkStatsCodec(
                     kind: "audio",
                     name: "opus")
             ],
-            connectionId: "one")
+            streamId: "one")
         #expect(
             sut.snapshot.subscriberStats.first?.receivedAudio
                 == AudioReceiveStats(
@@ -336,14 +336,14 @@ struct NetworkStatsStateTests {
                 totalPausesDuration: 3000,
                 freezeCount: 4,
                 totalFreezesDuration: 5000),
-            connectionId: "one")
+            streamId: "one")
         sut.updateSubscriberCodecs(
             [
                 NetworkStatsCodec(
                     kind: "video",
                     name: "VP8")
             ],
-            connectionId: "one")
+            streamId: "one")
         #expect(
             sut.snapshot.subscriberStats.first?.receivedVideo
                 == VideoReceiveStats(
@@ -375,21 +375,21 @@ struct NetworkStatsStateTests {
                     kind: "audio",
                     name: "opus")
             ],
-            connectionId: "one")
+            streamId: "one")
         // Existing backpatch intentionally omits senderStats; mapping changes belong in another PR.
         sut.updateSubscriberAudio(
             AudioReceiveStats(
                 audioCodec: "other",
                 senderStats: SenderStats()),
-            connectionId: "one")
+            streamId: "one")
         sut.updateSubscriberVideo(
             VideoReceiveStats(
                 codec: "H264",
                 senderStats: SenderStats()),
-            connectionId: "one")
+            streamId: "one")
         sut.updateSubscriberCodecs(
             [],
-            connectionId: "one")
+            streamId: "one")
         #expect(sut.snapshot.subscriberStats.first?.receivedAudio?.audioCodec == "opus")
         #expect(sut.snapshot.subscriberStats.first?.receivedAudio?.senderStats == nil)
         #expect(sut.snapshot.subscriberStats.first?.receivedVideo?.codec == "H264")

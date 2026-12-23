@@ -13,7 +13,7 @@ export OKTA_LOGOUT_REDIRECT_URI=https://your-app.example.com
 export OKTA_SCOPE="openid profile offline_access"
 
 # Enable authentication in app-config.json
-jq '.authSettings.allowAuthentication = true | .authSettings.idProviders |= (if contains(["okta"]) then . else . + ["okta"] end)' Config/app-config.json > Config/app-config.tmp && mv Config/app-config.tmp Config/app-config.json
+jq '.authSettings.allowAuthentication = true | .authSettings.idProviders |= ((. // []) | if index("okta") then . else . + ["okta"] end)' Config/app-config.json > Config/app-config.tmp && mv Config/app-config.tmp Config/app-config.json
 echo "✅ Authentication enabled in Config/app-config.json"
 
 ./Scripts/generateOktaConfig.sh
