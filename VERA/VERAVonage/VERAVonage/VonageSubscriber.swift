@@ -228,16 +228,11 @@ public class VonageSubscriber: NSObject {
         otSubscriber.subscribeToAudio = enabled
     }
 
-    /// Sets the playout volume without unsubscribing from audio.
+    /// Sets the playback volume while keeping the audio subscribed.
     ///
-    /// - Parameter volume: 0–100. Clamped by the SDK if out of range.
-    ///
-    /// - Important: For the hidden own-captions subscriber, stay subscribed to audio
-    ///   (`subscribeToAudio = true`, the default) and mute via this property instead of
-    ///   calling ``enableAudioSubscription(_:)`` with `false`. Disabling the audio
-    ///   subscription entirely silently stops own-stream captions from arriving — matching
-    ///   the web client, which mutes its hidden subscriber the same way (`audioVolume: 0`)
-    ///   rather than unsubscribing. See VIDSOL-1787.
+    /// - Parameter volume: From 0 (silent) to 100 (full volume).
+    /// - Note: The hidden own-captions subscriber is muted with this, not with
+    ///   ``enableAudioSubscription(_:)``: unsubscribing from its audio stops our own captions.
     func setAudioVolume(_ volume: Double) {
         otSubscriber.audioVolume = volume
     }
@@ -245,11 +240,9 @@ public class VonageSubscriber: NSObject {
     /// Enables or disables video subscription.
     ///
     /// - Parameter enabled: `true` to subscribe to video; `false` to unsubscribe.
-    ///
-    /// - Important: For the hidden own-captions subscriber, this must stay `true` even though
-    ///   its view is never shown. Per Vonage's docs, a documented OpenTok SDK bug means a
-    ///   subscriber won't receive its own-stream captions unless subscribed to video.
-    ///   See https://developer.vonage.com/en/opentok/guides/live-captions/ios
+    /// - Note: The hidden own-captions subscriber keeps video on even though its view is never
+    ///   shown. Vonage's live captions guide calls this a workaround for an OpenTok bug: without
+    ///   the video subscription, captions don't arrive.
     func enableVideoSubscription(_ enabled: Bool) {
         otSubscriber.subscribeToVideo = enabled
     }

@@ -71,15 +71,33 @@ struct VonageCallOwnCaptionsTests {
         #expect(await didAttemptToBuildHiddenSubscriber(sut))
     }
 
-    @Test("Consecutive restarts do not crash and keep captions enabled")
-    func consecutiveRestartsDoNotCrash() async throws {
-        let sut = try await makeSUT()
+    @Test("Restarts that don't overlap each rebuild the hidden subscriber")
+    func sequentialRestartsEachRebuild() async throws {
+        let factory = RecordingSubscriberFactory()
+        let sut = try await makeSUT(factory: factory)
         sut.publisherCaptionsStreamOverride = OTStream()
         await sut.enableCaptions()
+        let buildsBeforeRestarts = factory.buildAttempts
 
         await sut.restartOwnCaptions()
         await sut.restartOwnCaptions()
 
+        #expect(factory.buildAttempts - buildsBeforeRestarts == 2)
+        #expect(sut.areCaptionsEnabled)
+    }
+
+    @Test("Turning captions back on after turning them off builds the hidden subscriber again")
+    func enableAfterDisableBuildsAgain() async throws {
+        let factory = RecordingSubscriberFactory()
+        let sut = try await makeSUT(factory: factory)
+        sut.publisherCaptionsStreamOverride = OTStream()
+        await sut.enableCaptions()
+        await sut.disableCaptions()
+        let buildsBeforeEnablingAgain = factory.buildAttempts
+
+        await sut.enableCaptions()
+
+        #expect(factory.buildAttempts - buildsBeforeEnablingAgain == 1)
         #expect(sut.areCaptionsEnabled)
     }
 
@@ -101,17 +119,129 @@ struct VonageCallOwnCaptionsTests {
         #expect(await !didAttemptToBuildHiddenSubscriber(sut))
     }
 
+    // MARK: - Overlapping rebuilds
+
+    @Test("A restart that overlaps another one builds the hidden subscriber only once")
+    func overlappingRestartsBuildOnce() async throws {
+        let factory = RecordingSubscriberFactory()
+        let sut = try await makeSUT(factory: factory)
+        sut.publisherCaptionsStreamOverride = OTStream()
+        await sut.enableCaptions()
+        let buildsBeforeRestarts = factory.buildAttempts
+
+        let gate = SuspensionGate()
+        pauseFirstResubscribe(of: sut, on: gate)
+        let firstRestart = Task { @MainActor in await sut.restartOwnCaptions() }
+        try await gate.waitUntilPaused(timeout: .seconds(2))
+
+        // The second restart arrives while the first is still waiting to resubscribe.
+        await sut.restartOwnCaptions()
+        gate.resume()
+        await firstRestart.value
+
+        #expect(factory.buildAttempts - buildsBeforeRestarts == 1)
+    }
+
+    @Test("Turning captions off while a rebuild is waiting stops it from subscribing")
+    func disablingCaptionsCancelsPendingRebuild() async throws {
+        let factory = RecordingSubscriberFactory()
+        let sut = try await makeSUT(factory: factory)
+        sut.publisherCaptionsStreamOverride = OTStream()
+        await sut.enableCaptions()
+        let buildsBeforeRestart = factory.buildAttempts
+
+        let gate = SuspensionGate()
+        pauseFirstResubscribe(of: sut, on: gate)
+        let restart = Task { @MainActor in await sut.restartOwnCaptions() }
+        try await gate.waitUntilPaused(timeout: .seconds(2))
+
+        await sut.disableCaptions()
+        gate.resume()
+        await restart.value
+
+        #expect(!sut.areCaptionsEnabled)
+        #expect(factory.buildAttempts == buildsBeforeRestart)
+    }
+
+    @Test("A restart that arrives while captions are being turned off does nothing")
+    func restartWhileDisablingDoesNothing() async throws {
+        let factory = RecordingSubscriberFactory()
+        let sut = try await makeSUT(factory: factory)
+        sut.publisherCaptionsStreamOverride = OTStream()
+        await sut.enableCaptions()
+        let buildsBeforeDisabling = factory.buildAttempts
+
+        let disable = Task { @MainActor in await sut.disableCaptions() }
+        await Task.yield()  // lets disableCaptions run up to its first await
+        await sut.restartOwnCaptions()
+        await disable.value
+
+        #expect(factory.buildAttempts == buildsBeforeDisabling)
+        #expect(!sut.areCaptionsEnabled)
+    }
+
+    @Test("A rebuild does not subscribe to a stream that was replaced while it waited")
+    func rebuildSkipsStreamThatIsNoLongerCurrent() async throws {
+        let factory = RecordingSubscriberFactory()
+        let sut = try await makeSUT(factory: factory)
+        sut.publisherCaptionsStreamOverride = OTStream()
+        await sut.enableCaptions()
+        let buildsBeforeRestart = factory.buildAttempts
+
+        let gate = SuspensionGate()
+        pauseFirstResubscribe(of: sut, on: gate)
+        let restart = Task { @MainActor in await sut.restartOwnCaptions() }
+        try await gate.waitUntilPaused(timeout: .seconds(2))
+
+        sut.publisherCaptionsStreamOverride = OTStream()
+        gate.resume()
+        await restart.value
+
+        #expect(factory.buildAttempts == buildsBeforeRestart)
+    }
+
+    @Test("Hanging up while a rebuild is waiting stops it from subscribing")
+    func disconnectCancelsPendingRebuild() async throws {
+        let factory = RecordingSubscriberFactory()
+        let sut = try await makeSUT(factory: factory)
+        sut.publisherCaptionsStreamOverride = OTStream()
+        await sut.enableCaptions()
+        let buildsBeforeRestart = factory.buildAttempts
+
+        let gate = SuspensionGate()
+        pauseFirstResubscribe(of: sut, on: gate)
+        let restart = Task { @MainActor in await sut.restartOwnCaptions() }
+        try await gate.waitUntilPaused(timeout: .seconds(2))
+
+        try await sut.disconnect()
+        gate.resume()
+        await restart.value
+
+        #expect(factory.buildAttempts == buildsBeforeRestart)
+    }
+
     // MARK: - Helpers
 
+    /// Makes the first resubscribe wait on `gate`. Later ones go straight through.
+    private func pauseFirstResubscribe(of sut: VonageCall, on gate: SuspensionGate) {
+        var isFirst = true
+        sut.publisherReplacementSuspension = {
+            guard isFirst else { return }
+            isFirst = false
+            await gate.pause()
+        }
+    }
+
     /// Builds a connected `VonageCall` with a session spy that never touches the real,
-    /// never truly connected, SDK session.
-    private func makeSUT() async throws -> VonageCall {
+    /// never truly connected, SDK session. Every subscriber it builds goes through `factory`.
+    private func makeSUT(factory: VonageSubscriberFactory = VonageSubscriberFactory()) async throws -> VonageCall {
         let sut = VonageCall(
             roomName: makeMockCredentials().roomName,
             makeSession: { _ in CaptionsSessionSpy() },
             publisher: VonagePublisherSpy(),
             publisherRepository: MockPublisherRepository(),
-            statsCollector: MockStatsCollector()
+            statsCollector: MockStatsCollector(),
+            subscriberFactory: factory
         )
         sut.setup()
         try await sut.connect()
@@ -162,6 +292,17 @@ private final class SuspensionGate {
     func resume() {
         continuation?.resume()
         continuation = nil
+    }
+}
+
+/// Counts how many subscribers the call tries to build, and makes each attempt fail, so the
+/// tests don't need the SDK to accept a synthetic stream.
+private final class RecordingSubscriberFactory: VonageSubscriberFactory {
+    private(set) var buildAttempts = 0
+
+    override func makeSubscriber(_ stream: OTStream) throws -> VonageSubscriber {
+        buildAttempts += 1
+        throw VonageSubscriberFactory.Error.subscriberCreationFailed
     }
 }
 

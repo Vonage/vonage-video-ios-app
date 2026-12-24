@@ -164,6 +164,9 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
     /// The subscriber for the local participant's captions.
     public var publisherCaptions: VonageSubscriber?
 
+    /// The rebuild of `publisherCaptions` that hasn't resubscribed yet, kept so it can be cancelled.
+    @MainActor private var ownCaptionsRebuildTask: Task<Void, Never>?
+
     /// The participant representation of the local publisher, set after publishing.
     public var publisherParticipant: Participant?
 
@@ -218,22 +221,38 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
     ///   - publisherRepository: Repository for recreating the publisher during settings changes.
     ///   - networkStatsCollector: Collect info of audio, video and rtc data
     /// - Important: Call ``setup()`` before ``connect()`` to configure handlers and observers.
-    public init(
+    public convenience init(
         roomName: RoomName,
         makeSession: @escaping (RoomName) async throws -> VonageSession,
         publisher: VonagePublisher,
         publisherRepository: PublisherRepository,
         statsCollector: StatsCollector
     ) {
+        self.init(
+            roomName: roomName,
+            makeSession: makeSession,
+            publisher: publisher,
+            publisherRepository: publisherRepository,
+            statsCollector: statsCollector,
+            subscriberFactory: publisher is PictureInPictureVonagePublisher
+                ? PictureInPictureVonageSubscriberFactory()
+                : VonageSubscriberFactory())
+    }
+
+    init(
+        roomName: RoomName,
+        makeSession: @escaping (RoomName) async throws -> VonageSession,
+        publisher: VonagePublisher,
+        publisherRepository: PublisherRepository,
+        statsCollector: StatsCollector,
+        subscriberFactory: VonageSubscriberFactory
+    ) {
         self.roomName = roomName
         self.makeSession = makeSession
         self.publisher = publisher
         self.publisherRepository = publisherRepository
         self.statsCollector = statsCollector
-        self.subscriberFactory =
-            publisher is PictureInPictureVonagePublisher
-            ? PictureInPictureVonageSubscriberFactory()
-            : VonageSubscriberFactory()
+        self.subscriberFactory = subscriberFactory
     }
 
     /// Returns the active session or throws if the call has not connected yet.
@@ -541,6 +560,7 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
             subscriberCancellables.removeAll()
             publisherCancellables.removeAll()
             stopCaptionCleanup()
+            releasePublisherCaptions()
             isNetworkStatsEnabled = false
             statsCollector.reset()
             try requireSession().disconnect()
@@ -1061,10 +1081,10 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
         await callStateManager.enableCaptions()
 
         // Always rebuilt: a previous hidden subscriber is unusable after a server-side restart.
-        releasePublisherCaptions()
-        if let stream = publisherCaptionsStreamOverride ?? publisher.stream {
-            await publisherReplacementSuspension()  // let the SDK process the unsubscribe first
-            subscribeToPublisherCaptions(stream)
+        if let stream = ownCaptionsStream {
+            await rebuildOwnCaptionsSubscriber(for: stream)
+        } else {
+            releasePublisherCaptions()
         }
         publisher.enableCaptions()
         _captionsEnabled.value = true
@@ -1072,17 +1092,43 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
         startCaptionCleanup()
     }
 
+    @MainActor
     public func disableCaptions() async {
+        _captionsEnabled.value = false
+        releasePublisherCaptions()
         await callStateManager.disableCaptions()
         publisher.disableCaptions()
-        _captionsEnabled.value = false
         stopCaptionCleanup()
     }
 
-    /// Tears down the hidden own-captions subscriber, if any. Calls `cleanUp()` explicitly
-    /// so a late SDK callback on it can't fire after a new one takes its place.
+    /// The stream the hidden own-captions subscriber should listen to, once we're publishing.
+    @MainActor
+    private var ownCaptionsStream: OTStream? {
+        publisherCaptionsStreamOverride ?? publisher.stream
+    }
+
+    /// Replaces the hidden own-captions subscriber with a new one for `stream`, cancelling any
+    /// rebuild still waiting.
+    @MainActor
+    private func rebuildOwnCaptionsSubscriber(for stream: OTStream) async {
+        releasePublisherCaptions()
+
+        let rebuild = Task { @MainActor [weak self] in
+            // Give the SDK a turn to finish the unsubscribe before we subscribe again.
+            await self?.publisherReplacementSuspension()
+            guard !Task.isCancelled, let self, self.ownCaptionsStream === stream else { return }
+            self.subscribeToPublisherCaptions(stream)
+        }
+        ownCaptionsRebuildTask = rebuild
+        await rebuild.value
+    }
+
+    /// Tears down the hidden own-captions subscriber, if any, and cancels a pending rebuild.
+    /// Calls `cleanUp()` explicitly so a late SDK callback on it can't fire after a new one takes its place.
     @MainActor
     private func releasePublisherCaptions() {
+        ownCaptionsRebuildTask?.cancel()
+        ownCaptionsRebuildTask = nil
         guard let captionsSub = publisherCaptions else { return }
         try? requireSession().unsubscribe(subscriber: captionsSub)
         captionsSub.cleanUp()
@@ -1094,15 +1140,10 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
         do {
             let vonageSubscriber = try subscriberFactory.makeSubscriber(stream)
             vonageSubscriber.enableCaptions()
-            // Stay subscribed to audio (default) and mute via volume instead of
-            // enableAudioSubscription(false): disabling the audio subscription entirely
-            // silently stops own-stream captions from arriving. Matches the web client,
-            // which mutes its hidden subscriber the same way (audioVolume: 0) rather than
-            // unsubscribing. See VIDSOL-1787.
+            // Vonage's guide turns audio off here, but on our SDK that stops own captions. Mute instead.
             vonageSubscriber.setAudioVolume(0)
-            // Required even though this subscriber's view is never shown: a documented
-            // OpenTok SDK bug means own-stream captions never arrive unless subscribeToVideo
-            // stays true. See https://developer.vonage.com/en/opentok/guides/live-captions/ios
+            // True by default, but Vonage's guide asks for it explicitly to receive own captions:
+            // https://developer.vonage.com/en/opentok/guides/live-captions/ios
             vonageSubscriber.enableVideoSubscription(true)
 
             vonageSubscriber.onError = { [weak self] in
@@ -1165,11 +1206,10 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
 extension VonageCall: CaptionsRestartable {
     /// Rebuilds the hidden own-captions subscriber after a server-side restart. Unlike
     /// ``enableCaptions()``, doesn't touch remotes, the publisher, or the cleanup timer.
+    /// Calls that overlap collapse into one rebuild.
     @MainActor
     public func restartOwnCaptions() async {
-        guard areCaptionsEnabled, let stream = publisherCaptionsStreamOverride ?? publisher.stream else { return }
-        releasePublisherCaptions()
-        await publisherReplacementSuspension()  // let the SDK process the unsubscribe first
-        subscribeToPublisherCaptions(stream)
+        guard areCaptionsEnabled, let stream = ownCaptionsStream else { return }
+        await rebuildOwnCaptionsSubscriber(for: stream)
     }
 }
