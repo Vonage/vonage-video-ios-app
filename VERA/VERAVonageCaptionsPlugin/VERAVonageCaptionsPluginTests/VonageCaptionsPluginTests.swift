@@ -195,6 +195,95 @@ struct VonageCaptionsPluginTests {
         #expect(mocks.repository.lastCaptions == [])
     }
 
+    // MARK: - Captions restart signal
+
+    @Test("A restarted signal without a connectionId restarts the own captions")
+    func restartedSignalRestartsOwnCaptions() async throws {
+        let (sut, mocks) = makeSUT()
+        sut.call = mocks.call
+
+        sut.handleSignal(VonageSignal(type: "captions", data: #"{"event":"restarted"}"#, connectionId: nil))
+
+        try await waitUntil { mocks.call.restartOwnCaptionsCallCount == 1 }
+    }
+
+    @Test("A restartFailed signal with captions on turns them off and emits a notice")
+    func restartFailedWithCaptionsOnTurnsThemOffAndNotifies() async throws {
+        let (sut, mocks) = makeSUT()
+        sut.call = mocks.call
+
+        try await sut.callDidStart([:])
+        mocks.statusDataSource.set(captionsState: .enabled("captions-123"))
+        try await waitUntil { mocks.call.areCaptionsEnabled }
+
+        var receivedNotice: CaptionsNotice?
+        let cancellable = mocks.statusDataSource.captionsNotices.sink { receivedNotice = $0 }
+
+        sut.handleSignal(VonageSignal(type: "captions", data: #"{"event":"restartFailed"}"#, connectionId: nil))
+
+        try await waitUntil { !mocks.call.areCaptionsEnabled }
+
+        _ = cancellable
+        #expect(receivedNotice == .restartFailed)
+        #expect(mocks.call.restartOwnCaptionsCallCount == 0)
+    }
+
+    @Test("A restartFailed signal with captions off does nothing")
+    func restartFailedWithCaptionsOffDoesNothing() async throws {
+        let (sut, mocks) = makeSUT()
+        sut.call = mocks.call
+
+        try await sut.callDidStart([:])
+        // Let the initial `.disabled` snapshot's own disableCaptions call settle first.
+        try await waitUntil { mocks.call.recordedActions.contains(.disableCaptions) }
+        mocks.call.recordedActions.removeAll()
+
+        var receivedNotice: CaptionsNotice?
+        let cancellable = mocks.statusDataSource.captionsNotices.sink { receivedNotice = $0 }
+
+        sut.handleSignal(VonageSignal(type: "captions", data: #"{"event":"restartFailed"}"#, connectionId: nil))
+
+        // Yield to allow any potential (unwanted) updates to process
+        await Task.yield()
+        await Task.yield()
+
+        _ = cancellable
+        #expect(receivedNotice == nil)
+        #expect(mocks.call.recordedActions.isEmpty)
+    }
+
+    @Test("A signal carrying a connectionId is ignored, even with a restarted event")
+    func signalWithConnectionIdIsIgnored() async throws {
+        let (sut, mocks) = makeSUT()
+        sut.call = mocks.call
+
+        sut.handleSignal(
+            VonageSignal(
+                type: "captions", data: #"{"event":"restarted"}"#, connectionId: "some-connection-id"))
+
+        // Yield to allow any potential (unwanted) updates to process
+        await Task.yield()
+        await Task.yield()
+
+        #expect(mocks.call.restartOwnCaptionsCallCount == 0)
+    }
+
+    @Test("A signal with invalid JSON or an unknown event is ignored")
+    func signalWithInvalidPayloadIsIgnored() async throws {
+        let (sut, mocks) = makeSUT()
+        sut.call = mocks.call
+
+        sut.handleSignal(VonageSignal(type: "captions", data: "not json", connectionId: nil))
+        sut.handleSignal(VonageSignal(type: "captions", data: #"{"event":"somethingElse"}"#, connectionId: nil))
+
+        // Yield to allow any potential (unwanted) updates to process
+        await Task.yield()
+        await Task.yield()
+
+        #expect(mocks.call.restartOwnCaptionsCallCount == 0)
+        #expect(!mocks.call.recordedActions.contains(.disableCaptions))
+    }
+
     // MARK: - Helpers
 
     private struct Mocks {
@@ -250,15 +339,24 @@ struct VonageCaptionsPluginTests {
 /// Spy data source that publishes state changes for deterministic testing.
 private final class SpyCaptionsStatusDataSource: CaptionsStatusDataSource, @unchecked Sendable {
     nonisolated(unsafe) private let subject = CurrentValueSubject<CaptionsState, Never>(.disabled)
+    nonisolated(unsafe) private let noticeSubject = PassthroughSubject<CaptionsNotice, Never>()
 
     nonisolated var captionsState: AnyPublisher<CaptionsState, Never> {
         subject.eraseToAnyPublisher()
+    }
+
+    nonisolated var captionsNotices: AnyPublisher<CaptionsNotice, Never> {
+        noticeSubject.eraseToAnyPublisher()
     }
 
     nonisolated(unsafe) var resetCallCount = 0
 
     func set(captionsState: CaptionsState) {
         subject.send(captionsState)
+    }
+
+    func notify(_ notice: CaptionsNotice) {
+        noticeSubject.send(notice)
     }
 
     func reset() {
@@ -281,7 +379,11 @@ private final class SpyCaptionsWriter: CaptionsWriter, @unchecked Sendable {
 }
 
 /// Mock call facade that publishes events for deterministic testing.
-private final class MockCallFacade: CallFacade, @unchecked Sendable {
+private final class MockCallFacade: CallFacade, CaptionsRestartable, @unchecked Sendable {
+    nonisolated(unsafe) var restartOwnCaptionsCallCount = 0
+    func restartOwnCaptions() async {
+        restartOwnCaptionsCallCount += 1
+    }
 
     nonisolated(unsafe) let _publisherAudioLevelPublisher = CurrentValueSubject<Float, Never>(0.0)
     nonisolated var publisherAudioLevelPublisher: AnyPublisher<Float, Never> {
