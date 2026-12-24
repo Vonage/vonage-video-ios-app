@@ -1,0 +1,44 @@
+VERA/VERAVonage/VERAVonage/VonageSubscriber.swift
+  s_4906108cad8559::t_321bf7cf6cb76f 243
+  s_4906108cad8559::t_ba517667ad692f 244-245
+  s_4906108cad8559::t_69db6dcee7bc0b 231,233-235
+VERA/VERAVonage/VERAVonage/VonageCall.swift
+  s_4906108cad8559::t_fc9ec044b9b240 168-169
+  s_4906108cad8559::t_e586b601e6212c 1097
+  s_4906108cad8559::t_021c61b4da4521 1110-1111
+  s_4906108cad8559::t_d9d30e34133744 1126-1127
+  s_4906108cad8559::t_e9ad673e023eb4 1143
+  s_4906108cad8559::t_b4318d68ee84b7 167
+  h_2499cc15b3806e 563,1209,1212-1213
+  s_4906108cad8559::t_90956f0ba5a943 224,230-248,255
+  s_4906108cad8559::t_c71f6a0d47e01d 1145-1146
+  s_4906108cad8559::t_f704b9e9ae6985 1084-1087,1095,1098,1104-1109,1112-1124,1130-1131
+  s_4906108cad8559::t_5b7d1057dac6ec 1125
+VERA/VERAVonage/VERAVonageTests/VonageCallOwnCaptionsTests.swift
+  s_4906108cad8559::t_a47fb2c087fe60 74-77,80,85-100
+  s_4906108cad8559::t_6bc9c774731edd 122-165,183-202,215-216,219,221-222,225-233
+  h_2499cc15b3806e 166-182,236-237,243-244,298-308
+  s_4906108cad8559::t_c928916f6d9619 203-214,217-218,220
+  s_4906108cad8559::t_a1793a63a3c497 234
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eebae4f6fda66b8e2f6e0d88b810da004c878514",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_4906108cad8559": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_ff8bcc40-8c22-4b37-85d8-6d35d944eb3c",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
