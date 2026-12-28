@@ -295,6 +295,40 @@ private final class SuspensionGate {
     }
 }
 
+@Suite("Own-captions subscriber setup Tests")
+struct OwnCaptionsSubscriberSetupTests {
+
+    @Test("The own-captions subscriber is muted by volume, not by unsubscribing from audio")
+    func ownCaptionsSubscriberIsMutedByVolume() {
+        let subscriber = OwnCaptionsSubscriberSpy()
+
+        subscriber.configureForOwnCaptions()
+
+        #expect(subscriber.calls.contains(.enableCaptions))
+        #expect(subscriber.calls.contains(.audioVolume(0)))
+        #expect(subscriber.calls.contains(.videoSubscription(true)))
+        // Unsubscribing from audio is what stopped our own captions from arriving.
+        #expect(!subscriber.calls.contains(.audioSubscription(false)))
+    }
+}
+
+/// Records what the own-captions setup does to a subscriber.
+private final class OwnCaptionsSubscriberSpy: OwnCaptionsSubscriberConfigurable {
+    enum Call: Equatable {
+        case enableCaptions
+        case audioSubscription(Bool)
+        case audioVolume(Double)
+        case videoSubscription(Bool)
+    }
+
+    private(set) var calls: [Call] = []
+
+    func enableCaptions() { calls.append(.enableCaptions) }
+    func enableAudioSubscription(_ enabled: Bool) { calls.append(.audioSubscription(enabled)) }
+    func setAudioVolume(_ volume: Double) { calls.append(.audioVolume(volume)) }
+    func enableVideoSubscription(_ enabled: Bool) { calls.append(.videoSubscription(enabled)) }
+}
+
 /// Counts how many subscribers the call tries to build, and makes each attempt fail, so the
 /// tests don't need the SDK to accept a synthetic stream.
 private final class RecordingSubscriberFactory: VonageSubscriberFactory {

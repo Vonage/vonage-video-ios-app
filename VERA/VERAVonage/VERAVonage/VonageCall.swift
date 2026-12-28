@@ -1139,12 +1139,7 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
     private func subscribeToPublisherCaptions(_ stream: OTStream) {
         do {
             let vonageSubscriber = try subscriberFactory.makeSubscriber(stream)
-            vonageSubscriber.enableCaptions()
-            // Vonage's guide turns audio off here, but on our SDK that stops own captions. Mute instead.
-            vonageSubscriber.setAudioVolume(0)
-            // True by default, but Vonage's guide asks for it explicitly to receive own captions:
-            // https://developer.vonage.com/en/opentok/guides/live-captions/ios
-            vonageSubscriber.enableVideoSubscription(true)
+            vonageSubscriber.configureForOwnCaptions()
 
             vonageSubscriber.onError = { [weak self] in
                 self?.removeSubscriber(stream)

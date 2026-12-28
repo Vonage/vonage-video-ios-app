@@ -351,3 +351,28 @@ extension VonageSubscriber: OTSubscriberKitCaptionsDelegate {
         onCaption?(.init(id: id, name: name, text: text, isFinal: isFinal, isRemote: true))
     }
 }
+
+// MARK: - Own captions
+
+/// The parts of a subscriber that the own-captions setup touches, so the setup can be tested
+/// without a real SDK subscriber.
+protocol OwnCaptionsSubscriberConfigurable: AnyObject {
+    func enableCaptions()
+    func enableAudioSubscription(_ enabled: Bool)
+    func setAudioVolume(_ volume: Double)
+    func enableVideoSubscription(_ enabled: Bool)
+}
+
+extension OwnCaptionsSubscriberConfigurable {
+    /// Sets up the hidden subscriber that delivers our own captions.
+    func configureForOwnCaptions() {
+        enableCaptions()
+        // Vonage's guide turns audio off here, but on our SDK that stops own captions. Mute instead.
+        setAudioVolume(0)
+        // True by default, but Vonage's guide asks for it explicitly to receive own captions:
+        // https://developer.vonage.com/en/opentok/guides/live-captions/ios
+        enableVideoSubscription(true)
+    }
+}
+
+extension VonageSubscriber: OwnCaptionsSubscriberConfigurable {}
