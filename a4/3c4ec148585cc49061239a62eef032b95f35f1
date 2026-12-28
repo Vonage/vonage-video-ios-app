@@ -1,0 +1,46 @@
+VERA/VERAVonage/VERAVonage/Settings/Stats/StatsCollector.swift
+  s_fc9dd446530a78::t_ee043cc0a09c8c 19
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPluginTests/NetworkStatsCollectorTests.swift
+  s_fc9dd446530a78::t_ee043cc0a09c8c 436,450
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPlugin/NetworkStatsStorage.swift
+  s_fc9dd446530a78::t_ee043cc0a09c8c 12,47,50-51,62,68,82,89,91-92,94,99
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDKTests/FeedbackSessionDebugInfoCurrentCallTests.swift
+  s_fc9dd446530a78::t_ee043cc0a09c8c 100
+VERA/VERADomain/VERADomain/Settings/NetworkStats/SubscriberMediaStats.swift
+  s_fc9dd446530a78::t_863e7242539b2a 10,12,15
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPluginTests/NetworkStatsStorageTests.swift
+  s_fc9dd446530a78::t_ee043cc0a09c8c 12,18,23-24,55,71,140,187,194-197,201
+  s_fc9dd446530a78::t_0c6285e2978b7c 158-186
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPluginTests/NetworkStatsStateTests.swift
+  s_fc9dd446530a78::t_ee043cc0a09c8c 50,53,56,88,109-110,126,129,132,139-140,156,159,187,209,213,274,296,303,339,346,378,384,389,392
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPlugin/NetworkStatsCollector.swift
+  s_fc9dd446530a78::t_ee043cc0a09c8c 66-69,87,89,162,181-182,184,188,191,200,210-211,213,217,220,231,238-240,262,264,266,273-274
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPluginTests/NetworkStatsEmissionTests.swift
+  s_fc9dd446530a78::t_ee043cc0a09c8c 28,42
+VERA/VERAVonage/VERAVonage/VonageCall.swift
+  s_fc9dd446530a78::t_ee043cc0a09c8c 479
+  s_fc9dd446530a78::t_863e7242539b2a 978-979,997-998
+VERA/VERAVonage/VERAVonageTests/Mock/MockStatsCollector.swift
+  s_fc9dd446530a78::t_863e7242539b2a 27,45
+  s_fc9dd446530a78::t_ee043cc0a09c8c 43
+VERA/VERAVonage/VERAVonage/Settings/Stats/NullStatsCollector.swift
+  s_fc9dd446530a78::t_ee043cc0a09c8c 23
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPlugin/NetworkStatsState.swift
+  s_fc9dd446530a78::t_ee043cc0a09c8c 46-47,49-50,52-53,66-68,71,74-75,80-82,92-93,97,134-135,137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a43c4ec148585cc49061239a62eef032b95f35f1",
+  "prompts": {},
+  "sessions": {
+    "s_fc9dd446530a78": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d43219c9-6caf-412c-a7d7-80826242a17e",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "aos-svg <artur.osinski@vonage.com>"
+    }
+  }
+}
