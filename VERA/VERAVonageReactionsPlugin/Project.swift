@@ -4,6 +4,7 @@ import ProjectDescriptionHelpers
 let project = Project(
     name: "VERAVonageReactionsPlugin",
     options: defaultProjectOptions(),
+    settings: defaultProjectSettings(),
     targets: [
         .target(
             name: "VERAVonageReactionsPlugin",
@@ -15,7 +16,6 @@ let project = Project(
             scripts: [.swiftLint(targetName: "VERAVonageReactionsPlugin")],
             dependencies: [
                 .project(target: "VERAReactions", path: "../VERAReactions"),
-                .project(target: "VERACommonUI", path: "../VERACommonUI"),
                 .project(target: "VERAVonage", path: "../VERAVonage"),
             ],
             settings: createBaseBuildSettings()

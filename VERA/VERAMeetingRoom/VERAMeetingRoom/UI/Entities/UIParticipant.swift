@@ -9,7 +9,7 @@ import VERADomain
 ///
 /// Wraps the domain ``Participant`` and adds UI-only state such as ``isPinned``.
 /// This separation keeps pin state out of the domain layer.
-public struct UIParticipant: Identifiable, Equatable, Hashable, Sendable {
+public struct UIParticipant: Identifiable, Equatable, Hashable {
     /// The underlying domain participant.
     public let participant: Participant
     /// Whether this participant is pinned in the UI.
@@ -19,9 +19,9 @@ public struct UIParticipant: Identifiable, Equatable, Hashable, Sendable {
     /// Whether this participant can be pinned or unpinned.
     public var canTogglePinState: Bool { (canBePinned || isPinned) && participant.isRemote }
     /// Toggle the pin state
-    public var onTogglePin: (@MainActor @Sendable () -> Void)?
+    public var onTogglePin: (() -> Void)?
     /// Force-mutes this participant when moderation is available.
-    public var onForceMute: (@MainActor @Sendable () -> Void)?
+    public var onForceMute: (() -> Void)?
 
     /// Whether the participant exposes a force-mute action.
     public var canForceMute: Bool { onForceMute != nil }
@@ -41,9 +41,14 @@ public struct UIParticipant: Identifiable, Equatable, Hashable, Sendable {
     public var id: String { participant.id }
     public var connectionId: String? { participant.connectionId }
     public var name: String { participant.name }
+    /// Tile label. Screen-share streams carry the sharer's plain name, so the suffix is
+    /// added here, matching VERA Web's `participants.screen`.
+    public var displayName: String {
+        guard isScreenshare else { return name }
+        return String(format: String(localized: "%@'s screen", bundle: .module), name)
+    }
     public var isMicEnabled: Bool { participant.isMicEnabled }
     public var isCameraEnabled: Bool { participant.isCameraEnabled }
-    @MainActor
     public var view: AnyView { participant.view }
     public var videoDimensions: CGSize { participant.videoDimensions }
     public var isRemote: Bool { participant.isRemote }
@@ -53,10 +58,8 @@ public struct UIParticipant: Identifiable, Equatable, Hashable, Sendable {
     public var aspectRatio: Double { participant.aspectRatio }
     public var audioLevel: Float { participant.audioLevel }
     public var isProminent: Bool { participant.isScreenshare || isPinned }
-    @MainActor
-    public var onAppear: (@MainActor () -> Void)? { participant.onAppear }
-    @MainActor
-    public var onDisappear: (@MainActor () -> Void)? { participant.onDisappear }
+    public var onAppear: (() -> Void)? { participant.onAppear }
+    public var onDisappear: (() -> Void)? { participant.onDisappear }
 
     // MARK: - Equatable
 

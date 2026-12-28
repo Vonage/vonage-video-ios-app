@@ -60,7 +60,6 @@ public struct MeetingRoomPrebuilt {
 /// // Present the view
 /// result.view
 /// ```
-@MainActor
 public final class MeetingRoomBuilder {
 
     var baseURL: URL
@@ -394,7 +393,8 @@ public final class MeetingRoomBuilder {
         // Post-call transcription
         if _enabledFeatures.contains(.postCallTranscription) {
             let (_, transcriptionVM) = container.archivingFactory.makeArchivingButton(
-                kind: .transcription
+                kind: .transcription,
+                loadTranscriptionDefaults: container.loadTranscriptionDefaults
             ) { [weak alertPresenter] alertItem in
                 alertPresenter?.present(alertItem)
             }
@@ -512,6 +512,7 @@ public final class MeetingRoomBuilder {
 
     // MARK: - Top Trailing Buttons
 
+    @MainActor
     private static var topTrailingButtons: [ViewGenerator] {
         [ViewGenerator.avPicker()]
     }

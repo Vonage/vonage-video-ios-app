@@ -99,36 +99,36 @@ private final class TestStatsCollector: NSObject, StatsCollector {
 
     func removeSubscriber(connectionId: String) {}
 
-    nonisolated func publisher(
+    func publisher(
         _ publisher: OTPublisherKit,
         videoNetworkStatsUpdated stats: [OTPublisherKitVideoNetworkStats]
     ) {}
 
-    nonisolated func publisher(
+    func publisher(
         _ publisher: OTPublisherKit,
         audioNetworkStatsUpdated stats: [OTPublisherKitAudioNetworkStats]
     ) {}
 
-    nonisolated func subscriber(
+    func subscriber(
         _ subscriber: OTSubscriberKit,
         videoNetworkStatsUpdated stats: [OTSubscriberKitVideoNetworkStats]
     ) {}
 
-    nonisolated func subscriber(
+    func subscriber(
         _ subscriber: OTSubscriberKit,
         audioNetworkStatsUpdated stats: [OTSubscriberKitAudioNetworkStats]
     ) {}
 
-    nonisolated func publisher(_ publisher: OTPublisherKit, rtcStatsReport stats: [OTPublisherRtcStats]) {}
+    func publisher(_ publisher: OTPublisherKit, rtcStatsReport stats: [OTPublisherRtcStats]) {}
 
-    nonisolated func subscriber(_ subscriber: OTSubscriberKit, rtcStatsReport jsonArrayString: String) {}
+    func subscriber(_ subscriber: OTSubscriberKit, rtcStatsReport jsonArrayString: String) {}
 
-    nonisolated func publisher(
+    func publisher(
         _ publisher: OTPublisherKit,
         mediaLinkStatsUpdated mediaLinkStats: [OTPublisherKitMediaLinkStats]
     ) {}
 
-    nonisolated func subscriber(
+    func subscriber(
         _ subscriber: OTSubscriberKit,
         mediaLinkStatsUpdated mediaLinkStats: OTSubscriberKitMediaLinkStats
     ) {}

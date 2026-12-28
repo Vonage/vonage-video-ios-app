@@ -8,8 +8,8 @@ import VERAVonage
 
 @testable import VERAVonageReactionsPlugin
 
-@MainActor
 @Suite("VonageSendReactionUseCase Tests")
+@MainActor
 struct VonageSendReactionUseCaseTests {
 
     @Test("callAsFunction delegates to plugin")

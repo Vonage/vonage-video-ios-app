@@ -65,6 +65,9 @@ public final class VonageSettingsPlugin: VonagePlugin, VonagePluginCallHolder {
     /// Reactive source of publisher settings preferences (includes `senderStatsEnabled`).
     private let settingsRepository: PublisherSettingsRepository
 
+    /// Whether the persisted captions translation language is applied to the call.
+    private let isCaptionsTranslationEnabled: Bool
+
     /// A stable identifier for this plugin instance.
     public var pluginIdentifier: String { String(describing: type(of: self)) }
 
@@ -73,12 +76,16 @@ public final class VonageSettingsPlugin: VonagePlugin, VonagePluginCallHolder {
     /// - Parameters:
     ///   - settingsRepository: Repository providing reactive preferences with the stats toggle.
     ///   - statsWriter: Writer for forwarding network stats to the settings data layer.
+    ///   - isCaptionsTranslationEnabled: Whether the saved captions translation language is applied.
+    ///     When `false` a language saved earlier is ignored, not erased. Defaults to `false`.
     public init(
         settingsRepository: PublisherSettingsRepository,
-        statsWriter: StatsWriter
+        statsWriter: StatsWriter,
+        isCaptionsTranslationEnabled: Bool = false
     ) {
         self.settingsRepository = settingsRepository
         self.statsForwarding = StatsForwardingLifecycle(writer: statsWriter)
+        self.isCaptionsTranslationEnabled = isCaptionsTranslationEnabled
     }
 
     // MARK: - VonagePluginCallLifeCycle
@@ -156,18 +163,8 @@ public final class VonageSettingsPlugin: VonagePlugin, VonagePluginCallHolder {
             .receive(on: DispatchQueue.main)
             .sink { @Sendable [weak self] settings in
                 MainActor.assumeIsolated {
-                    guard let self, self.isCurrentLifecycle(generation), let call = self.call else { return }
-                    // Cancel any in-flight republish cycle before starting a new one so
-                    // the latest settings always win and the overlay can't get stuck.
-                    let predecessor = self.applySettingsTask
-                    predecessor?.cancel()
-                    self.applySettingsTask = Task { [weak call] in
-                        // An active SDK republish must finish its restore phase before the next
-                        // cycle begins; cancellation can only skip a cycle that has not started.
-                        await predecessor?.value
-                        guard !Task.isCancelled else { return }
-                        try? await call?.applyPublisherAdvancedSettings(settings)
-                    }
+                    guard let self, self.isCurrentLifecycle(generation) else { return }
+                    self.scheduleRepublish(with: settings)
                 }
             }
             .store(in: &cancellables)
@@ -180,25 +177,62 @@ public final class VonageSettingsPlugin: VonagePlugin, VonagePluginCallHolder {
             .receive(on: DispatchQueue.main)
             .sink { @Sendable [weak self] settings in
                 MainActor.assumeIsolated {
-                    guard let self, self.isCurrentLifecycle(generation), let call = self.call else { return }
-                    self.liveSettingsGeneration += 1
-                    let generation = self.liveSettingsGeneration
-                    self.updateLiveSettingsTask?.cancel()
-                    self.updateLiveSettingsTask = Task { [weak self, weak call] in
-                        guard let self,
-                            !Task.isCancelled,
-                            self.liveSettingsGeneration == generation
-                        else { return }
-                        await call?.updateLivePublisherAdvancedSettings(settings)
-                    }
+                    guard let self, self.isCurrentLifecycle(generation) else { return }
+                    self.scheduleLiveUpdate(with: settings)
                 }
             }
             .store(in: &cancellables)
+
+        // Apply the captions translation language to remote subscribers: the current value on
+        // subscription, then every change. It is a subscriber setting, so it never republishes.
+        // Delivering on the serial main queue keeps the choices ordered with no shared task state.
+        if isCaptionsTranslationEnabled {
+            settingsRepository.preferencesPublisher
+                .map(\.captionsTranslationLanguage)
+                .removeDuplicates()
+                .receive(on: DispatchQueue.main)
+                .sink { [weak self] languageCode in
+                    MainActor.assumeIsolated {
+                        (self?.call as? any CaptionsTranslationControllable)?
+                            .setCaptionsTranslationLanguage(languageCode)
+                    }
+                }
+                .store(in: &cancellables)
+        }
 
         // Source changes are queued behind any previous forwarding/clear operation.
         if let publisher = call?.networkStatsPublisher {
             let start = await statsForwarding.start(publisher)
             await start.value
+        }
+    }
+
+    private func scheduleRepublish(with settings: PublisherAdvancedSettings) {
+        guard let call else { return }
+        // Cancel any in-flight republish cycle before starting a new one so
+        // the latest settings always win and the overlay can't get stuck.
+        let predecessor = applySettingsTask
+        predecessor?.cancel()
+        applySettingsTask = Task { [weak call] in
+            // An active SDK republish must finish its restore phase before the next
+            // cycle begins; cancellation can only skip a cycle that has not started.
+            await predecessor?.value
+            guard !Task.isCancelled else { return }
+            try? await call?.applyPublisherAdvancedSettings(settings)
+        }
+    }
+
+    private func scheduleLiveUpdate(with settings: PublisherAdvancedSettings) {
+        guard let call else { return }
+        liveSettingsGeneration += 1
+        let generation = liveSettingsGeneration
+        updateLiveSettingsTask?.cancel()
+        updateLiveSettingsTask = Task { [weak self, weak call] in
+            guard let self,
+                !Task.isCancelled,
+                self.liveSettingsGeneration == generation
+            else { return }
+            await call?.updateLivePublisherAdvancedSettings(settings)
         }
     }
 
