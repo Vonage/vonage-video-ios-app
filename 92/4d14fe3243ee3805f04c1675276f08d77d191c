@@ -1,0 +1,23 @@
+VERA/VERAVonage/VERAVonageTests/VonageCallOwnCaptionsTests.swift
+  s_4906108cad8559::t_5412112603630b 298-331
+VERA/VERAVonage/VERAVonage/VonageSubscriber.swift
+  s_4906108cad8559::t_bd4aeb612b7089 354-378
+VERA/VERAVonage/VERAVonage/VonageCall.swift
+  s_4906108cad8559::t_444d68fbbe9c99 1142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "924d14fe3243ee3805f04c1675276f08d77d191c",
+  "prompts": {},
+  "sessions": {
+    "s_4906108cad8559": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_ff8bcc40-8c22-4b37-85d8-6d35d944eb3c",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
