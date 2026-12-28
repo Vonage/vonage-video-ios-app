@@ -97,7 +97,7 @@ private final class TestStatsCollector: NSObject, StatsCollector {
 
     func requestRtcStats(from publisher: OTPublisherKit) {}
 
-    func removeSubscriber(connectionId: String) {}
+    func removeSubscriber(streamId: String) {}
 
     func publisher(
         _ publisher: OTPublisherKit,

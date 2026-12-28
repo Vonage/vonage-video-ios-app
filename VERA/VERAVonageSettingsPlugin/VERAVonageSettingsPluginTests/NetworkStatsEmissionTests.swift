@@ -25,7 +25,7 @@ struct NetworkStatsEmissionTests {
         sut.reset()
         await delay()
         #expect(received == [.empty, .empty, .empty])
-        sut.removeSubscriber(connectionId: "unknown")
+        sut.removeSubscriber(streamId: "unknown")
         await delay()
         #expect(received == [.empty, .empty, .empty, .empty])
     }
@@ -39,7 +39,7 @@ struct NetworkStatsEmissionTests {
             count += 1
             if reenter {
                 reenter = false
-                sut.removeSubscriber(connectionId: "unknown")
+                sut.removeSubscriber(streamId: "unknown")
             }
         }
         defer { subscription.cancel() }

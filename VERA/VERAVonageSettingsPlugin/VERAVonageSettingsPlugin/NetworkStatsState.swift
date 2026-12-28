@@ -43,14 +43,14 @@ struct NetworkStatsState {
     mutating func updatePublisherMediaLink(_ value: PublisherMediaLinkStats) {
         lastPublisherMediaLinkStats = value
     }
-    mutating func updateSubscriberAudio(_ value: AudioReceiveStats, connectionId: String) {
-        subscribers[connectionId]?.audioReceive = value
+    mutating func updateSubscriberAudio(_ value: AudioReceiveStats, streamId: String) {
+        subscribers[streamId]?.audioReceive = value
     }
-    mutating func updateSubscriberVideo(_ value: VideoReceiveStats, connectionId: String) {
-        subscribers[connectionId]?.videoReceive = value
+    mutating func updateSubscriberVideo(_ value: VideoReceiveStats, streamId: String) {
+        subscribers[streamId]?.videoReceive = value
     }
-    mutating func updateSubscriberMediaLink(_ value: SubscriberMediaLinkStats, connectionId: String) {
-        subscribers[connectionId]?.mediaLink = value
+    mutating func updateSubscriberMediaLink(_ value: SubscriberMediaLinkStats, streamId: String) {
+        subscribers[streamId]?.mediaLink = value
     }
 
     mutating func reset() {
@@ -63,23 +63,23 @@ struct NetworkStatsState {
         subscriberOrder.removeAll()
     }
 
-    mutating func removeSubscriber(connectionId: String) {
-        subscribers.removeValue(forKey: connectionId)
-        subscriberOrder.removeAll { $0 == connectionId }
+    mutating func removeSubscriber(streamId: String) {
+        subscribers.removeValue(forKey: streamId)
+        subscriberOrder.removeAll { $0 == streamId }
     }
 
-    mutating func updateSubscriberCodecs(_ codecs: [NetworkStatsCodec], connectionId: String) {
+    mutating func updateSubscriberCodecs(_ codecs: [NetworkStatsCodec], streamId: String) {
         for codec in codecs {
             switch codec.kind {
-            case "audio": subscribers[connectionId]?.audioCodec = codec.name
-            case "video": subscribers[connectionId]?.videoCodec = codec.name
+            case "audio": subscribers[streamId]?.audioCodec = codec.name
+            case "video": subscribers[streamId]?.videoCodec = codec.name
             default: break
             }
         }
 
-        if let existing = subscribers[connectionId]?.audioReceive {
-            let audioCodec = subscribers[connectionId]?.audioCodec
-            subscribers[connectionId]?.audioReceive = AudioReceiveStats(
+        if let existing = subscribers[streamId]?.audioReceive {
+            let audioCodec = subscribers[streamId]?.audioCodec
+            subscribers[streamId]?.audioReceive = AudioReceiveStats(
                 packetsReceived: existing.packetsReceived,
                 packetsLost: existing.packetsLost,
                 bytesReceived: existing.bytesReceived,
@@ -89,12 +89,12 @@ struct NetworkStatsState {
             )
         }
 
-        if let existing = subscribers[connectionId]?.videoReceive {
-            let videoCodec = subscribers[connectionId]?.videoCodec
+        if let existing = subscribers[streamId]?.videoReceive {
+            let videoCodec = subscribers[streamId]?.videoCodec
             let resolvedCodec =
                 (existing.codec?.isEmpty == false)
                 ? existing.codec : videoCodec
-            subscribers[connectionId]?.videoReceive = VideoReceiveStats(
+            subscribers[streamId]?.videoReceive = VideoReceiveStats(
                 packetsReceived: existing.packetsReceived,
                 packetsLost: existing.packetsLost,
                 bytesReceived: existing.bytesReceived,
@@ -131,10 +131,10 @@ struct NetworkStatsState {
     }
 
     var snapshot: NetworkMediaStats {
-        let perSubscriber = subscriberOrder.compactMap { connectionId -> SubscriberMediaStats? in
-            guard let state = subscribers[connectionId] else { return nil }
+        let perSubscriber = subscriberOrder.compactMap { streamId -> SubscriberMediaStats? in
+            guard let state = subscribers[streamId] else { return nil }
             return SubscriberMediaStats(
-                subscriberID: connectionId,
+                subscriberID: streamId,
                 subscriberName: state.name,
                 receivedAudio: state.audioReceive,
                 receivedVideo: state.videoReceive,
