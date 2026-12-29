@@ -8,8 +8,8 @@ import VERADomain
 import VERAMeetingRoom
 import VERATestHelpers
 
-@Suite("Connect to room use case tests")
 @MainActor
+@Suite("Connect to room use case tests")
 struct ConnectToRoomUseCaseTests {
 
     @Test

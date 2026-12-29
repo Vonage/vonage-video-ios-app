@@ -28,6 +28,32 @@ struct NetworkStatsStorageTests {
         #expect(received.subscriberStats.isEmpty)
     }
 
+    @Test("Ending a screen share keeps the same participant's camera stats updating")
+    func removingOneStreamKeepsTheOther() async {
+        let storage = NetworkStatsStorage()
+        let camera = Source()
+        let screen = Source()
+        var received: NetworkMediaStats = .empty
+        storage.setHandler { snapshot, _ in received = snapshot }
+        storage.registerSubscriber(ObjectIdentifier(camera), streamId: "camera")
+        storage.registerSubscriber(ObjectIdentifier(screen), streamId: "screen")
+        for (source, id) in [(camera, "camera"), (screen, "screen")] {
+            storage.update(source: ObjectIdentifier(source), streamId: id) { state, _ in
+                state.ensureSubscriber(id, name: "Remote")
+            }
+        }
+        await nextMainLoopPass()
+        #expect(received.subscriberStats.map(\.subscriberID) == ["camera", "screen"])
+
+        storage.removeSubscriber(streamId: "screen")
+        storage.update(source: ObjectIdentifier(camera), streamId: "camera") { state, _ in
+            state.updateSubscriberAudio(AudioReceiveStats(packetsReceived: 42), streamId: "camera")
+        }
+        await nextMainLoopPass()
+        #expect(received.subscriberStats.map(\.subscriberID) == ["camera"])
+        #expect(received.subscriberStats.first?.receivedAudio?.packetsReceived == 42)
+    }
+
     @Test("Reset rejects old sources until an SDK object is registered again")
     func resetRejectsLateCallbacks() async {
         let storage = NetworkStatsStorage()

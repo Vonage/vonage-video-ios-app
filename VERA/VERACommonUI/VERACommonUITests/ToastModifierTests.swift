@@ -35,7 +35,12 @@ struct ToastModifierTests {
         holder.toast = ToastItem(message: "Something failed", mode: .failure)
         settleRunLoop()
 
-        try? await Task.sleep(for: .milliseconds(200))
+        // Poll rather than sleep a fixed interval: the main queue can lag well past
+        // the reset delay when the simulator is busy running other test bundles.
+        let deadline = ContinuousClock.now + .seconds(5)
+        while holder.toast != nil, ContinuousClock.now < deadline {
+            try? await Task.sleep(for: .milliseconds(20))
+        }
 
         #expect(holder.toast == nil)
     }
