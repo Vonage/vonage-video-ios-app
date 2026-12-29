@@ -183,6 +183,38 @@ struct MeetingRoomViewModelTests {
 
     @Test
     @MainActor
+    func meetingRoomOpensInActiveSpeakerLayoutWhenConfiguredSo() async throws {
+        let configuration = MeetingRoomConfiguration(defaultLayoutMode: .activeSpeaker)
+        let contentState = try await when(given: configuration)
+        #expect(contentState.layout == .activeSpeaker)
+    }
+
+    @Test
+    @MainActor
+    func meetingRoomOpensInGridLayoutWhenConfiguredSo() async throws {
+        let configuration = MeetingRoomConfiguration(defaultLayoutMode: .grid)
+        let contentState = try await when(given: configuration)
+        #expect(contentState.layout == .grid)
+    }
+
+    @Test
+    @MainActor
+    func toggleFromGridDefaultSwitchesToActiveSpeakerLayout() async throws {
+        let sut = makeSUT(configuration: MeetingRoomConfiguration(defaultLayoutMode: .grid))
+
+        await sut.loadUI()
+
+        sut.onToggleLayout()
+
+        await delay()
+
+        let contentState = try await getContentState(sut)
+
+        #expect(contentState.layout == .activeSpeaker)
+    }
+
+    @Test
+    @MainActor
     func toggleMicNotifiesToCurrentCall() async throws {
         let connectToRoomUseCase = makeMockConnectToRoomUseCase()
         let call = connectToRoomUseCase.call
@@ -1754,14 +1786,13 @@ struct MeetingRoomViewModelTests {
     func makeSUT(
         roomName: String = "a_room_name",
         baseURL: URL = .init(string: "https://example.com")!,
-        connectToRoomUseCase: ConnectToRoomUseCase = makeMockConnectToRoomUseCase(),
-        disconnectRoomUseCase: DisconnectRoomUseCase = makeMockDisconnectRoomUseCase(),
+        connectToRoomUseCase: ConnectToRoomUseCase? = nil,
+        disconnectRoomUseCase: DisconnectRoomUseCase? = nil,
         checkMicrophoneAuthorizationStatusUseCase: CheckMicrophoneAuthorizationStatusUseCase =
             makeMockCheckMicrophoneAuthorizationStatusUseCase(),
         checkCameraAuthorizationStatusUseCase: CheckCameraAuthorizationStatusUseCase =
             makeMockCheckCameraAuthorizationStatusUseCase(),
-        currentCallParticipantsRepository: CurrentCallParticipantsRepository =
-            makeMockCurrentCallParticipantsRepository(),
+        currentCallParticipantsRepository: CurrentCallParticipantsRepository? = nil,
         configuration: MeetingRoomConfiguration = MeetingRoomConfiguration(),
         noiseSuppressionStatusDataSource: NoiseSuppressionStatusDataSource = makeMockNoiseSuppressionStatusDataSource(),
         pinnedParticipantsDataSource: PinnedParticipantsDataSource = DefaultPinnedParticipantsDataSource(),
@@ -1773,11 +1804,12 @@ struct MeetingRoomViewModelTests {
         MeetingRoomViewModel(
             roomName: roomName,
             baseURL: baseURL,
-            connectToRoomUseCase: connectToRoomUseCase,
-            disconnectRoomUseCase: disconnectRoomUseCase,
+            connectToRoomUseCase: connectToRoomUseCase ?? makeMockConnectToRoomUseCase(),
+            disconnectRoomUseCase: disconnectRoomUseCase ?? makeMockDisconnectRoomUseCase(),
             checkMicrophoneAuthorizationStatusUseCase: checkMicrophoneAuthorizationStatusUseCase,
             checkCameraAuthorizationStatusUseCase: checkCameraAuthorizationStatusUseCase,
-            currentCallParticipantsRepository: currentCallParticipantsRepository,
+            currentCallParticipantsRepository: currentCallParticipantsRepository
+                ?? makeMockCurrentCallParticipantsRepository(),
             captionsStatusDataSource: NullCaptionsStatusDataSource(),
             configuration: configuration,
             meetingRoomNavigation: MockMeetingRoomNavigation(actionHandler, roomName: roomName),

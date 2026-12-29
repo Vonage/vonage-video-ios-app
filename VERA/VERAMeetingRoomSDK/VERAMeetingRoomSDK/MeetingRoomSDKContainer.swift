@@ -338,14 +338,23 @@ final class MeetingRoomSDKContainer {
 
     // MARK: - Settings Feature
 
-    lazy var settingsRepository: any PublisherSettingsRepository =
-        UserDefaultsSettingsRepository()
+    // Must agree with the waiting room's repository default on a fresh install.
+    lazy var settingsRepository: any PublisherSettingsRepository = {
+        let defaultResolution = SettingsVideoResolution(appConfigString: configuration.defaultVideoResolution)
+        let defaultPreferences = PublisherSettingsPreferences(videoResolution: defaultResolution)
+        return UserDefaultsSettingsRepository(defaultPreferences: defaultPreferences)
+    }()
 
     lazy var statsRepository: any StatsRepository = InMemoryStatsRepository()
 
+    var isCaptionsTranslationEnabled: Bool {
+        enabledFeatures.contains(.captions) && enabledFeatures.contains(.captionsTranslation)
+    }
+
     lazy var vonageSettingsPlugin = VonageSettingsPlugin(
         settingsRepository: settingsRepository,
-        statsWriter: statsRepository)
+        statsWriter: statsRepository,
+        isCaptionsTranslationEnabled: isCaptionsTranslationEnabled)
 
     @MainActor
     lazy var defaultSpeakerTestService = DefaultSpeakerTestService()
@@ -357,8 +366,18 @@ final class MeetingRoomSDKContainer {
 
     lazy var settingsFactory = SettingsFactory(
         repository: settingsRepository,
-        statsDataSource: statsRepository
+        statsDataSource: statsRepository,
+        isCaptionsTranslationAvailable: isCaptionsTranslationEnabled,
+        showsTranscriptionSummary: enabledFeatures.contains(.postCallTranscription)
     )
+
+    var loadTranscriptionDefaults: () async -> TranscriptionOptions {
+        guard enabledFeatures.contains(.settings) else { return { .default } }
+        let repository = settingsRepository
+        return {
+            TranscriptionOptions(hasSummary: await repository.getPreferences().transcriptionSummaryEnabled)
+        }
+    }
 
     @MainActor
     lazy var feedbackFactory = FeedbackFactory(

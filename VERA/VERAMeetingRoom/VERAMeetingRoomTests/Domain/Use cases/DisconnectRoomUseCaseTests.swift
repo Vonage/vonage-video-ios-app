@@ -31,9 +31,9 @@ struct DisconnectRoomUseCaseTests {
     // MARK: - Test Helpers
 
     private func makeSUT(
-        sessionRepository: SessionRepository = makeMockSessionRepository()
+        sessionRepository: SessionRepository? = nil
     ) -> DisconnectRoomUseCase {
         DefaultDisconnectRoomUseCase(
-            sessionRepository: sessionRepository)
+            sessionRepository: sessionRepository ?? makeMockSessionRepository())
     }
 }

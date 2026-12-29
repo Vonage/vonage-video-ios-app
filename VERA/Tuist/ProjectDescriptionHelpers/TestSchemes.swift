@@ -40,6 +40,7 @@ public enum VERATestSchemes {
             testableTarget("VERADomainTests", in: "VERADomain"),
             testableTarget("VERAConfigurationTests", in: "VERAConfiguration"),
             testableTarget("VERAMeetingRoomTests", in: "VERAMeetingRoom"),
+            testableTarget("VERALoggerTests", in: "VERALogger"),
         ]
         if isOktaEnabled() {
             targets.append(testableTarget("VERAOKTATests", in: "VERAOKTA"))
@@ -75,7 +76,6 @@ public enum VERATestSchemes {
     private static func iOSUnitTestTargets() -> [TestableTarget] {
         var targets: [TestableTarget] = [
             testableTarget("VERATests", in: "."),
-            testableTarget("VERAE2ETests", in: "VERAE2E"),
             testableTarget("VERAVonageTests", in: "VERAVonage"),
             testableTarget("VERACommonUITests", in: "VERACommonUI"),
             testableTarget("VERACocoaLumberjackLoggerTests", in: "VERACocoaLumberjackLogger"),
