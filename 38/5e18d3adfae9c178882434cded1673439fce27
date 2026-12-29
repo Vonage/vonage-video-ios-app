@@ -1,0 +1,25 @@
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPluginTests/SettingsLifecycleTests.swift
+  s_fc9dd446530a78::t_780b017bd385fe 1-137
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPluginTests/NetworkStatsCollectorTests.swift
+  s_fc9dd446530a78::t_780b017bd385fe 436
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPluginTests/NetworkStatsStorageTests.swift
+  s_fc9dd446530a78::t_780b017bd385fe 184-212
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPlugin/VonageSettingsPlugin.swift
+  s_fc9dd446530a78::t_780b017bd385fe 47-51,99-106,109,122-130,135-139,147,166-167,180-181
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "385e18d3adfae9c178882434cded1673439fce27",
+  "prompts": {},
+  "sessions": {
+    "s_fc9dd446530a78": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d43219c9-6caf-412c-a7d7-80826242a17e",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "aos-svg <artur.osinski@vonage.com>"
+    }
+  }
+}
