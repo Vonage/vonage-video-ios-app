@@ -9,7 +9,7 @@ import VERADomain
 final class NetworkStatsStorage: @unchecked Sendable {
     private let lock = NSLock()
     private var state = NetworkStatsState()
-    private var removedConnections = Set<String>()
+    private var removedStreams = Set<String>()
     private enum Source {
         case publisher
         case subscriber(String)
@@ -44,11 +44,11 @@ final class NetworkStatsStorage: @unchecked Sendable {
         }
     }
 
-    func registerSubscriber(_ id: ObjectIdentifier, connectionId: String) {
+    func registerSubscriber(_ id: ObjectIdentifier, streamId: String) {
         lock.withLock {
             retiredSources.remove(id)
-            sources[id] = .subscriber(connectionId)
-            removedConnections.remove(connectionId)
+            sources[id] = .subscriber(streamId)
+            removedStreams.remove(streamId)
         }
     }
 
@@ -59,13 +59,13 @@ final class NetworkStatsStorage: @unchecked Sendable {
     ///   touch SDK objects or call back into this storage (`NSLock` is not re-entrant).
     func update(
         source: ObjectIdentifier,
-        connectionId: String? = nil,
+        streamId: String? = nil,
         _ operation: (inout NetworkStatsState, inout Set<String>) -> Void
     ) {
         let shouldSchedule: Bool = lock.withLock {
             guard !retiredSources.contains(source),
                 !requiresRegisteredSource || sources[source] != nil,
-                connectionId.map({ !removedConnections.contains($0) }) ?? true
+                streamId.map({ !removedStreams.contains($0) }) ?? true
             else { return false }
             operation(&state, &pendingRetries)
             return markPending()
@@ -79,24 +79,24 @@ final class NetworkStatsStorage: @unchecked Sendable {
             sources.removeAll()
             retiredSources.removeAll()
             requiresRegisteredSource = true
-            removedConnections.removeAll()
+            removedStreams.removeAll()
             pendingRetries.removeAll()
             return markPending()
         }
         if shouldSchedule { schedule() }
     }
 
-    func removeSubscriber(connectionId: String) {
+    func removeSubscriber(streamId: String) {
         let shouldSchedule: Bool = lock.withLock {
-            state.removeSubscriber(connectionId: connectionId)
-            removedConnections.insert(connectionId)
+            state.removeSubscriber(streamId: streamId)
+            removedStreams.insert(streamId)
             for (key, source) in sources {
-                if case .subscriber(let id) = source, id == connectionId {
+                if case .subscriber(let id) = source, id == streamId {
                     sources[key] = nil
                     retiredSources.insert(key)
                 }
             }
-            pendingRetries.remove(connectionId)
+            pendingRetries.remove(streamId)
             return markPending()
         }
         if shouldSchedule { schedule() }

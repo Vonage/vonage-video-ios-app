@@ -8,25 +8,30 @@ import VERADomain
 @testable import VERAVonageSettingsPlugin
 
 /// Exercises the actual collector subject without constructing publisher/subscriber SDK objects.
-@Suite("Network statistics synchronous delivery")
+@MainActor
+@Suite("Network statistics asynchronous delivery")
 struct NetworkStatsEmissionTests {
-    @Test("Initial replay, repeated resets and unknown removal deliver before returning")
-    func preservesSynchronousDelivery() {
+    @Test("Resets and unknown removal deliver on a later main-queue pass")
+    func deliversAfterReturning() async {
         let sut = makeSUT()
         var received: [NetworkMediaStats] = []
         let subscription = sut.statsPublisher.sink { received.append($0) }
         defer { subscription.cancel() }
         #expect(received == [.empty])
         sut.reset()
+        #expect(received == [.empty])
+        await delay()
         #expect(received == [.empty, .empty])
         sut.reset()
+        await delay()
         #expect(received == [.empty, .empty, .empty])
-        sut.removeSubscriber(connectionId: "unknown")
+        sut.removeSubscriber(streamId: "unknown")
+        await delay()
         #expect(received == [.empty, .empty, .empty, .empty])
     }
 
-    @Test("A reset callback can synchronously reenter subscriber removal")
-    func allowsReentrantRemoval() {
+    @Test("A reset callback can reenter subscriber removal")
+    func allowsReentrantRemoval() async {
         let sut = makeSUT()
         var count = 0
         var reenter = false
@@ -34,12 +39,13 @@ struct NetworkStatsEmissionTests {
             count += 1
             if reenter {
                 reenter = false
-                sut.removeSubscriber(connectionId: "unknown")
+                sut.removeSubscriber(streamId: "unknown")
             }
         }
         defer { subscription.cancel() }
         reenter = true
         sut.reset()
+        await delay()
         #expect(count == 3)
         var replay: NetworkMediaStats?
         let replaySubscription = sut.statsPublisher.sink { replay = $0 }

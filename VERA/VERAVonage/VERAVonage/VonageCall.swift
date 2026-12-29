@@ -476,7 +476,7 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
             // Cancel subscriber sinks before cleanup to prevent $participant
             // from re-adding the participant to the repository.
             self.subscriberCancellables[stream.streamId] = nil
-            self.statsCollector.removeSubscriber(connectionId: stream.connection.connectionId)
+            self.statsCollector.removeSubscriber(streamId: stream.streamId)
             let (_, state) = await callStateManager.removeSubscriber(id: stream.streamId)
             // There is no need to do a session unsubscribe if the stream has been destroyed
             await self.updateParticipantsState(state)
@@ -975,7 +975,8 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
         publisher.otPublisher.networkStatsDelegate = statsCollector
         statsCollector.requestRtcStats(from: publisher.otPublisher)
 
-        Task { [weak self] in
+        // The collector is main-actor state: reach it on the main actor, not the caller's executor.
+        Task { @MainActor [weak self] in
             guard let self else { return }
             let subscribers = await self.callStateManager.getAllSubscribers()
             for subscriber in subscribers {
@@ -993,7 +994,8 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
         guard !isSubscriberExtraStatsEnabled else { return }
         isSubscriberExtraStatsEnabled = true
 
-        Task { [weak self] in
+        // The collector is main-actor state: reach it on the main actor, not the caller's executor.
+        Task { @MainActor [weak self] in
             guard let self else { return }
             let subscribers = await self.callStateManager.getAllSubscribers()
             for subscriber in subscribers {
