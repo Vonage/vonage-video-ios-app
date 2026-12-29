@@ -34,8 +34,7 @@ public struct MeetingRoomSessionRepositoryFactoryContext {
     }
 }
 
-@MainActor
-public protocol MeetingRoomSessionRepositoryFactory: Sendable {
+public protocol MeetingRoomSessionRepositoryFactory {
     func callAsFunction(
         _ context: MeetingRoomSessionRepositoryFactoryContext
     ) -> any SessionRepository

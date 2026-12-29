@@ -38,7 +38,7 @@ import VERAVonage
 @MainActor
 public final class VonageCaptionsPlugin: VonagePlugin, VonagePluginCallHolder {
     private var cancellables = Set<AnyCancellable>()
-    /// Tracks the caption-forwarding Task so it can be cancelled on call end.
+    /// Ordered consumers of the two subscriptions, cancelled or drained on call end.
     private var captionsTask: Task<Void, Never>?
     private var activationTask: Task<Void, Never>?
     private var captionsContinuation: AsyncStream<[CaptionItem]>.Continuation?

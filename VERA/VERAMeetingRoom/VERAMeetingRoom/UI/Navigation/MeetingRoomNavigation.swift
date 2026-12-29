@@ -5,8 +5,7 @@
 import VERACommonUI
 import VERADomain
 
-@MainActor
-public protocol MeetingRoomDestination: Sendable {
+public protocol MeetingRoomDestination {
     func onNext()
 
     func onBack()

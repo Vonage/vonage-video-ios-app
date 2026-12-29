@@ -225,8 +225,7 @@ public struct MeetingRoomBottomBarContext {
 /// `bottomBarButtons()` adds host-provided buttons to the SDK bottom bar.
 /// `bottomBarContent(context:)` can replace the full bottom bar when the host
 /// wants to render it.
-@MainActor
-public protocol MeetingRoomUIProvider: Sendable {
+public protocol MeetingRoomUIProvider {
     /// Publishes whenever provider-driven UI should be refreshed.
     var updates: AnyPublisher<Void, Never> { get }
 
