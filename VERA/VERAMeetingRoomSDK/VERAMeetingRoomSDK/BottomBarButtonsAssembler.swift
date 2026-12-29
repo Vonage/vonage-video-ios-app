@@ -213,7 +213,9 @@ final class BottomBarButtonsAssembler {
         let extensionId =
             container.broadcastExtensionBundleId
             ?? (Bundle.main.bundleIdentifier ?? "com.vonage.VERA") + ".BroadcastExtension"
-        let item = ScreenShareBottomItemPresenter(extensionId: extensionId)
+        let item = ScreenShareBottomItemPresenter(
+            extensionId: extensionId,
+            captureController: container.screenCaptureController)
         return .init(item)
     }
 
