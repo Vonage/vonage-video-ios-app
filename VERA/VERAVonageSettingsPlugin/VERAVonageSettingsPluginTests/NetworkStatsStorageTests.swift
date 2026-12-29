@@ -181,6 +181,35 @@ struct NetworkStatsStorageTests {
         #expect(receivedRetries == ["remote"])
     }
 
+    @Test("Removing a screen-share stream keeps the same participant's camera stream")
+    func removingOneStreamKeepsAnotherFromTheSameConnection() async {
+        let storage = NetworkStatsStorage()
+        let camera = Source()
+        let screen = Source()
+        var received: NetworkMediaStats = .empty
+        storage.setHandler { snapshot, _ in received = snapshot }
+        storage.registerSubscriber(ObjectIdentifier(camera), streamId: "camera")
+        storage.registerSubscriber(ObjectIdentifier(screen), streamId: "screen")
+        storage.update(source: ObjectIdentifier(camera), streamId: "camera") { state, _ in
+            state.ensureSubscriber("camera", name: "Alice")
+        }
+        storage.update(source: ObjectIdentifier(screen), streamId: "screen") { state, _ in
+            state.ensureSubscriber("screen", name: "Alice")
+        }
+        await nextMainLoopPass()
+        #expect(received.subscriberStats.map(\.subscriberID) == ["camera", "screen"])
+
+        storage.removeSubscriber(streamId: "screen")
+        var cameraCallbackApplied = false
+        storage.update(source: ObjectIdentifier(camera), streamId: "camera") { state, _ in
+            cameraCallbackApplied = true
+            state.ensureSubscriber("camera", name: "Alice")
+        }
+        await nextMainLoopPass()
+        #expect(cameraCallbackApplied)
+        #expect(received.subscriberStats.map(\.subscriberID) == ["camera"])
+    }
+
     @Test("A replacement for the same stream cannot revive the retired SDK source")
     func replacementRejectsOldSource() async {
         let storage = NetworkStatsStorage()

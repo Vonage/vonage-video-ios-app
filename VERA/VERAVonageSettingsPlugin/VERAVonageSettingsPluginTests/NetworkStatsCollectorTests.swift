@@ -433,7 +433,7 @@ struct NetworkStatsCollectorTests {
             receivedStats = stats
         }
 
-        // Add subscriber stats (dummySubscriber has connectionId "")
+        // Add subscriber stats (dummySubscriber has streamId "")
         let audioStats = MockAudioReceiveStats(
             packetsReceived: 100,
             packetsLost: 5,
