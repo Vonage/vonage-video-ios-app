@@ -12,6 +12,7 @@ import VERAMeetingRoom
 import VERATestHelpers
 
 @Suite("MeetingRoomViewModel tests")
+@MainActor
 struct MeetingRoomViewModelTests {
 
     enum Error: Swift.Error {
@@ -177,6 +178,38 @@ struct MeetingRoomViewModelTests {
         let contentState = try await getContentState(sut)
 
         #expect(contentState.layout == .grid)
+    }
+
+    @Test
+    @MainActor
+    func meetingRoomOpensInActiveSpeakerLayoutWhenConfiguredSo() async throws {
+        let configuration = MeetingRoomConfiguration(defaultLayoutMode: .activeSpeaker)
+        let contentState = try await when(given: configuration)
+        #expect(contentState.layout == .activeSpeaker)
+    }
+
+    @Test
+    @MainActor
+    func meetingRoomOpensInGridLayoutWhenConfiguredSo() async throws {
+        let configuration = MeetingRoomConfiguration(defaultLayoutMode: .grid)
+        let contentState = try await when(given: configuration)
+        #expect(contentState.layout == .grid)
+    }
+
+    @Test
+    @MainActor
+    func toggleFromGridDefaultSwitchesToActiveSpeakerLayout() async throws {
+        let sut = makeSUT(configuration: MeetingRoomConfiguration(defaultLayoutMode: .grid))
+
+        await sut.loadUI()
+
+        sut.onToggleLayout()
+
+        await delay()
+
+        let contentState = try await getContentState(sut)
+
+        #expect(contentState.layout == .activeSpeaker)
     }
 
     @Test
@@ -1664,8 +1697,7 @@ struct MeetingRoomViewModelTests {
             makeMockCheckMicrophoneAuthorizationStatusUseCase(),
         checkCameraAuthorizationStatusUseCase: CheckCameraAuthorizationStatusUseCase =
             makeMockCheckCameraAuthorizationStatusUseCase(),
-        currentCallParticipantsRepository: CurrentCallParticipantsRepository =
-            makeMockCurrentCallParticipantsRepository(),
+        currentCallParticipantsRepository: CurrentCallParticipantsRepository? = nil,
         configuration: MeetingRoomConfiguration = MeetingRoomConfiguration(),
         noiseSuppressionStatusDataSource: NoiseSuppressionStatusDataSource = makeMockNoiseSuppressionStatusDataSource(),
         pinnedParticipantsDataSource: PinnedParticipantsDataSource = DefaultPinnedParticipantsDataSource(),
@@ -1681,7 +1713,8 @@ struct MeetingRoomViewModelTests {
             disconnectRoomUseCase: disconnectRoomUseCase,
             checkMicrophoneAuthorizationStatusUseCase: checkMicrophoneAuthorizationStatusUseCase,
             checkCameraAuthorizationStatusUseCase: checkCameraAuthorizationStatusUseCase,
-            currentCallParticipantsRepository: currentCallParticipantsRepository,
+            currentCallParticipantsRepository: currentCallParticipantsRepository
+                ?? makeMockCurrentCallParticipantsRepository(),
             captionsStatusDataSource: NullCaptionsStatusDataSource(),
             configuration: configuration,
             meetingRoomNavigation: MockMeetingRoomNavigation(actionHandler, roomName: roomName),

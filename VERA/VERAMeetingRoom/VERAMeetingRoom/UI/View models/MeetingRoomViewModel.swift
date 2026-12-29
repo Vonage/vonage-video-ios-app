@@ -135,6 +135,7 @@ public final class MeetingRoomViewModel {
         self.checkCameraAuthorizationStatusUseCase = checkCameraAuthorizationStatusUseCase
         self.currentCallParticipantsRepository = currentCallParticipantsRepository
         self.configuration = configuration
+        layoutPublisher.value = configuration.defaultLayoutMode
         self.meetingRoomNavigation = meetingRoomNavigation
         self.uiProvider = uiProvider
         self.captionsStatusDataSource = captionsStatusDataSource

@@ -5,7 +5,7 @@
 import Combine
 import VERADomain
 
-final class MockCallFacade: CallFacade, @unchecked Sendable {
+final class MockCallFacade: CallFacade {
 
     let _eventsPublisher = CurrentValueSubject<SessionEvent, Never>(.idle)
     lazy var eventsPublisher: AnyPublisher<SessionEvent, Never> = _eventsPublisher.eraseToAnyPublisher()
@@ -48,6 +48,7 @@ final class MockCallFacade: CallFacade, @unchecked Sendable {
     var lastAppliedSettings: PublisherAdvancedSettings?
     var updateLivePublisherAdvancedSettingsCallCount = 0
     var lastLiveSettings: PublisherAdvancedSettings?
+    @MainActor private(set) var captionsTranslationLanguages: [String?] = []
 
     func connect() async throws {}
     func disconnect() async throws {}
@@ -75,13 +76,23 @@ final class MockCallFacade: CallFacade, @unchecked Sendable {
         disableSubscriberExtraStatsCallCount += 1
     }
 
+    var onApplySettings: (@MainActor (PublisherAdvancedSettings) async -> Void)?
+
     func applyPublisherAdvancedSettings(_ settings: PublisherAdvancedSettings) async throws {
         applyPublisherAdvancedSettingsCallCount += 1
         lastAppliedSettings = settings
+        await onApplySettings?(settings)
     }
 
     func updateLivePublisherAdvancedSettings(_ settings: PublisherAdvancedSettings) async {
         updateLivePublisherAdvancedSettingsCallCount += 1
         lastLiveSettings = settings
+    }
+}
+
+/// Records captions translation updates sent by the settings plugin, in order.
+extension MockCallFacade: CaptionsTranslationControllable {
+    @MainActor func setCaptionsTranslationLanguage(_ languageCode: String?) {
+        captionsTranslationLanguages.append(languageCode)
     }
 }
