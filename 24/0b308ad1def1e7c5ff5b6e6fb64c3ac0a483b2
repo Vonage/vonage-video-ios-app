@@ -1,0 +1,554 @@
+docs/CONTRIBUTING.md
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 18
+"VERA/VERAMeetingRoom/VERAMeetingRoomTests/Domain/Use cases/ConnectToRoomUseCaseTests.swift"
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 49,51
+.maestro/flows/post-call-transcription.yaml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 58-63
+VERA/VERADomain/VERADomain/Resources/Localizable.xcstrings
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-102
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDKTests/MeetingRoomSDKContainerTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 12,122-136,154-170,239-275
+VERA/VERAApp/VERATests/HandleUniversalLinkTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 8,85-115,122-125,127-128
+VERA/VERAApp/BroadcastExtension/ScreenShareVideoCapturer.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 115-120
+VERA/VERAVonage/VERAVonageTests/DefaultRoomCredentialsRepositoryTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 160-210,248-265
+VERA/VERAVonageArchivingPlugin/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 7
+VERA/VERALogger/VERALoggerTests/StandardStreamLogCaptureTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-57
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPluginTests/NetworkStatsStateTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 50,53,56,88,109-110,126,129,132,139-140,156,159,187,209,213,274,296,303,339,346,378,384,389,392
+VERA/VERAApp/BroadcastExtension/BroadcastSampleHandler.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 72-74,76,78-82,137-144,322-323
+VERA/VERAMeetingRoom/VERAMeetingRoom/UI/View/MeetingRoomContent.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 6,27-31,33-37
+VERA/VERAVonageCallKitPlugin/VERAVonageCallKitPlugin/VERACallManager.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 14,98-113
+  s_fc9dd446530a78::t_ea31094c259a34 114-115
+VERA/Tuist/ProjectDescriptionHelpers/BuildSettingsConfig.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 53-59,66-74
+  s_fc9dd446530a78::t_8737262a4b1215 75
+VERA/VERAVonageCaptionsPlugin/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 7
+VERA/Scripts/generateEnvironmentConstants.sh
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 10,12,29-31,36,86-87,94,104-105
+VERA/VERAE2E/VERAE2E/Utils/E2EConfiguration.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 6,14-15,21-31,48-51
+  s_fc9dd446530a78::t_c9dad3244cb048 52
+VERA/VERAVonageCallKitPlugin/VERAVonageCallKitPluginTests/VERACallManagerTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 165-191
+.github/workflows/ci.yml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 12-14,19-21,25,42-44,46-61,73-74,126,131,196,245,298,303
+VERA/VERAVonage/VERAVonageTests/Mock/MockStatsCollector.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 27,43,45
+.maestro/flows/captions.yaml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 21
+VERA/VERAArchiving/VERAArchivingTests/StartArchivingUseCaseTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 82-92
+.claude/skills/setup/SKILL.md
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 20,65,70
+"VERA/VERAMeetingRoom/VERAMeetingRoomTests/UI/View models/MeetingRoomViewModelTests.swift"
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 184-215,1789-1790,1795,1807-1808,1811-1812
+VERA/VERAVonageCallKitPlugin/VERAVonageCallKitPlugin/CallKitMuteSynchronizer.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-74
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPluginTests/VonageSettingsPluginTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 10,22,163-196,361-414,550,557-558
+VERA/VERAArchiving/VERAArchiving/Data/DefaultArchivesRepository.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 57,67-69,76,82-83
+VERA/VERAVonageSettingsPlugin/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 7
+VERA/VERAArchiving/VERAArchiving/UI/View/TranscriptionStartOptionsView.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-77
+VERA/VERAArchiving/VERAArchiving/Wireframe/ArchivingFactory.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 8,37,41,52
+VERA/VERALogger/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 7
+VERA/VERAVonageCaptionsPlugin/VERAVonageCaptionsPluginTests/VonageCaptionsPluginTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 275-279,284-285
+.maestro/flows/deep-link-expired-session-key.yaml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-49
+VERA/VERABackgroundEffects/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 9
+"VERA/VERASettings/VERASettingsTests/UI/View Models/SettingsViewModelTests.swift"
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 323-339
+VERA/VERADomain/VERADomain/CallFacade.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 184-192
+VERA/VERAArchiving/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 10
+VERA/VERALogger/VERALoggerTests/LogLevelTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 5,40-45
+  s_fc9dd446530a78::t_c2fe6f982f2db2 46
+VERA/VERAVonageCallKitPlugin/VERAVonageCallKitPluginTests/CallKitMuteSynchronizerTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-79
+VERA/VERAVonageReactionsPlugin/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 7
+.maestro/flows/waiting-room-controls-disabled.yaml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 20
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPluginTests/TestHelpers/MockStatsWriter.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 8-9
+VERA/VERAArchiving/VERAArchiving/Data/DefaultArchivingDataSource.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 44,48-49,78-98
+.maestro/flows/speaking-while-muted.yaml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 20
+.maestro/flows/app-config-default-layout-active-speaker.yaml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-50
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/MeetingRoomFeature.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 31-34
+.maestro/flows/join-with-camera-mic-allowed.yaml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 22
+VERA/VERASettings/VERASettings/UI/Entities/CaptionsTranslationLanguage.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-49
+README.md
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 5,7,9,11-19,21,23,25,27,29-34,36,38,40,42,44,46,48,50,52-54,56,58,60-63,65,67,69,71,73-75,77,79-81,83,85,87,89,91,93-108,120-121,135-136
+VERA/VERAArchiving/VERAArchiving/Resources/Localizable.xcstrings
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1138-1325
+.github/workflows/maestro.yml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 14-16,24,59,68,74,81,94-97,101-102,163-172,176-229,231
+VERA/VERAFeedback/VERAFeedback/Utils/FeedbackScreenshotCapturer.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 59
+VERA/VERACore/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 10
+VERA/VERAConfiguration/VERAConfiguration/AppConfig.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 79,94,108
+VERA/VERAMeetingRoom/VERAMeetingRoom/MeetingRoomConfiguration.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 6,38-43,52-53,59-61,68-69
+VERA/VERASettings/VERASettingsSnapshotTests/SettingsSnapshotTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 160-197,247-248,267-268,274-278
+VERA/VERASettings/VERASettingsTests/Domain/PublisherPreferencesTransferTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 58-59
+VERA/VERASettings/VERASettings/Resources/Localizable.xcstrings
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 196-387,8214-8261
+VERA/VERAMeetingRoom/VERAMeetingRoomTests/MeetingRoomConfigurationBuildingTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-26
+.maestro/flows/settings-meeting-room-context.yaml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 20,93-99,116-129
+.github/workflows/validate-config-schemas.yml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-62
+VERA/VERAE2E/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 7,21
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDKTests/MeetingRoomFeatureTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 15,25
+VERA/VERAE2E/VERAE2E/Domain/Scenarios/E2ETestScenarioRegistry.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 13
+VERA/VERAApp/VERATests/MeetingRoomEnabledFeaturesTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 18-20,24-33,44,53-54,57,61,76-78,81-85,87-88,96,104,114,119,130-139,188,205,215-216,226,231,247,272,290,304,311,361
+VERA/VERAAudioDiagnostics/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 10
+"VERA/VERACore/VERACoreTests/Landing page/Domain/Use cases/JoinRoomUseCaseTests.swift"
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 69,74-75
+VERA/VERASettings/VERASettingsTests/TestHelpers/MockSettingsRepository.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 18-20,33-36,38,62
+VERA/VERASettings/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 10
+"VERA/VERAArchiving/VERAArchivingTests/UI/View model/ArchiveButtonViewModelTests.swift"
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 335-336,338,341-345,347-349,352,355-383,386,389-415,418,422-448,458,470,487,491-492,510,521
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPlugin/NetworkStatsState.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 46-47,49-50,52-53,66-68,71,74-75,80-82,92-93,97,134-135,137
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/MeetingRoomSDKContainer.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 341-346,350-353,356-357,369-371,374-380
+  s_fc9dd446530a78::t_a8e5fc7707676d 381
+VERA/VERAArchiving/VERAArchiving/UI/View/ArchivingAccessibilityID.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 16-18
+VERA/VERAE2E/VERAE2E/Domain/MeetingRoom/E2EMeetingRoomConfigurationBuilder.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-27
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/Overlays/TranscriptionOptionsOverlayModifier.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-45
+VERA/Scripts/generate-app-config.py
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 27-28,118,129,144,158
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPluginTests/TestHelpers/MockCallFacade.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 8,51,79-80,84,92-96
+  s_fc9dd446530a78::t_1e17e160d744c9 97-98
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/MeetingRoomBuilder.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 397-398
+"VERA/VERAArchiving/VERAArchiving/Domain/Use cases/StartArchivingUseCase.swift"
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 11,13-17,20,38-41
+VERA/VERASettings/VERASettings/UI/View/SettingsView.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 46-53,72,76-77,82,96-97,102,151-159,205-206,219,259-260
+VERA/VERACommonUI/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 10
+"VERA/VERACore/VERACore/Waiting room/UI/Views/WaitingRoomView.swift"
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 9,51
+VERA/VERAVonageCallKitPlugin/VERAVonageCallKitPlugin/VonageCallKitPlugin.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 6,52-55,89,103,151,160-181
+  s_fc9dd446530a78::t_a3ed7646981ee3 182
+VERA/VERASettings/VERASettingsTests/UI/Entities/SettingsVideoResolutionAppConfigTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-39
+VERA/VERADomain/VERADomain/CameraPreviewProviderRepository.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 26
+docs/AUTHENTICATION.md
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 199
+VERA/VERAApp/VERA/App/Navigation/Navigator.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 6,11
+"VERA/VERAArchiving/VERAArchivingTests/UI/View model/ArchivesViewModelTests.swift"
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 11-12,145,155,164,174,179,189,194,204,270-285,288,294,297-298,304,311,318,323,330,332,339,341,347,353
+VERA/Config/app-config.json
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 8,34,43
+VERA/VERAMeetingRoom/VERAMeetingRoom/UI/View/MeetingRoomAccessibilityID.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 17-18
+VERA/VERAVonageCaptionsPlugin/VERAVonageCaptionsPlugin/VonageCaptionsPlugin.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 39-40,106,108-111,113,115,119,124-127,131-154,162-165
+VERA/VERAApp/VERA/App/VERAApp.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 381-390
+VERA/VERASettings/VERASettingsTests/Wireframe/SettingsFactoryTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 62-80,85-86,88-91
+docs/ARCHITECTURE.md
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 11-56
+VERA/VERAVonage/VERAVonage/DefaultRoomCredentialsRepository.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 52-58,69
+VERA/VERAVonageChatPlugin/VERAVonageChatPluginTests/VonageChatPluginTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 97-131,135,137
+"VERA/VERAMeetingRoom/VERAMeetingRoomTests/Domain/Use cases/DisconnectRoomUseCaseTests.swift"
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 34,37
+VERA/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 238,240-241,256,258-259,457
+VERA/VERAVonage/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 10
+VERA/VERAE2E/VERAE2E/Domain/Scenarios/Fixtures/E2ESessionKeyScenarioFixture.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-7
+VERA/VERAOKTA/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 10
+VERA/VERACocoaLumberjackLogger/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 8,22-23
+.github/ISSUE_TEMPLATE/2-feature-request.yml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 52
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/MeetingRoomComposedView.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 135-139
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPlugin/NetworkStatsStorage.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 5-8,12,20-21,28,31,35-40,42-43,47-52,55-59,62,65-71,77-85,89-97,99-100,102-108,110-117,122,125,127-135,138-141
+VERA/VERAArchiving/VERAArchiving/Domain/Entities/TranscriptionOptions.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-20
+VERA/VERAMeetingRoom/VERAMeetingRoomTests/UI/Entities/UIParticipantTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 23-32
+VERA/VERALogger/VERALogger/FileLogging/StandardStreamLogCapture.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-73
+VERA/VERACore/VERATestHelpers/Helpers/JWTFixture.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-22
+VERA/VERAConfiguration/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 7
+.github/workflows/check-pull-request-size.yml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-28
+VERA/VERAFeedback/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 9
+VERA/VERAVonageCallKitPlugin/VERAVonageCallKitPluginTests/VonageCallKitPluginTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 307-425,435-456
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPlugin/VonageSettingsPlugin.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 43,47-51,68-70,79-80,83-84,88,99-106,109,122-130,135-139,144-152,160-161,163-167,174-175,177-181,186-202,210-238,240-241,244-245,248-249
+"VERA/VERAAudioEffects/VERAAudioEffectsTests/UI/View models/NoiseSuppressionButtonViewModelTests.swift"
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 285-286,290-291
+.github/copilot-instructions.md
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 7,29,43,306-309,367-368
+VERA/VERADomain/VERADomain/AlertItem.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 92-105
+.maestro/flows/goodbye-reenter-room.yaml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 20
+VERA/VERASettings/VERASettings/UI/Entities/SettingsVideoResolution+AppConfig.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-26
+VERA/VERAMeetingRoom/VERAMeetingRoomTests/MeetingRoomConfigurationTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-34
+VERA/VERASettings/VERASettings/Data/UserDefaultsSettingsRepository.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 25-27,40-47,49-50,88
+scripts/run-maestro-tests.sh
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 38-39,119,220-221,243,268,278,450-451,476,520,549
+.maestro/flows/session-key-expired-join.yaml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-41
+VERA/VERACommonUI/VERACommonUI/UI/AudioLevelIndicatorView.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 8,10
+.maestro/flows/settings-default-resolution-from-config.yaml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-45
+docs/BUILDER_FLOW_REFERENCE.md
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-97
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDKTests/BottomBarButtonsAssemblerTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 839-933,951-953
+  s_fc9dd446530a78::t_efe09c52186280 954
+VERA/VERAVonage/VERAVonage/Settings/Stats/StatsCollector.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 19
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPluginTests/NetworkStatsCollectorTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 12,436,450,762-802
+  s_fc9dd446530a78::t_65a8e418d3743e 803
+VERA/VERAApp/VERATests/PublisherAdvancedSettingsAdapterTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-42
+VERA/VERASettings/VERASettingsTests/UI/Entities/SettingsSectionTransferTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 17,19-20
+VERA/Scripts/regenerateSigningConfig.sh
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 18
+.swiftlint.yml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 2-6,14,40,42-49,54-55,59,69-70,72-73,83,87,91-92,145
+docs/CONFIGURATION.md
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 3-5,14,18-66,68,70,72-93,100,103,105,107-109,112,117-118,125-126,130-132,136,139,142,144,146,148-152,154
+VERA/VERAVonage/VERAVonage/VonageSubscriber.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 270-271,274,280-284
+  s_fc9dd446530a78::t_406b713913328a 285
+VERA/VERADomain/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 7,16
+VERA/VERACore/VERACore/Common/Data/Default/MicVolumeListener.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 16,18-19,26-27,34,39-42,52,59,61-62,65
+VERA/VERAMeetingRoom/VERAMeetingRoom/Resources/Localizable.xcstrings
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 196-242
+VERA/VERALogger/VERALogger/FileLogging/RotatingLogFileSet.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-245
+VERA/VERAApp/VERATests/ScreenShareVideoCapturerTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 206-234
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDKTests/TranscriptionOptionsOverlayModifierTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-71
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPluginTests/NetworkStatsStorageTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 12-13,18,21,23-24,27,32,40,45,49-79,83-84,86-88,93-94,96-133,136-188,194-197,201,205,211,222,226-231
+scripts/swiftlint-xcode.sh
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 5-8,10-11,13-17,21,27,40-41,46,68,74-77,81-105,107-122,125-127,131-146,149,151
+"VERA/VERADomain/VERADomain/Session Keys/SessionKeyParser.swift"
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 52-76
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPluginTests/StatsForwardingLifecycleTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 11
+VERA/VERAChat/VERAChatTests/ChatPanelViewModelTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 85,89
+VERA/VERADomain/VERADomain/Utils/Bundle+VERADomain.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-20
+VERA/VERASettings/VERASettingsTests/UI/View/GeneralSectionViewTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-38
+VERA/Dependencies.json
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 3-4
+VERA/VERAApp/VERATests/NavigationCoordinatorSpy.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 6,14,23-25
+  s_fc9dd446530a78::t_87a2ef511ff113 26
+VERA/VERAVonageChatPlugin/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 7
+VERA/VERAArchiving/VERAArchivingTests/DefaultArchivesRepositoryTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 239,254
+.github/ISSUE_TEMPLATE/1-bug-report.yml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 82
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPluginTests/NetworkStatsEmissionTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 11-12,14-15,22-23,26,28-29,33-34,42,48
+VERA/VERADomain/VERADomain/Settings/NetworkStats/SubscriberMediaStats.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 10,12,15
+.maestro/flows/deep-link-plain-room.yaml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 17,31
+VERA/VERACaptions/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 10
+VERA/Tuist/Package.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 22
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPlugin/NetworkStatsCollector.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 6,26,39-52,58-59,66-69,78,87-89,98,103,106-119,123,128-138,144,149-152,158,162-163,165-182,184-189,191-192,196,200-211,213,215-218,220-221,227,231-241,247-254,261-268,273-274,277,285,296,305,314,332,373-375,377-389,391,393-404,406-423
+VERA/VERAReactions/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 10
+"VERA/VERAArchiving/VERAArchiving/UI/View model/ArchivesViewModel.swift"
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 24-25,51,62,68-75,79-80,108-122,125
+  s_fc9dd446530a78::t_17de851a22a4ea 123-124,126
+VERA/VERAMeetingRoom/VERAMeetingRoom/UI/View/ParticipantVideoCard.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 113,184,243,254-260,380-397
+  s_fc9dd446530a78::t_a294100264989a 398-400
+VERA/VERAE2E/VERAE2E/Domain/Scenarios/ExpiredSessionKeyE2EScenarios.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-16
+"VERA/VERASettings/VERASettings/UI/View models/SettingsViewModel.swift"
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 112-117,163,167-168,173,231-232,236
+VERA/VERAMeetingRoom/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 7
+VERA/VERAMeetingRoom/VERAMeetingRoom/MeetingRoomConfigurationBuilding.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-19
+VERA/VERAVonage/VERAVonage/Settings/Stats/NullStatsCollector.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 23
+VERA/VERAVonageCallKitPlugin/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 7
+VERA/Tuist/ProjectDescriptionHelpers/TestSchemes.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 43
+.maestro/flows/recording.yaml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 21
+VERA/VERALogger/VERALogger/LogLevel.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 10
+"VERA/VERAMeetingRoom/VERAMeetingRoom/UI/View models/MeetingRoomViewModel.swift"
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 144
+sonar-project.properties
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 9
+VERA/VERAMeetingRoomSDK/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 9
+VERA/VERAArchiving/VERAArchivingSnapshotTests/TranscriptionStartOptionsSnapshotTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-73
+"VERA/VERADomain/VERADomainTests/Session Keys/SessionKeyParserTests.swift"
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 90-169
+VERA/VERAMeetingRoomSDK/README.md
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 13-14
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDKTests/MeetingRoomBuilderTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 20
+VERA/VERAE2E/VERAE2E/Domain/Scenarios/Fixtures/ExpiredSessionKeyE2EFixture.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-7
+VERA/VERASettings/VERASettings/UI/View/SettingsAccessibilityID.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 45-47,51
+VERA/VERASettings/VERASettings/UI/View/Sections/CaptionsSectionView.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-66
+VERA/VERASettings/VERASettingsTests/Data/UserDefaultsSettingsRepositoryTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 184-212,304-336
+  s_fc9dd446530a78::t_63618f716ed0c0 337
+VERA/VERAAudioEffects/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 10
+VERA/VERAApp/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 7
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDKTests/FeedbackSessionDebugInfoCurrentCallTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 100
+.maestro/flows/app-config-default-layout-grid.yaml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-50
+.maestro/flows/waiting-room-controls-enabled.yaml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 20
+VERA/VERAConfiguration/VERAConfigurationTests/AppConfigTransferTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 56,103-105
+VERA/VERAArchiving/VERAArchivingTests/UI/View/TranscriptionStartOptionsScreenTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-31
+VERA/Scripts/setUpOkta.example.sh
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 16
+VERA/VERAVonage/VERAVonageTests/VonageCallTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 602-646,803-1003
+  s_fc9dd446530a78::t_d26a439d7d41d9 1004
+VERA/VERALogger/VERALoggerTests/RotatingLogFileSetTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-250
+docs/CODE_OF_CONDUCT.md
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-85
+VERA/VERAApp/VERA/App/PublisherAdvancedSettingsAdapter.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 34-38
+VERA/VERASettings/VERASettings/UI/View/SettingsSheetContent.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 15,21,25-29
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPlugin/StatsForwardingLifecycle.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 11-12,34
+VERA/VERASettings/VERASettings/UI/View/Sections/GeneralSectionView.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 41,53,69-79
+  s_fc9dd446530a78::t_1f14969fe1c81d 80-82
+VERA/VERAApp/VERA/App/Customization/MeetingRoomCustomizationProvider.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 68
+VERA/VERAMeetingRoom/VERAMeetingRoom/UI/Entities/UIParticipant.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 44-49
+VERA/VERAVonageScreenSharePlugin/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 10
+VERA/VERAApp/VERA/App/Navigation/HandleUniversalLink.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 7,22-29
+VERA/VERAArchiving/VERAArchiving/Domain/Services/ArchivingDataSource.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 16,18-22,25
+VERA/VERAMeetingRoom/VERAMeetingRoomSnapshotTests/ParticipantVideoCardUITests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-78
+VERA/VERASettings/VERASettingsTests/Domain/CaptionsTranslationPreferenceTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-105
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPluginTests/TestHelpers/MockSettingsRepository.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 6,11,13-15,18,22,41
+VERA/VERAApp/VERA/App/DependencyContainer.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 107-112,176-183,194,209-211,282-287,290-292,299-302
+VERA/VERACore/VERACore/Common/Data/Default/MicLevelPublisherDecorator.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 25-27
+.github/workflows/check-release.yml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 4-8,13-16,23-24,30,32,36,42,49
+VERA/VERAE2E/VERAE2E/Data/HTTP/E2EBackendStore.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 53,246-274
+  s_fc9dd446530a78::t_4955226e45160b 275
+VERA/VERAVonageReactionsPlugin/VERAVonageReactionsPluginTests/VonageSendReactionUseCaseTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 12
+"VERA/VERACore/VERACoreTests/Waiting room/UI/WaitingRoomViewModelTests.swift"
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 354-355,365-368
+VERA/VERASettings/VERASettings/UI/Entities/SettingsSection.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 15,34
+"VERA/VERAArchiving/VERAArchiving/UI/View model/ArchiveButtonViewModel.swift"
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 23-26,41-42,45-46,53,61,77-91,95-103,106-110,113-117,119,129-132
+VERA/VERAVonageChatPlugin/VERAVonageChatPlugin/VonageChatPlugin.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 9,25,41-48,50-55,61
+VERA/VERAArchiving/VERAArchivingTests/Mocks/MockArchivingDataSource.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 15,29
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/BottomBarButtonsAssembler.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 300-303,312-315,333-336,345-348
+VERA/VERAVonageSettingsPlugin/VERAVonageSettingsPluginTests/SettingsLifecycleTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-137
+docs/REPOSITORY_SCRIPTS.md
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-41
+VERA/VERASettings/VERASettings/Domain/Entities/PublisherSettingsPreferences.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 48-56,75-77,90-92,106-107,148-150,176-177,200-201,215-216
+VERA/VERAApp/VERA/App/Navigation/NavigationCoordinator.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 64
+.maestro/flows/goodbye-view-landing-page.yaml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 20
+VERA/VERAScreenShare/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 10
+VERA/VERAVonage/VERAVonage/VonageCall.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 26,170-172,185-187,341-343,438-439,479,523,807-809,812-842,872-876,978-979,997-998,1042-1059,1080,1087
+VERA/Scripts/builder.sh
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 24-26,47,146-148,154,196-197,219-220,266-274,806-840,847
+  s_fc9dd446530a78::t_c75a27fc99e679 841-846,848-851
+VERA/VERAChat/Project.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 10
+VERA/VERAArchiving/VERAArchivingTests/Data/DefaultArchivingDataSourceTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 86-148,302-303,305-306
+VERA/VERAReactions/VERAReactionsTests/EmojiPickerContainerViewModelTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 119,122
+.maestro/flows/settings-waiting-room-context.yaml
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 20,79-85,88-91
+VERA/VERAVonageCallKitPlugin/VERAVonageCallKitPluginTests/MockCallController.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 16,48-56
+  s_fc9dd446530a78::t_9e16fbd3dd89ac 57
+VERA/VERADomain/VERADomain/RoomCredentialsError.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 1-21
+VERA/VERASettings/VERASettings/Wireframe/SettingsFactory.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 30-35,41-43,46-48,52-53,66-69,111-112,124-126
+VERA/VERAVonage/VERAVonageTests/ActiveSpeakerTrackerTests.swift
+  s_fc9dd446530a78::t_e9dcf3c9a6e240 13
+VERA/VERAArchiving/VERAArchivingSnapshotTests/__Snapshots__/TranscriptionStartOptionsSnapshotTests/TranscriptionStartOptions_Dark.Dark.png
+  s_fc9dd446530a78::t_c676c38c9646af 1-3
+VERA/VERAArchiving/VERAArchivingSnapshotTests/__Snapshots__/TranscriptionStartOptionsSnapshotTests/TranscriptionStartOptions_Default.Default.png
+  s_fc9dd446530a78::t_4bbbe7243d9a1e 1-3
+VERA/VERAArchiving/VERAArchivingSnapshotTests/__Snapshots__/TranscriptionStartOptionsSnapshotTests/TranscriptionStartOptions_SummaryOff.SummaryOff.png
+  s_fc9dd446530a78::t_6340832657f5c0 1-3
+VERA/VERAMeetingRoom/VERAMeetingRoomSnapshotTests/__Snapshots__/ParticipantVideoCardUITests/ParticipantVideoCard_LocalMuted_CameraOff.LocalMuted_CameraOff.png
+  s_fc9dd446530a78::t_fa4c118d0c0196 1-3
+VERA/VERAMeetingRoom/VERAMeetingRoomSnapshotTests/__Snapshots__/ParticipantVideoCardUITests/ParticipantVideoCard_LocalMuted_CameraOn.LocalMuted_CameraOn.png
+  s_fc9dd446530a78::t_e69ea148c62ca1 1-3
+VERA/VERAMeetingRoom/VERAMeetingRoomSnapshotTests/__Snapshots__/ParticipantVideoCardUITests/ParticipantVideoCard_LocalUnmuted_CameraOn.LocalUnmuted_CameraOn.png
+  s_fc9dd446530a78::t_25be2e6a135eca 1-3
+VERA/VERAMeetingRoom/VERAMeetingRoomSnapshotTests/__Snapshots__/ParticipantVideoCardUITests/ParticipantVideoCard_RemoteMuted_CameraOn.RemoteMuted_CameraOn.png
+  s_fc9dd446530a78::t_04b14d9705f481 1-3
+VERA/VERAMeetingRoom/VERAMeetingRoomSnapshotTests/__Snapshots__/ParticipantsListViewUITests/ParticipantsList_Dark.Dark.png
+  s_fc9dd446530a78::t_440c7147579a42 2-3
+VERA/VERAMeetingRoom/VERAMeetingRoomSnapshotTests/__Snapshots__/ParticipantsListViewUITests/ParticipantsList_iPad.iPad.png
+  s_fc9dd446530a78::t_e14b73c7bd5551 2-3
+VERA/VERAMeetingRoom/VERAMeetingRoomSnapshotTests/__Snapshots__/ParticipantsListViewUITests/ParticipantsList_iPhoneLandscape.iPhoneLandscape.png
+  s_fc9dd446530a78::t_6980cf8e738c52 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_compact-captions.compact-captions.png
+  s_fc9dd446530a78::t_3c23d2424dd54d 1-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_compact-meeting-room.compact-meeting-room.png
+  s_fc9dd446530a78::t_9b352fba82c4e7 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_compact-waiting-room.compact-waiting-room.png
+  s_fc9dd446530a78::t_fb85dc784b7f67 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_custom-bitrates.custom-bitrates.png
+  s_fc9dd446530a78::t_2bf41254d54e3e 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_default-settings.default-settings.png
+  s_fc9dd446530a78::t_c7bc6047f71f37 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_iPad-audio-custom.iPad-audio-custom.png
+  s_fc9dd446530a78::t_a750bc285aaaf8 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_iPad-audio-default.iPad-audio-default.png
+  s_fc9dd446530a78::t_ad23cbbecef835 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_iPad-audio.iPad-audio.png
+  s_fc9dd446530a78::t_5beb0a6b8db54e 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_iPad-captions-original.iPad-captions-original.png
+  s_fc9dd446530a78::t_4c0f467f17402b 1-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_iPad-captions-translated.iPad-captions-translated.png
+  s_fc9dd446530a78::t_bf7d713142f6e3 1-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_iPad-video.iPad-video.png
+  s_fc9dd446530a78::t_15ed52ccfbd3f6 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_iPhone-Dark.iPhone-Dark.png
+  s_fc9dd446530a78::t_828b44c5e50375 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_stats-list.stats-list.png
+  s_fc9dd446530a78::t_725ce960b9d1d6 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_stats-publisher-detail.stats-publisher-detail.png
+  s_fc9dd446530a78::t_0b4da819a9e527 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_stats-subscriber-detail.stats-subscriber-detail.png
+  s_fc9dd446530a78::t_c19bd18f1c6d84 2-3
+VERA/VERASettings/VERASettingsSnapshotTests/__Snapshots__/SettingsSnapshotTests/SettingsView_vp8-codec.vp8-codec.png
+  s_fc9dd446530a78::t_a6740e8f6334db 2-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "240b308ad1def1e7c5ff5b6e6fb64c3ac0a483b2",
+  "prompts": {},
+  "sessions": {
+    "s_fc9dd446530a78": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d43219c9-6caf-412c-a7d7-80826242a17e",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "aos-svg <artur.osinski@vonage.com>"
+    }
+  }
+}
