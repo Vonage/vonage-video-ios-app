@@ -134,3 +134,7 @@ Vonage Video SDK capabilities this app demonstrates, grouped the same way as the
 - Developer documentation: <https://developer.vonage.com>
 - Post-call transcription guide: <https://developer.vonage.com/en/video/guides/transcription>
 - Release history: [CHANGELOG.md](CHANGELOG.md)
+
+### Swift language modes
+
+See [Swift 6 integration and compatibility](docs/SWIFT6_MIGRATION.md) for Swift 5 host applications, Swift 6 callers, ownership requirements and the validation limits.
