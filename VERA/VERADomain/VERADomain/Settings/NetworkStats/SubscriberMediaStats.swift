@@ -7,12 +7,12 @@ import Foundation
 /// Aggregated network statistics for a single remote subscriber.
 ///
 /// Groups audio receive stats, video receive stats, and media link stats
-/// for one subscriber, identified by their connection ID.
+/// for one subscribed stream. A participant sharing their screen has one entry per stream.
 public struct SubscriberMediaStats: Equatable, Sendable, Identifiable {
-    /// Unique identifier for the subscriber (connection ID).
+    /// Unique identifier for the subscriber (stream ID).
     public var id: String { subscriberID }
 
-    /// The subscriber's connection ID from the Vonage session.
+    /// The ID of the subscribed stream.
     public let subscriberID: String
     /// The subscriber's display name from the stream.
     public let subscriberName: String
