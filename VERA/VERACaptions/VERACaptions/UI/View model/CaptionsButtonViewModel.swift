@@ -85,8 +85,9 @@ public final class CaptionsButtonViewModel {
     /// Starts observing the captions status data source.
     ///
     /// Subscribes to ``CaptionsStatusDataSource/captionsState`` and updates
-    /// ``state`` on the main queue. This method is idempotent — calling it
-    /// more than once has no effect.
+    /// ``state`` on the main queue, and to ``CaptionsStatusDataSource/captionsNotices``
+    /// to show their notices as a toast. This method is idempotent — calling it more
+    /// than once has no effect.
     public func setup() {
         guard !initiated else { return }
         initiated = true
@@ -96,6 +97,19 @@ public final class CaptionsButtonViewModel {
                 self?.state = status
             }
             .store(in: &cancellables)
+
+        captionsStatusDataSource.captionsNotices
+            .sinkOnMainActor { [weak self] notice in
+                self?.toast = notice.toast
+            }
+            .store(in: &cancellables)
+    }
+
+    /// Returns and clears the pending toast, so a repeated notice with the same value
+    /// still reads as a change from `nil`.
+    public func consumeToast() -> ToastItem? {
+        defer { toast = nil }
+        return toast
     }
 
     /// Handles a user tap on the captions button.

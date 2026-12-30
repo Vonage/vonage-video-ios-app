@@ -228,6 +228,25 @@ public class VonageSubscriber: NSObject {
         otSubscriber.subscribeToAudio = enabled
     }
 
+    /// Sets the playback volume while keeping the audio subscribed.
+    ///
+    /// - Parameter volume: From 0 (silent) to 100 (full volume).
+    /// - Note: The hidden own-captions subscriber is muted with this, not with
+    ///   ``enableAudioSubscription(_:)``: unsubscribing from its audio stops our own captions.
+    func setAudioVolume(_ volume: Double) {
+        otSubscriber.audioVolume = volume
+    }
+
+    /// Enables or disables video subscription.
+    ///
+    /// - Parameter enabled: `true` to subscribe to video; `false` to unsubscribe.
+    /// - Note: The hidden own-captions subscriber keeps video on even though its view is never
+    ///   shown. Vonage's live captions guide calls this a workaround for an OpenTok bug: without
+    ///   the video subscription, captions don't arrive.
+    func enableVideoSubscription(_ enabled: Bool) {
+        otSubscriber.subscribeToVideo = enabled
+    }
+
     /// Sets or clears hold mode on the subscriber.
     ///
     /// When entering hold, current audio/video subscription states are remembered and disabled.
@@ -332,3 +351,28 @@ extension VonageSubscriber: OTSubscriberKitCaptionsDelegate {
         onCaption?(.init(id: id, name: name, text: text, isFinal: isFinal, isRemote: true))
     }
 }
+
+// MARK: - Own captions
+
+/// The parts of a subscriber that the own-captions setup touches, so the setup can be tested
+/// without a real SDK subscriber.
+protocol OwnCaptionsSubscriberConfigurable: AnyObject {
+    func enableCaptions()
+    func enableAudioSubscription(_ enabled: Bool)
+    func setAudioVolume(_ volume: Double)
+    func enableVideoSubscription(_ enabled: Bool)
+}
+
+extension OwnCaptionsSubscriberConfigurable {
+    /// Sets up the hidden subscriber that delivers our own captions.
+    func configureForOwnCaptions() {
+        enableCaptions()
+        // Vonage's guide turns audio off here, but on our SDK that stops own captions. Mute instead.
+        setAudioVolume(0)
+        // True by default, but Vonage's guide asks for it explicitly to receive own captions:
+        // https://developer.vonage.com/en/opentok/guides/live-captions/ios
+        enableVideoSubscription(true)
+    }
+}
+
+extension VonageSubscriber: OwnCaptionsSubscriberConfigurable {}
