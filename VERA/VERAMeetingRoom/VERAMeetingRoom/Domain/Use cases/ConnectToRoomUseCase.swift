@@ -5,8 +5,7 @@
 import Foundation
 import VERADomain
 
-@MainActor
-public protocol ConnectToRoomUseCase: Sendable {
+public protocol ConnectToRoomUseCase {
     func callAsFunction(roomName: RoomName) async throws -> CallFacade
 }
 

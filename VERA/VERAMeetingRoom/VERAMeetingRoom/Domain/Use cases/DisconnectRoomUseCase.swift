@@ -11,8 +11,7 @@ import VERADomain
 /// providing a single `callAsFunction()` entry point to trigger a disconnect on the active call.
 ///
 /// - SeeAlso: ``DefaultDisconnectRoomUseCase``, ``SessionRepository``, ``CallFacade/disconnect()``
-@MainActor
-public protocol DisconnectRoomUseCase: Sendable {
+public protocol DisconnectRoomUseCase {
     /// Disconnects the current call, if any.
     ///
     /// - Throws: Any error thrown by the underlying call’s `disconnect()` implementation.

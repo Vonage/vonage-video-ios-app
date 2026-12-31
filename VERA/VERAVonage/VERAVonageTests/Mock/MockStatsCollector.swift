@@ -24,7 +24,7 @@ public final class MockStatsCollector: NSObject, StatsCollector {
     public var removeSubscriberCallCount = 0
     public var publishersRequested: [OTPublisherKit] = []
     public var subscribersRequested: [OTSubscriberKit] = []
-    public var removedConnectionIds: [String] = []
+    public var removedStreamIds: [String] = []
 
     public func reset() {
         resetCallCount += 1
@@ -40,9 +40,9 @@ public final class MockStatsCollector: NSObject, StatsCollector {
         publishersRequested.append(publisher)
     }
 
-    public func removeSubscriber(connectionId: String) {
+    public func removeSubscriber(streamId: String) {
         removeSubscriberCallCount += 1
-        removedConnectionIds.append(connectionId)
+        removedStreamIds.append(streamId)
     }
 
     // MARK: - OTPublisherKitNetworkStatsDelegate

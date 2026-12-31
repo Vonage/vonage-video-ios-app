@@ -297,7 +297,10 @@ final class BottomBarButtonsAssembler {
 
         observeChanges(
             viewModel,
-            while: { [weak self] in self?.meetingNoiseSuppressionButtonViewModel === viewModel }
+            while: { [weak self, weak viewModel] in
+                guard let viewModel else { return false }
+                return self?.meetingNoiseSuppressionButtonViewModel === viewModel
+            }
         ) { $0.state }
     }
 
@@ -306,7 +309,10 @@ final class BottomBarButtonsAssembler {
 
         observeChanges(
             viewModel,
-            while: { [weak self] in self?.archiveButtonViewModel === viewModel }
+            while: { [weak self, weak viewModel] in
+                guard let viewModel else { return false }
+                return self?.archiveButtonViewModel === viewModel
+            }
         ) { $0.state }
     }
 
@@ -324,7 +330,10 @@ final class BottomBarButtonsAssembler {
 
         observeChanges(
             viewModel,
-            while: { [weak self] in self?.captionsButtonViewModel === viewModel }
+            while: { [weak self, weak viewModel] in
+                guard let viewModel else { return false }
+                return self?.captionsButtonViewModel === viewModel
+            }
         ) { $0.state }
     }
 
@@ -333,14 +342,17 @@ final class BottomBarButtonsAssembler {
 
         observeChanges(
             viewModel,
-            while: { [weak self] in self?.videoEffectsViewModel === viewModel }
+            while: { [weak self, weak viewModel] in
+                guard let viewModel else { return false }
+                return self?.videoEffectsViewModel === viewModel
+            }
         ) { $0.selectedEffect }
     }
 
-    private func observeChanges<Object: AnyObject & Sendable, Value>(
+    private func observeChanges<Object: AnyObject, Value>(
         _ object: Object,
-        while isCurrent: @escaping @MainActor @Sendable () -> Bool = { true },
-        read: @escaping @MainActor @Sendable (Object) -> Value
+        while isCurrent: @escaping () -> Bool = { true },
+        read: @escaping (Object) -> Value
     ) {
         withObservationTracking { [weak object] in
             guard let object else { return }
@@ -358,10 +370,10 @@ final class BottomBarButtonsAssembler {
         }
     }
 
-    private func forwardChange<Object: AnyObject & Sendable, Value>(
+    private func forwardChange<Object: AnyObject, Value>(
         _ object: Object?,
-        isCurrent: @escaping @MainActor @Sendable () -> Bool,
-        read: @escaping @MainActor @Sendable (Object) -> Value
+        isCurrent: @escaping () -> Bool,
+        read: @escaping (Object) -> Value
     ) {
         guard let object, isCurrent() else { return }
         buttonsDidChangeSubject.send()
