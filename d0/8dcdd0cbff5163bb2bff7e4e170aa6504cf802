@@ -1,0 +1,20 @@
+VERA/VERAVonage/VERAVonage/VonageCall.swift
+  s_fc9dd446530a78::t_fb5124a09aa702 1057-1058,1071
+  s_fc9dd446530a78::t_77e8c55271498a 929-930
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d08dcdd0cbff5163bb2bff7e4e170aa6504cf802",
+  "prompts": {},
+  "sessions": {
+    "s_fc9dd446530a78": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d43219c9-6caf-412c-a7d7-80826242a17e",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "aos-svg <artur.osinski@vonage.com>"
+    }
+  }
+}
