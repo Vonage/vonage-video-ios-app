@@ -1,0 +1,22 @@
+VERA/VERAVonage/VERAVonageTests/VonagePublisherFactoryTests.swift
+  s_fc9dd446530a78::t_22042831c5ba00 16,19-20,23,26-27,52-54,57-70
+  s_fc9dd446530a78::t_522f936abb9b77 55-56
+VERA/VERAVonage/VERAVonageTests/VonageCallTests.swift
+  s_fc9dd446530a78::t_22042831c5ba00 602-618
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9a070b79e630e2bcc0e6b0de1ed93f79f8429612",
+  "prompts": {},
+  "sessions": {
+    "s_fc9dd446530a78": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d43219c9-6caf-412c-a7d7-80826242a17e",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "aos-svg <artur.osinski@vonage.com>"
+    }
+  }
+}
