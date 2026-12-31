@@ -32,16 +32,24 @@ public class VonagePublisherFactory: PublisherFactory {
     private let checkCameraAuthorizationStatusUseCase: CheckCameraAuthorizationStatusUseCase
     private let checkMicrophoneAuthorizationStatusUseCase: CheckMicrophoneAuthorizationStatusUseCase
 
+    /// Whether publishers send their audio to the live captions service.
+    private let publishCaptions: Bool
+
     /// This factory returns the specific Vonage audio or video transformers
     lazy var vonageTransformerFactory = VonageTransformerFactory()
 
     /// Creates a new `VonagePublisherFactory`.
+    ///
+    /// - Parameter publishCaptions: Pass `true` when the captions feature is enabled, so other
+    ///   participants can read this user's captions whether or not the user displays captions.
     public init(
         checkCameraAuthorizationStatusUseCase: CheckCameraAuthorizationStatusUseCase,
-        checkMicrophoneAuthorizationStatusUseCase: CheckMicrophoneAuthorizationStatusUseCase
+        checkMicrophoneAuthorizationStatusUseCase: CheckMicrophoneAuthorizationStatusUseCase,
+        publishCaptions: Bool = false
     ) {
         self.checkCameraAuthorizationStatusUseCase = checkCameraAuthorizationStatusUseCase
         self.checkMicrophoneAuthorizationStatusUseCase = checkMicrophoneAuthorizationStatusUseCase
+        self.publishCaptions = publishCaptions
     }
 
     /// Builds a `VERAPublisher` backed by `VonagePublisher`.
@@ -49,6 +57,7 @@ public class VonagePublisherFactory: PublisherFactory {
     /// Configures:
     /// - `OTPublisherSettings.name` from `settings.username`
     /// - `publishAudio` and `publishVideo` according to `settings`
+    /// - `publishCaptions` according to the factory's captions flag
     /// - `viewScaleBehavior` using ``VideoScaleBehavior/otVideoScaleBehavior``
     ///
     /// The created ``VonagePublisher`` is assigned as the delegate of the underlying
@@ -106,6 +115,7 @@ public class VonagePublisherFactory: PublisherFactory {
     private func wrapPublisher(_ otPublisher: OTPublisher, settings: PublisherSettings) -> VonagePublisher {
         otPublisher.publishAudio = settings.publishAudio && checkMicrophoneAuthorizationStatusUseCase().isAuthorized
         otPublisher.publishVideo = settings.publishVideo && checkCameraAuthorizationStatusUseCase().isAuthorized
+        otPublisher.publishCaptions = publishCaptions
         otPublisher.viewScaleBehavior = settings.scaleBehavior.otVideoScaleBehavior
 
         if let bitratePreset = settings.advancedSettings?.videoBitratePreset?.otBitratePreset, bitratePreset != .custom

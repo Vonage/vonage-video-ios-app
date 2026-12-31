@@ -80,13 +80,16 @@ final class MeetingRoomSDKContainer {
     lazy var publisherFactory: any PublisherFactory = {
         let camera = DefaultCheckCameraAuthorizationStatusUseCase()
         let microphone = DefaultCheckMicrophoneAuthorizationStatusUseCase()
+        let publishCaptions = enabledFeatures.contains(.captions)
         return configuration.allowPictureInPicture
             ? PictureInPictureVonagePublisherFactory(
                 checkCameraAuthorizationStatusUseCase: camera,
-                checkMicrophoneAuthorizationStatusUseCase: microphone)
+                checkMicrophoneAuthorizationStatusUseCase: microphone,
+                publishCaptions: publishCaptions)
             : VonagePublisherFactory(
                 checkCameraAuthorizationStatusUseCase: camera,
-                checkMicrophoneAuthorizationStatusUseCase: microphone)
+                checkMicrophoneAuthorizationStatusUseCase: microphone,
+                publishCaptions: publishCaptions)
     }()
 
     lazy var publisherRepository: any PublisherRepository = {
