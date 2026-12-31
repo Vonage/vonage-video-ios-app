@@ -926,11 +926,8 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
         }
 
         // 11. Restore captions
-        if wasCaptionsEnabled {
-            newPublisher.enableCaptions()
-            if let stream = newPublisher.stream {
-                subscribeToPublisherCaptions(stream)
-            }
+        if wasCaptionsEnabled, let stream = newPublisher.stream {
+            subscribeToPublisherCaptions(stream)
         }
 
         // 12. Update media state
@@ -1057,6 +1054,8 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
         }
     }
 
+    /// Starts receiving captions. Whether this user's own audio is captioned for others is decided
+    /// once, when the publisher is created; see ``VonagePublisherFactory``.
     @MainActor
     public func enableCaptions() async {
         await callStateManager.enableCaptions()
@@ -1064,15 +1063,14 @@ public final class VonageCall: CallFacade, AudioMuteControllable, CaptionsTransl
         if let stream = publisher.stream, publisherCaptions == nil {
             subscribeToPublisherCaptions(stream)
         }
-        publisher.enableCaptions()
         _captionsEnabled.value = true
 
         startCaptionCleanup()
     }
 
+    /// Stops receiving captions. The publisher keeps publishing them for other participants.
     public func disableCaptions() async {
         await callStateManager.disableCaptions()
-        publisher.disableCaptions()
         _captionsEnabled.value = false
         stopCaptionCleanup()
     }

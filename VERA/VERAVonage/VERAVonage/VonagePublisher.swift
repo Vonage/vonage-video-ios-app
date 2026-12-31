@@ -349,16 +349,6 @@ open class VonagePublisher: NSObject, VERAPublisher, OTPublisherKitDelegate {
             .store(in: &cancellables)
     }
 
-    // MARK: Captions
-
-    func enableCaptions() {
-        otPublisher.publishCaptions = true
-    }
-
-    func disableCaptions() {
-        otPublisher.publishCaptions = false
-    }
-
     // MARK: Audio transformers
 
     /// Vonage publisher method for adding audio transformers
