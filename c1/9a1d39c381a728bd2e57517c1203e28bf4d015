@@ -1,0 +1,21 @@
+VERA/VERAVonage/VERAVonage/VonagePublisherFactory.swift
+  s_fc9dd446530a78::t_197cbaa11362c7 35-37,42-44,47-48,52
+  s_fc9dd446530a78::t_13a736daa2f8d9 60
+  s_fc9dd446530a78::t_43a3f3917156c7 118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c19a1d39c381a728bd2e57517c1203e28bf4d015",
+  "prompts": {},
+  "sessions": {
+    "s_fc9dd446530a78": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d43219c9-6caf-412c-a7d7-80826242a17e",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "aos-svg <artur.osinski@vonage.com>"
+    }
+  }
+}
