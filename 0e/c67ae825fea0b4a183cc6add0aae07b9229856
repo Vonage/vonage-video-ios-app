@@ -1,0 +1,21 @@
+VERA/VERAApp/VERA/App/DependencyContainer.swift
+  s_fc9dd446530a78::t_40fae7b427252d 96,100-101,104-105
+VERA/VERAMeetingRoomSDK/VERAMeetingRoomSDK/MeetingRoomSDKContainer.swift
+  s_fc9dd446530a78::t_a41e59148fde42 83,87-88,91-92
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0ec67ae825fea0b4a183cc6add0aae07b9229856",
+  "prompts": {},
+  "sessions": {
+    "s_fc9dd446530a78": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d43219c9-6caf-412c-a7d7-80826242a17e",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "aos-svg <artur.osinski@vonage.com>"
+    }
+  }
+}
