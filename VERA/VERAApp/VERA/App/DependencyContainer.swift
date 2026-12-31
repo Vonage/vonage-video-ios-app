@@ -93,13 +93,16 @@ final class DependencyContainer {
     lazy var publisherFactory: any PublisherFactory = {
         let camera = DefaultCheckCameraAuthorizationStatusUseCase()
         let microphone = DefaultCheckMicrophoneAuthorizationStatusUseCase()
+        let publishCaptions = appConfig.meetingRoomSettings.allowCaptions
         return appConfig.meetingRoomSettings.allowPictureInPicture
             ? PictureInPictureVonagePublisherFactory(
                 checkCameraAuthorizationStatusUseCase: camera,
-                checkMicrophoneAuthorizationStatusUseCase: microphone)
+                checkMicrophoneAuthorizationStatusUseCase: microphone,
+                publishCaptions: publishCaptions)
             : VonagePublisherFactory(
                 checkCameraAuthorizationStatusUseCase: camera,
-                checkMicrophoneAuthorizationStatusUseCase: microphone)
+                checkMicrophoneAuthorizationStatusUseCase: microphone,
+                publishCaptions: publishCaptions)
     }()
 
     lazy var appConfig = AppConfig()
