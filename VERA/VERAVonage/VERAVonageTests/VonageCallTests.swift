@@ -599,6 +599,23 @@ struct VonageCallTests {
         #expect(payloads.first?.contains(#""archivingID":"transcription-1""#) == true)
     }
 
+    // MARK: - Captions publishing
+
+    @Test("Turning captions on and off never changes whether the publisher publishes them", arguments: [true, false])
+    func togglingCaptionsLeavesPublisherCaptionsUntouched(publishCaptions: Bool) async {
+        let publisher = VonagePublisherSpy()
+        publisher.exposedOTPublisher.publishCaptions = publishCaptions
+        let sut = makeSUT(publisher: publisher)
+
+        await sut.enableCaptions()
+        #expect(sut.areCaptionsEnabled)
+        #expect(publisher.exposedOTPublisher.publishCaptions == publishCaptions)
+
+        await sut.disableCaptions()
+        #expect(!sut.areCaptionsEnabled)
+        #expect(publisher.exposedOTPublisher.publishCaptions == publishCaptions)
+    }
+
     // MARK: - Captions translation
 
     @Test("Captions translation language is kept for late joiners and nil restores the original")
